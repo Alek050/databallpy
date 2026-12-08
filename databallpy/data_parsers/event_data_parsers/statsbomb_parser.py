@@ -1,14 +1,17 @@
 import json
 import os
+import warnings
 
 import numpy as np
 import pandas as pd
 
 from databallpy.data_parsers.event_data_parsers.utils import _add_spadl_columns
 from databallpy.data_parsers.metadata import Metadata
+from databallpy.schemas.freeze_frame_data import FreezeFrameData
 from databallpy.utils.constants import MISSING_INT
 from databallpy.utils.event_extras import create_all_event_extras
 from databallpy.utils.logging import create_logger
+from databallpy.utils.warnings import DataBallPyWarning
 
 LOGGER = create_logger(__name__)
 
@@ -55,6 +58,9 @@ SPADL_KEEPER_SAVES = [
     "Saved to Post",
     "Smother",
 ]
+
+# number of anonymous columns per team in the freeze frame data
+N_ANONYMOUS_PLAYERS = 11
 
 
 def load_statsbomb_event_data(
@@ -104,6 +110,268 @@ def load_statsbomb_event_data(
 
     LOGGER.info("Successfully loaded Statsbomb event data and databallpy events.")
     return event_data, metadata, databallpy_events
+
+
+def load_statsbomb_360_data(
+    three_sixty_loc: str,
+    lineup_loc: str,
+    event_data: pd.DataFrame,
+    metadata: Metadata,
+    pitch_dimensions: tuple | None = None,
+) -> FreezeFrameData:
+    """This function loads the StatsBomb 360 freeze frames of a game. Every freeze
+    frame is linked to the event in the event data with the same StatsBomb event id
+    (the ``original_event_id``), so the event data should be loaded first with
+    ``load_statsbomb_event_data()``. Events without a freeze frame are not in the
+    output.
+
+    The locations are converted like the event data: in meters, with (0, 0) being
+    the center of the pitch, and with the home team playing from left to right. The
+    ball location is the start location of the event. The actor of the event and the
+    goalkeepers get their own column id (e.g. ``home_7_x``), the goalkeepers are found
+    with the positions in the lineup file. All other visible players are stored in the
+    anonymous columns ``home_u1_x`` to ``home_u11_y`` and ``away_u1_x`` to
+    ``away_u11_y``, ordered by their distance to the ball. When the event has no
+    location, they keep the order of the 360 file. When more than 11 players of a
+    team are anonymous, only the 11 closest to the ball are kept, with a warning.
+
+    A keeper only gets a column id when exactly one player of that team is flagged
+    as keeper and that player is not the actor; otherwise the flagged keepers are
+    stored in the anonymous columns. The actor gets its column id first, so an actor
+    that is also a keeper keeps the column id of the actor.
+
+    Args:
+        three_sixty_loc (str): location of the 360 .json file.
+        lineup_loc (str): location of the lineup.json file.
+        event_data (pd.DataFrame): the event data of the game, as loaded with
+            ``load_statsbomb_event_data()``.
+        metadata (Metadata): the metadata of the game.
+        pitch_dimensions (tuple, optional): the length and width of the pitch in
+            meters, should be the same as the pitch dimensions of the event data.
+            Defaults to the pitch dimensions of the metadata.
+
+    Returns:
+        FreezeFrameData: the freeze frames of the game, indexed by event_id.
+    """
+    LOGGER.info(f"Loading Statsbomb 360 data: three_sixty_loc: {three_sixty_loc}")
+    _check_input_values(loc=three_sixty_loc, str_type="three_sixty_loc")
+    _check_input_values(loc=lineup_loc, str_type="lineup_loc")
+    if pitch_dimensions is None:
+        pitch_dimensions = metadata.pitch_dimensions
+
+    with open(three_sixty_loc, "r", encoding="utf-8") as f:
+        frames_json = json.load(f)
+    with open(lineup_loc, "r", encoding="utf-8") as f:
+        lineup_json = json.load(f)
+
+    freeze_frame_data = _get_freeze_frame_data(
+        frames_json,
+        _get_keeper_spells(lineup_json),
+        event_data,
+        metadata,
+        pitch_dimensions,
+    )
+    LOGGER.info("Successfully loaded Statsbomb 360 data.")
+    return freeze_frame_data
+
+
+def _get_keeper_spells(lineup_json: list) -> list[tuple]:
+    """Function to get the periods in which players played as goalkeeper.
+
+    Args:
+        lineup_json (list): the content of the lineup.json file
+
+    Returns:
+        list[tuple]: for every goalkeeper spell the team id, the jersey number, and
+            the start and end of the spell as (period, seconds) tuples.
+    """
+
+    def clock_to_seconds(clock: str) -> int:
+        minutes, seconds = clock.split(":")
+        return int(minutes) * 60 + int(seconds)
+
+    spells = []
+    for team in lineup_json:
+        for player in team["lineup"]:
+            for position in player["positions"]:
+                if position["position_id"] != 1:
+                    continue
+                start = (position["from_period"], clock_to_seconds(position["from"]))
+                end = (
+                    (np.inf, np.inf)
+                    if position["to"] is None
+                    else (position["to_period"], clock_to_seconds(position["to"]))
+                )
+                spells.append((team["team_id"], player["jersey_number"], start, end))
+    return spells
+
+
+def _three_sixty_locations_to_meters(
+    locations: np.ndarray, pitch_dimensions: tuple, is_home: bool
+) -> np.ndarray:
+    """Function to convert StatsBomb 360 locations to meters with (0, 0) being the
+    center of the pitch and the home team playing from left to right. The 360
+    locations are not cell based, so no cell offset is used.
+
+    Args:
+        locations (np.ndarray): the locations in yards, shape (n, 2), seen from the
+            team of the event that plays from left to right.
+        pitch_dimensions (tuple): the length and width of the pitch in meters.
+        is_home (bool): whether the event is of the home team.
+
+    Returns:
+        np.ndarray: the locations in meters, shape (n, 2)
+    """
+    multiplier = np.array([pitch_dimensions[0] / 120.0, pitch_dimensions[1] / 80.0])
+    meters = locations * multiplier - np.array(pitch_dimensions) / 2
+    return meters * (np.array([1.0, -1.0]) if is_home else np.array([-1.0, 1.0]))
+
+
+def _get_freeze_frame_data(
+    frames_json: list,
+    keeper_spells: list[tuple],
+    event_data: pd.DataFrame,
+    metadata: Metadata,
+    pitch_dimensions: tuple,
+) -> FreezeFrameData:
+    """Function to put the StatsBomb 360 freeze frames in the wide format of the
+    tracking data, with one row per event.
+
+    Args:
+        frames_json (list): the content of the 360 .json file
+        keeper_spells (list[tuple]): the goalkeeper spells, see _get_keeper_spells()
+        event_data (pd.DataFrame): the event data of the game
+        metadata (Metadata): the metadata of the game
+        pitch_dimensions (tuple): the length and width of the pitch in meters
+
+    Returns:
+        FreezeFrameData: the freeze frames of the game, indexed by event_id.
+    """
+    frames = {frame["event_uuid"]: frame for frame in frames_json}
+    team_ids = {"home": metadata.home_team_id, "away": metadata.away_team_id}
+    shirt_nums = {
+        "home": dict(
+            zip(metadata.home_players["id"], metadata.home_players["shirt_num"])
+        ),
+        "away": dict(
+            zip(metadata.away_players["id"], metadata.away_players["shirt_num"])
+        ),
+    }
+
+    events = event_data[event_data["original_event_id"].isin(frames.keys())]
+    rows = {}
+    for event_id, uuid, team_id, player_id, period_id, minutes, seconds, x, y in zip(
+        events["event_id"],
+        events["original_event_id"],
+        events["team_id"],
+        events["player_id"],
+        events["period_id"],
+        events["minutes"],
+        events["seconds"],
+        events["start_x"],
+        events["start_y"],
+    ):
+        frame = frames[uuid]
+        is_home = team_id == metadata.home_team_id
+        event_side, other_side = ("home", "away") if is_home else ("away", "home")
+        event_time = (period_id, minutes * 60 + seconds)
+
+        actor_shirt = shirt_nums[event_side].get(player_id, MISSING_INT)
+        actor_column = (
+            None if actor_shirt == MISSING_INT else f"{event_side}_{actor_shirt}"
+        )
+        keeper_columns = {}
+        for side in ["home", "away"]:
+            keeper_columns[side] = next(
+                (
+                    f"{side}_{jersey}"
+                    for spell_team_id, jersey, start, end in keeper_spells
+                    if spell_team_id == team_ids[side] and start <= event_time < end
+                ),
+                None,
+            )
+
+        players = frame["freeze_frame"]
+        locations = _three_sixty_locations_to_meters(
+            np.array([player["location"] for player in players], dtype=float).reshape(
+                -1, 2
+            ),
+            pitch_dimensions,
+            is_home,
+        )
+        sides = [event_side if player["teammate"] else other_side for player in players]
+        column_ids = [None] * len(players)
+
+        # the actor is reserved first, an actor that is also a keeper keeps the
+        # column id of the actor
+        actors = [i for i, player in enumerate(players) if player["actor"]]
+        if actor_column is not None and len(actors) == 1:
+            column_ids[actors[0]] = actor_column
+
+        # with more than one flagged keeper on a side, it is unknown who is who
+        for side in ["home", "away"]:
+            keepers = [
+                i
+                for i, player in enumerate(players)
+                if player["keeper"] and not player["actor"] and sides[i] == side
+            ]
+            if keeper_columns[side] not in (None, actor_column) and len(keepers) == 1:
+                column_ids[keepers[0]] = keeper_columns[side]
+
+        row = {"ball_x": x, "ball_y": y}
+        anonymous = {"home": [], "away": []}
+        for side, column_id, location in zip(sides, column_ids, locations):
+            if column_id is None:
+                anonymous[side].append(location)
+            else:
+                row[f"{column_id}_x"], row[f"{column_id}_y"] = location
+
+        for side, side_locations in anonymous.items():
+            if len(side_locations) > N_ANONYMOUS_PLAYERS:
+                message = (
+                    f"The freeze frame of event {event_id} has {len(side_locations)} "
+                    f"unidentified {side} players, only the {N_ANONYMOUS_PLAYERS} "
+                    "closest to the ball are kept."
+                )
+                LOGGER.warning(message)
+                warnings.warn(message=message, category=DataBallPyWarning)
+            side_locations = np.array(side_locations).reshape(-1, 2)
+            # without a ball location all distances are NaN and the stable sort keeps
+            # the order of the 360 file
+            distances = np.hypot(side_locations[:, 0] - x, side_locations[:, 1] - y)
+            order = np.argsort(distances, kind="stable")[:N_ANONYMOUS_PLAYERS]
+            for slot, idx in enumerate(order, start=1):
+                row[f"{side}_u{slot}_x"], row[f"{side}_u{slot}_y"] = side_locations[idx]
+
+        visible_area = np.array(frame.get("visible_area", []), dtype=float)
+        row["visible_area"] = _three_sixty_locations_to_meters(
+            visible_area.reshape(-1, 2), pitch_dimensions, is_home
+        ).tolist()
+        rows[event_id] = row
+
+    columns = ["ball_x", "ball_y"]
+    for side in ["home", "away"]:
+        jerseys = sorted(
+            {
+                int(column.split("_")[1])
+                for row in rows.values()
+                for column in row
+                if column.startswith(f"{side}_") and column.split("_")[1].isdigit()
+            }
+        )
+        for column_id in [f"{side}_{jersey}" for jersey in jerseys] + [
+            f"{side}_u{slot}" for slot in range(1, N_ANONYMOUS_PLAYERS + 1)
+        ]:
+            columns.extend([f"{column_id}_x", f"{column_id}_y"])
+
+    freeze_frame_data = pd.DataFrame(
+        list(rows.values()),
+        index=pd.Index(list(rows.keys()), name="event_id", dtype="int64"),
+        columns=columns + ["visible_area"],
+    )
+    freeze_frame_data[columns] = freeze_frame_data[columns].astype("float64")
+    freeze_frame_data["visible_area"] = freeze_frame_data["visible_area"].astype(object)
+    return FreezeFrameData(freeze_frame_data.sort_index(), provider="statsbomb")
 
 
 def _check_input_values(loc: str, str_type: str) -> None:

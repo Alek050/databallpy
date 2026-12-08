@@ -17,6 +17,7 @@ from databallpy.data_parsers.event_data_parsers import (
     load_scisports_event_data,
     load_sportec_event_data,
     load_sportec_open_event_data,
+    load_statsbomb_360_data,
     load_statsbomb_event_data,
 )
 from databallpy.data_parsers.event_data_parsers.utils import _add_spadl_columns
@@ -42,6 +43,7 @@ from databallpy.game import Game
 from databallpy.schemas import (
     EventData,
     EventDataSchema,
+    FreezeFrameData,
     TrackingData,
     TrackingDataSchema,
 )
@@ -82,6 +84,7 @@ def get_game(
     *,
     period_id: int | list[int] | None = None,
     frames: tuple[int, int] | None = None,
+    event_360_loc: str | None = None,
 ) -> Game:
     """
     Function to get all information of a game given its datasources
@@ -111,6 +114,9 @@ def get_game(
             these period(s). Defaults to None (load all periods).
         frames (tuple[int, int], optional): only load the tracking data frames between
             the first and the last frame, inclusive. Defaults to None (load all frames).
+        event_360_loc (str, optional): location of the StatsBomb 360 file with the
+            freeze frames of the events, stored in ``game.freeze_frame_data``. Only
+            used for statsbomb event data. Defaults to None.
 
     Returns:
         (Game): a game object with all information available of the game.
@@ -152,6 +158,15 @@ def get_game(
     ):
         raise ValueError(
             "Please provivde both event_match_loc and event_lineup_loc when using statsbomb as event data provider"
+        )
+    elif event_360_loc is not None and event_data_provider != "statsbomb":
+        raise ValueError(
+            "event_360_loc is only supported with statsbomb as event data provider"
+        )
+    elif event_360_loc is not None and event_data_loc is None:
+        raise ValueError(
+            "Please provide the statsbomb event data (event_data_loc) when providing"
+            " event_360_loc"
         )
     elif tracking_data_loc and tracking_data_provider is None:
         raise ValueError(
@@ -293,6 +308,20 @@ def get_game(
         home_players = tracking_metadata.home_players
         away_players = tracking_metadata.away_players
 
+    freeze_frame_data = FreezeFrameData()
+    if event_360_loc is not None:
+        # loaded after the carries are added and the event data is rescaled, so the
+        # freeze frames match the final event ids and pitch dimensions
+        freeze_frame_data = load_statsbomb_360_data(
+            three_sixty_loc=event_360_loc,
+            lineup_loc=event_lineup_loc,
+            event_data=event_data,
+            metadata=event_metadata,
+            pitch_dimensions=tracking_metadata.pitch_dimensions
+            if uses_tracking_data
+            else event_metadata.pitch_dimensions,
+        )
+
     LOGGER.info("Creating game object in get_game()")
     game = Game(
         tracking_data=TrackingData(
@@ -342,6 +371,7 @@ def get_game(
         shot_extras=databallpy_events["shot_events"],
         dribble_extras=databallpy_events["dribble_events"],
         pass_extras=databallpy_events["pass_events"],
+        freeze_frame_data=freeze_frame_data,
         _event_timestamp_is_precise=event_precise_timestamps[event_data_provider]
         if uses_event_data
         else False,
@@ -373,6 +403,7 @@ def get_saved_game(name: str, path: str | None = None) -> Game:
             - away_players.parquet
             - home_players.parquet
             - metadata.json
+            - freeze_frame_data.parquet (only if the game has freeze frames)
 
             Games saved with databallpy versions before v0.8.2 contain
             pass_events.parquet, shot_events.parquet and dribble_events.parquet
@@ -400,8 +431,13 @@ def get_saved_game(name: str, path: str | None = None) -> Game:
         "home_players",
         "away_players",
         *[f"{event_type}_extras" for event_type in EVENT_TYPES],
+        "freeze_frame_data",
     ):
         file_name = dataframe_name
+        if dataframe_name == "freeze_frame_data" and not os.path.exists(
+            os.path.join(full_path, "freeze_frame_data.parquet")
+        ):
+            continue
         if dataframe_name.endswith("_extras") and not os.path.exists(
             os.path.join(full_path, f"{dataframe_name}.parquet")
         ):
@@ -469,6 +505,10 @@ def get_saved_game(name: str, path: str | None = None) -> Game:
         shot_extras=dataframes["shot_extras"],
         dribble_extras=dataframes["dribble_extras"],
         pass_extras=dataframes["pass_extras"],
+        freeze_frame_data=FreezeFrameData(
+            dataframes.get("freeze_frame_data"),
+            provider=metadata.get("freeze_frame_data_provider", "unspecified"),
+        ),
         _tracking_timestamp_is_precise=metadata["_tracking_timestamp_is_precise"],
         _event_timestamp_is_precise=metadata["_event_timestamp_is_precise"],
         _periods_changed_playing_direction=metadata[

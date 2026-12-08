@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 from databallpy import get_game
-from databallpy.schemas import TrackingData
+from databallpy.schemas import FreezeFrameData, TrackingData
 from databallpy.utils.anonymise_game import (
     add_new_pseudonym,
     anonymise_datetime,
@@ -259,6 +259,39 @@ class TestAnonymiseGame(unittest.TestCase):
         )
         np.testing.assert_allclose(
             res_td["home_2_y"].values, self.game.tracking_data["home_1_y"].values
+        )
+
+    def test_rename_tracking_data_columns_freeze_frames(self):
+        freeze_frame_data = FreezeFrameData(
+            {
+                "ball_x": [1.0],
+                "home_34_x": [2.0],
+                "home_34_y": [3.0],
+                "home_u1_x": [4.0],
+                "home_u1_y": [5.0],
+            },
+            index=pd.Index([0], name="event_id"),
+        )
+        res = rename_tracking_data_columns(freeze_frame_data, {34: 1}, "home")
+        self.assertListEqual(
+            res.columns.to_list(),
+            ["ball_x", "home_1_x", "home_1_y", "home_u1_x", "home_u1_y"],
+        )
+        self.assertIsInstance(res, FreezeFrameData)
+
+    def test_anonymise_players_freeze_frames(self):
+        input_game = self.game.copy()
+        input_game.freeze_frame_data = FreezeFrameData(
+            {"home_34_x": [2.0], "home_34_y": [3.0], "away_u1_x": [4.0]},
+            index=pd.Index([0], name="event_id"),
+        )
+        idx = input_game.home_players.index[input_game.home_players["shirt_num"] == 34]
+        res_game, _ = anonymise_players(input_game, self.keys.copy())
+        new_jersey = res_game.home_players.loc[idx[0], "shirt_num"]
+        self.assertNotEqual(new_jersey, 34)
+        self.assertListEqual(
+            res_game.freeze_frame_data.columns.to_list(),
+            [f"home_{new_jersey}_x", f"home_{new_jersey}_y", "away_u1_x"],
         )
 
     def test_rename_tracking_data_columns_error(self):

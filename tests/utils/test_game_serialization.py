@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from databallpy.game import _serialize_numpy_number
-from databallpy.schemas import TrackingData
+from databallpy.schemas import FreezeFrameData, TrackingData
 from databallpy.utils.constants import MISSING_INT, SPADL_COLUMNS
 from databallpy.utils.get_game import _decode_json_column, get_game, get_saved_game
 from tests.pandas_testing import assert_frame_equal, assert_series_equal
@@ -33,6 +33,92 @@ class TestGameSerialization(unittest.TestCase):
         assert_frame_equal(saved_game.event_data, original.event_data)
         assert_frame_equal(saved_game.pass_events, original.pass_events)
         return saved_game
+
+    def test_freeze_frame_data_round_trip(self):
+        game = get_game(
+            event_data_loc="tests/test_data/statsbomb_event_test.json",
+            event_match_loc="tests/test_data/statsbomb_match_test.json",
+            event_lineup_loc="tests/test_data/statsbomb_lineup_test.json",
+            event_data_provider="statsbomb",
+            event_360_loc="tests/test_data/statsbomb_360_test.json",
+        )
+        self.assertEqual(len(game.freeze_frame_data), 3)
+        with tempfile.TemporaryDirectory() as path:
+            game.save_game(name="game", path=path, verbose=False)
+            self.assertTrue(
+                os.path.exists(os.path.join(path, "game", "freeze_frame_data.parquet"))
+            )
+            saved_game = get_saved_game(name="game", path=path)
+
+        self.assertEqual(saved_game, game)
+        self.assertEqual(saved_game.freeze_frame_data.provider, "statsbomb")
+        assert_frame_equal(saved_game.freeze_frame_data, game.freeze_frame_data)
+        self.assertEqual(
+            saved_game.freeze_frame_data.loc[2, "visible_area"],
+            game.freeze_frame_data.loc[2, "visible_area"],
+        )
+
+        # games without freeze frames are saved and loaded as before
+        game.freeze_frame_data = FreezeFrameData()
+        with tempfile.TemporaryDirectory() as path:
+            game.save_game(name="game", path=path, verbose=False)
+            self.assertFalse(
+                os.path.exists(os.path.join(path, "game", "freeze_frame_data.parquet"))
+            )
+            saved_game = get_saved_game(name="game", path=path)
+        self.assertEqual(len(saved_game.freeze_frame_data), 0)
+
+    def test_freeze_frame_data_overwrite_removes_stale_file(self):
+        game = get_game(
+            event_data_loc="tests/test_data/statsbomb_event_test.json",
+            event_match_loc="tests/test_data/statsbomb_match_test.json",
+            event_lineup_loc="tests/test_data/statsbomb_lineup_test.json",
+            event_data_provider="statsbomb",
+            event_360_loc="tests/test_data/statsbomb_360_test.json",
+        )
+        with tempfile.TemporaryDirectory() as path:
+            game.save_game(name="game", path=path, verbose=False)
+            game.freeze_frame_data = FreezeFrameData()
+            game.save_game(name="game", path=path, verbose=False, allow_overwrite=True)
+            self.assertFalse(
+                os.path.exists(os.path.join(path, "game", "freeze_frame_data.parquet"))
+            )
+            saved_game = get_saved_game(name="game", path=path)
+        self.assertEqual(len(saved_game.freeze_frame_data.columns), 0)
+        self.assertEqual(saved_game, game)
+
+    def test_empty_freeze_frame_data_round_trip(self):
+        # a 360 file without frames of the events gives an empty, typed frame
+        with tempfile.TemporaryDirectory() as path:
+            three_sixty_loc = os.path.join(path, "three_sixty.json")
+            with open(three_sixty_loc, "w") as f:
+                json.dump([], f)
+            game = get_game(
+                event_data_loc="tests/test_data/statsbomb_event_test.json",
+                event_match_loc="tests/test_data/statsbomb_match_test.json",
+                event_lineup_loc="tests/test_data/statsbomb_lineup_test.json",
+                event_data_provider="statsbomb",
+                event_360_loc=three_sixty_loc,
+            )
+            self.assertEqual(game.freeze_frame_data.shape, (0, 47))
+            game.save_game(name="game", path=path, verbose=False)
+            saved_game = get_saved_game(name="game", path=path)
+
+        self.assertEqual(saved_game, game)
+        self.assertEqual(saved_game.freeze_frame_data.index.name, "event_id")
+        self.assertListEqual(
+            saved_game.freeze_frame_data.columns.to_list(),
+            game.freeze_frame_data.columns.to_list(),
+        )
+
+    def test_freeze_frame_data_without_visible_area_round_trip(self):
+        game = self._get_ma_game()
+        game.freeze_frame_data = FreezeFrameData(
+            {"ball_x": [1.0, np.nan], "home_u1_x": [2.0, 3.0]},
+            index=pd.Index([0, 1], name="event_id"),
+        )
+        saved_game = self._assert_round_trip(game)
+        assert_frame_equal(saved_game.freeze_frame_data, game.freeze_frame_data)
 
     def test_opta_ma_round_trip(self):
         self._assert_round_trip(self._get_ma_game())

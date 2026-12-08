@@ -10,6 +10,7 @@ import pandas as pd
 from databallpy.schemas import (
     EventData,
     EventDataSchema,
+    FreezeFrameData,
     PlayersSchema,
     TrackingData,
     TrackingDataSchema,
@@ -108,6 +109,9 @@ class Game:
             with the event data on the event_id in ``game.pass_events``.
         allow_synchronise_tracking_and_event_data (bool): If True, the tracking and
         event data can be synchronised. If False, it can not. Default = False.
+        freeze_frame_data (FreezeFrameData): The freeze frames of the events (e.g.
+            StatsBomb 360 data), indexed by event_id. Empty if not available. Can only
+            be passed as keyword argument.
 
     Note:
         Passing ``shot_events``, ``dribble_events`` or ``pass_events`` is deprecated
@@ -133,6 +137,9 @@ class Game:
     dribble_extras: pd.DataFrame = field(default_factory=pd.DataFrame)
     pass_extras: pd.DataFrame = field(default_factory=pd.DataFrame)
     allow_synchronise_tracking_and_event_data: bool = False
+    freeze_frame_data: FreezeFrameData = field(
+        default_factory=FreezeFrameData, kw_only=True
+    )
     # to save the preprocessing status
     _is_synchronised: bool = False
     # to indicate if the timestamps are precise or just the proposed timestamps of the
@@ -807,7 +814,7 @@ class Game:
 
         os.makedirs(folder_path, exist_ok=True)
         json_encoded_columns = {}
-        for dataframe_name in (
+        dataframe_names = [
             "tracking_data",
             "event_data",
             "periods",
@@ -816,7 +823,14 @@ class Game:
             "dribble_extras",
             "shot_extras",
             "pass_extras",
-        ):
+        ]
+        freeze_frame_path = os.path.join(folder_path, "freeze_frame_data.parquet")
+        if len(self.freeze_frame_data.columns) > 0:
+            dataframe_names.append("freeze_frame_data")
+        elif os.path.exists(freeze_frame_path):
+            # do not leave the freeze frames of an overwritten game behind
+            os.remove(freeze_frame_path)
+        for dataframe_name in dataframe_names:
             dataframe = getattr(self, dataframe_name)
             id_columns = [
                 column
@@ -829,6 +843,12 @@ class Game:
                 if pd.api.types.infer_dtype(dataframe[column])
                 in ("mixed-integer", "mixed")
             ]
+            if (
+                dataframe_name == "freeze_frame_data"
+                and "visible_area" in dataframe.columns
+            ):
+                # the visible area polygons are lists of points
+                columns.append("visible_area")
             if columns:
                 # Parquet cannot mix string IDs with integer missing-value markers.
                 # JSON preserves both types without changing the in-memory game.
@@ -848,6 +868,7 @@ class Game:
             "event_data_provider": self.event_data.provider,
             "tracking_data_provider": self.tracking_data.provider,
             "tracking_data_frame_rate": self.tracking_data.frame_rate,
+            "freeze_frame_data_provider": self.freeze_frame_data.provider,
             "pitch_dimensions": self.pitch_dimensions,
             "home_team_id": self.home_team_id,
             "home_team_name": self.home_team_name,
@@ -1082,6 +1103,15 @@ def check_inputs_game_object(game: Game):
             raise TypeError(
                 f"{event_type}_extras should be a dataframe, not a {type(extras)}"
             )
+
+    # freeze frame data
+    if not isinstance(game.freeze_frame_data, FreezeFrameData):
+        raise TypeError(
+            "freeze frame data should be an instance of the FreezeFrameData class, "
+            f"not a {type(game.freeze_frame_data)}"
+        )
+    if not game.freeze_frame_data.index.is_unique:
+        raise ValueError("The index (event_id) of the freeze frame data is not unique")
 
     # country
     if not isinstance(game.country, (str, type(None))):
