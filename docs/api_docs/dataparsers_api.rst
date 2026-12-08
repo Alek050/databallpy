@@ -11,6 +11,7 @@ Event Data Parsers
 .. autofunction:: databallpy.data_parsers.event_data_parsers.load_sportec_event_data
 .. autofunction:: databallpy.data_parsers.event_data_parsers.load_sportec_open_event_data
 .. autofunction:: databallpy.data_parsers.event_data_parsers.load_statsbomb_event_data
+.. autofunction:: databallpy.data_parsers.event_data_parsers.load_statsbomb_360_data
 
 
 Tracking Data Parsers

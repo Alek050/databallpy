@@ -86,6 +86,34 @@ The conversion follows `socceraction.atomic.spadl.convert_to_atomic`, including 
 - `shot_freekick` is kept as a shot type, socceraction simplifies it to `freekick`.
 - No dribble is added from an `out` to the throw in that follows it.
 
+## Freeze Frames (StatsBomb 360)
+
+Some providers add a freeze frame to the events: the locations of the players that were visible on camera at the moment of the event. DataBallPy supports the [StatsBomb 360](https://statsbomb.com/what-we-do/soccer-data/360-2/) data. Load it by passing the 360 file next to the StatsBomb event data:
+
+```python
+from databallpy import get_game
+
+game = get_game(
+    event_data_loc="events.json",
+    event_match_loc="match.json",
+    event_lineup_loc="lineup.json",
+    event_data_provider="statsbomb",
+    event_360_loc="three_sixty.json",
+)
+freeze_frames = game.freeze_frame_data
+```
+
+`game.freeze_frame_data` has one row per event that has a freeze frame in the 360 file, indexed by the `event_id` of the event data. Use `game.event_data.join(game.freeze_frame_data, on="event_id")` to add the freeze frames to the events. The columns follow the format of the tracking data, in meters with the home team playing from left to right:
+
+- `ball_x` and `ball_y`: the start location of the event, since the 360 data has no ball location.
+- the actor of the event and the goalkeepers get their own column id, for instance `home_18_x` and `home_18_y`. The goalkeeper at the moment of the event is found with the positions in the lineup file. When more than one player of a team is flagged as keeper, or no goalkeeper is found in the lineup, the flagged keepers are stored as anonymous players.
+- the identity of the other players is unknown. They are stored in the anonymous columns `home_u1_x` to `home_u11_y` and `away_u1_x` to `away_u11_y`, ordered by their distance to the ball, so `home_u1` is the closest home player to the ball (except for the actor and the goalkeeper). Players that are not in view are `NaN`. For events without a location the anonymous players keep the order of the 360 file. If more than 11 players of a team are anonymous, only the 11 closest to the ball are kept and a warning is raised.
+- `visible_area`: the polygon of the area that was visible on camera, as a list of `[x, y]` points. Players outside this area may be there, but were not seen.
+
+```{note}
+A freeze frame is a single moment without velocities, so the time series features of the tracking data (velocity, acceleration, covered distance and possession) do not apply to freeze frames. Events without a freeze frame, like the carries that DataBallPy adds between events, are not in `game.freeze_frame_data`.
+```
+
 ## Use Cases of Event Data
 
 Event data is the most available data type in football analytics. It is used for a wide range of purposes. Mostly, it is used for descriptive analysis which helps to answer the following questions:

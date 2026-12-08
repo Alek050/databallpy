@@ -1,0 +1,116 @@
+[ {
+  "event_uuid" : "4f2502b5-2014-4265-afa1-f011aa4fd32e",
+  "visible_area" : [ 40.0, 0.0, 70.0, 0.0, 70.0, 30.0, 40.0, 30.0, 40.0, 0.0 ],
+  "freeze_frame" : [ {
+    "teammate" : false,
+    "actor" : false,
+    "keeper" : false,
+    "location" : [ 60.0, 8.0 ]
+  }, {
+    "teammate" : true,
+    "actor" : true,
+    "keeper" : false,
+    "location" : [ 54.6, 4.4 ]
+  }, {
+    "teammate" : true,
+    "actor" : false,
+    "keeper" : false,
+    "location" : [ 50.0, 10.0 ]
+  } ]
+}, {
+  "event_uuid" : "9107d374-2942-4876-a14f-1b9f86901c15",
+  "visible_area" : [ 90.0, 10.0, 120.0, 0.0, 120.0, 80.0, 90.0, 70.0, 90.0, 10.0 ],
+  "freeze_frame" : [ {
+    "teammate" : false,
+    "actor" : false,
+    "keeper" : false,
+    "location" : [ 95.0, 40.0 ]
+  }, {
+    "teammate" : true,
+    "actor" : false,
+    "keeper" : false,
+    "location" : [ 100.0, 50.0 ]
+  }, {
+    "teammate" : false,
+    "actor" : false,
+    "keeper" : false,
+    "location" : [ 112.0, 35.0 ]
+  }, {
+    "teammate" : true,
+    "actor" : true,
+    "keeper" : false,
+    "location" : [ 113.9, 26.4 ]
+  }, {
+    "teammate" : false,
+    "actor" : false,
+    "keeper" : true,
+    "location" : [ 118.0, 39.0 ]
+  }, {
+    "teammate" : true,
+    "actor" : false,
+    "keeper" : false,
+    "location" : [ 110.0, 30.0 ]
+  }, {
+    "teammate" : false,
+    "actor" : false,
+    "keeper" : false,
+    "location" : [ 108.0, 25.0 ]
+  } ]
+}, {
+  "event_uuid" : "d9cbb43c-e1a4-45d1-a4b9-2151657bb62a",
+  "visible_area" : [ 70.0, 0.0, 120.0, 0.0, 120.0, 80.0, 70.0, 80.0, 70.0, 0.0 ],
+  "freeze_frame" : [ {
+    "teammate" : true,
+    "actor" : true,
+    "keeper" : false,
+    "location" : [ 91.4, 24.1 ]
+  }, {
+    "teammate" : false,
+    "actor" : false,
+    "keeper" : false,
+    "location" : [ 95.0, 20.0 ]
+  }, {
+    "teammate" : false,
+    "actor" : false,
+    "keeper" : true,
+    "location" : [ 119.0, 40.0 ]
+  }, {
+    "teammate" : true,
+    "actor" : false,
+    "keeper" : false,
+    "location" : [ 80.0, 30.0 ]
+  } ]
+}, {
+  "event_uuid" : "1b7c2d3e-4f50-4a61-9b72-8c93d4e5f601",
+  "visible_area" : [ 40.0, 20.0, 80.0, 20.0, 80.0, 60.0, 40.0, 60.0, 40.0, 20.0 ],
+  "freeze_frame" : [ {
+    "teammate" : true,
+    "actor" : true,
+    "keeper" : false,
+    "location" : [ 60.0, 40.0 ]
+  }, {
+    "teammate" : false,
+    "actor" : false,
+    "keeper" : false,
+    "location" : [ 65.0, 45.0 ]
+  } ]
+}, {
+  "event_uuid" : "2c8d3e4f-5061-4b72-8c83-9da4e5f60712",
+  "visible_area" : [ 90.0, 10.0, 120.0, 10.0, 120.0, 70.0, 90.0, 70.0, 90.0, 10.0 ],
+  "freeze_frame" : [ {
+    "teammate" : false,
+    "actor" : false,
+    "keeper" : true,
+    "location" : [ 118.0, 40.0 ]
+  }, {
+    "teammate" : true,
+    "actor" : true,
+    "keeper" : false,
+    "location" : [ 100.0, 35.0 ]
+  }, {
+    "teammate" : false,
+    "actor" : false,
+    "keeper" : false,
+    "location" : [ 104.0, 30.0 ]
+  } ]
+} ]

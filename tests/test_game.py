@@ -1,4 +1,5 @@
 import dataclasses
+import inspect
 import os
 import unittest
 
@@ -15,7 +16,7 @@ try:
 except ModuleNotFoundError:
     import pandera as pa
 from databallpy.game import Game
-from databallpy.schemas import EventData, TrackingData
+from databallpy.schemas import EventData, FreezeFrameData, TrackingData
 from databallpy.utils.errors import DataBallPyError
 from databallpy.utils.get_game import get_game
 from databallpy.utils.warnings import DataBallPyWarning
@@ -873,6 +874,52 @@ class TestGame(unittest.TestCase):
                 pass_extras=self.expected_game_tracab_opta.pass_extras,
                 dribble_extras=self.expected_game_tracab_opta.dribble_extras,
             )
+
+    def test_game_post_init_freeze_frame_data(self):
+        game = self.expected_game_tracab_opta
+        with self.assertRaises(TypeError):
+            dataclasses.replace(game, freeze_frame_data=pd.DataFrame())
+        with self.assertRaises(ValueError):
+            dataclasses.replace(
+                game,
+                freeze_frame_data=FreezeFrameData(
+                    {"ball_x": [1.0, 2.0]},
+                    index=pd.Index([3, 3], name="event_id"),
+                ),
+            )
+        res = dataclasses.replace(
+            game,
+            freeze_frame_data=FreezeFrameData(
+                {"ball_x": [1.0, 2.0], "visible_area": [[[0.0, 1.0]], []]},
+                index=pd.Index([3, 4], name="event_id"),
+            ),
+        )
+        assert res != game
+        copied = res.copy()
+        assert copied == res
+        assert isinstance(copied.freeze_frame_data, FreezeFrameData)
+        # the polygons of the copy can be changed without changing the original
+        copied.freeze_frame_data.loc[3, "visible_area"].append([2.0, 3.0])
+        assert res.freeze_frame_data.loc[3, "visible_area"] == [[0.0, 1.0]]
+
+    def test_game_freeze_frame_data_keyword_only(self):
+        parameters = inspect.signature(Game).parameters
+        assert parameters["freeze_frame_data"].kind == inspect.Parameter.KEYWORD_ONLY
+        # the positional order of the other fields is unchanged
+        positional = [
+            name
+            for name, parameter in parameters.items()
+            if parameter.kind == inspect.Parameter.POSITIONAL_OR_KEYWORD
+        ]
+        assert positional[-7:] == [
+            "pass_extras",
+            "allow_synchronise_tracking_and_event_data",
+            "_is_synchronised",
+            "_tracking_timestamp_is_precise",
+            "_event_timestamp_is_precise",
+            "_periods_changed_playing_direction",
+            "_check_inputs_",
+        ]
 
     def test_preprosessing_status(self):
         game = self.game_to_sync.copy()

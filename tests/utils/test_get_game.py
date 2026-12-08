@@ -1,5 +1,7 @@
 import datetime as dt
+import json
 import os
+import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
@@ -10,6 +12,8 @@ from databallpy.data_parsers.event_data_parsers import (
     load_instat_event_data,
     load_metrica_event_data,
     load_opta_event_data,
+    load_statsbomb_360_data,
+    load_statsbomb_event_data,
 )
 from databallpy.data_parsers.tracking_data_parsers import (
     load_inmotio_tracking_data,
@@ -18,7 +22,7 @@ from databallpy.data_parsers.tracking_data_parsers import (
 )
 from databallpy.features.expected_values import get_xt
 from databallpy.game import Game
-from databallpy.schemas import EventData, TrackingData
+from databallpy.schemas import EventData, FreezeFrameData, TrackingData
 from databallpy.utils.constants import MISSING_INT
 from databallpy.utils.event_extras import get_event_extras_from_dataframe
 from databallpy.utils.get_game import (
@@ -446,6 +450,7 @@ class TestGetGame(unittest.TestCase):
         self.statsbomb_event_loc = "tests/test_data/statsbomb_event_test.json"
         self.statsbomb_match_loc = "tests/test_data/statsbomb_match_test.json"
         self.statsbomb_lineup_loc = "tests/test_data/statsbomb_lineup_test.json"
+        self.statsbomb_360_loc = "tests/test_data/statsbomb_360_test.json"
 
         self.fifa_event_loc = "tests/test_data/fifa_events_test.json"
         self.fifa_metadata_loc = "tests/test_data/fifa_metadata_test.json"
@@ -754,6 +759,116 @@ class TestGetGame(unittest.TestCase):
             DRIBBLE_EVENTS_STATSBOMB,
         )
         self.assertEqual(res, expected_game_statsbomb)
+
+    def test_get_game_statsbomb_360(self):
+        res = get_game(
+            event_data_loc=self.statsbomb_event_loc,
+            event_match_loc=self.statsbomb_match_loc,
+            event_lineup_loc=self.statsbomb_lineup_loc,
+            event_data_provider="statsbomb",
+            event_360_loc=self.statsbomb_360_loc,
+        )
+        event_data, metadata, _ = load_statsbomb_event_data(
+            self.statsbomb_event_loc,
+            self.statsbomb_match_loc,
+            self.statsbomb_lineup_loc,
+        )
+        expected = load_statsbomb_360_data(
+            self.statsbomb_360_loc, self.statsbomb_lineup_loc, event_data, metadata
+        )
+
+        self.assertIsInstance(res.freeze_frame_data, FreezeFrameData)
+        self.assertEqual(res.freeze_frame_data.provider, "statsbomb")
+        assert_frame_equal(res.freeze_frame_data, expected)
+        # the freeze frames join on the event data
+        joined = res.event_data.join(res.freeze_frame_data, on="event_id")
+        self.assertListEqual(
+            joined.loc[joined["home_18_x"].notna(), "original_event"].to_list(),
+            ["carry", "shot"],
+        )
+        self.assertTrue(
+            (
+                joined.loc[joined["ball_x"].notna(), "start_x"]
+                == joined.loc[joined["ball_x"].notna(), "ball_x"]
+            ).all()
+        )
+
+    def test_get_game_statsbomb_360_second_half_with_carry(self):
+        # two passes in the second half, get_game adds a carry between them and
+        # renumbers the event ids
+        with open(self.statsbomb_lineup_loc, "r", encoding="utf-8") as f:
+            lineup_json = json.load(f)
+        lineup_json[1]["lineup"][2]["positions"] = [
+            {
+                "position_id": 1,
+                "position": "Goalkeeper",
+                "from": "45:00",
+                "to": None,
+                "from_period": 2,
+                "to_period": None,
+            }
+        ]
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            lineup_loc = os.path.join(tmp_dir, "lineup.json")
+            with open(lineup_loc, "w", encoding="utf-8") as f:
+                json.dump(lineup_json, f)
+            res = get_game(
+                event_data_loc="tests/test_data/statsbomb_event_360_test.json",
+                event_match_loc=self.statsbomb_match_loc,
+                event_lineup_loc=lineup_loc,
+                event_data_provider="statsbomb",
+                event_360_loc=self.statsbomb_360_loc,
+            )
+
+        self.assertListEqual(
+            res.event_data["original_event"].to_list(), ["pass", "carry", "pass"]
+        )
+        ffd = res.freeze_frame_data
+        self.assertListEqual(ffd.index.to_list(), [0, 2])
+        self.assertAlmostEqual(ffd.loc[0, "ball_x"], -0.4375)
+        self.assertAlmostEqual(ffd.loc[0, "home_18_x"], 0.0)
+        self.assertAlmostEqual(ffd.loc[0, "away_u1_x"], 4.375)
+        self.assertAlmostEqual(ffd.loc[0, "away_u1_y"], -4.25)
+        self.assertTrue(np.isnan(ffd.loc[0, "away_15_x"]))
+        self.assertAlmostEqual(ffd.loc[2, "ball_x"], 34.5625)
+        self.assertAlmostEqual(ffd.loc[2, "ball_y"], 4.675)
+        self.assertAlmostEqual(ffd.loc[2, "home_18_x"], 35.0)
+        self.assertAlmostEqual(ffd.loc[2, "home_18_y"], 4.25)
+        self.assertAlmostEqual(ffd.loc[2, "away_15_x"], 50.75)
+        self.assertAlmostEqual(ffd.loc[2, "away_15_y"], 0.0)
+        self.assertAlmostEqual(ffd.loc[2, "away_u1_x"], 38.5)
+        self.assertAlmostEqual(ffd.loc[2, "away_u1_y"], 8.5)
+
+    def test_get_game_360_without_event_data(self):
+        with self.assertRaises(ValueError):
+            get_game(
+                tracking_data_loc=self.td_tracab_loc,
+                tracking_metadata_loc=self.md_tracab_loc,
+                tracking_data_provider="tracab",
+                event_match_loc=self.statsbomb_match_loc,
+                event_lineup_loc=self.statsbomb_lineup_loc,
+                event_data_provider="statsbomb",
+                event_360_loc=self.statsbomb_360_loc,
+            )
+
+    def test_get_game_statsbomb_without_360(self):
+        res = get_game(
+            event_data_loc=self.statsbomb_event_loc,
+            event_match_loc=self.statsbomb_match_loc,
+            event_lineup_loc=self.statsbomb_lineup_loc,
+            event_data_provider="statsbomb",
+        )
+        self.assertIsInstance(res.freeze_frame_data, FreezeFrameData)
+        self.assertEqual(len(res.freeze_frame_data), 0)
+
+    def test_get_game_360_wrong_provider(self):
+        with self.assertRaises(ValueError):
+            get_game(
+                event_data_loc=self.ed_opta_loc,
+                event_metadata_loc=self.md_opta_loc,
+                event_data_provider="opta",
+                event_360_loc=self.statsbomb_360_loc,
+            )
 
     def test_get_game_statsbomb_input_missing(self):
         with self.assertRaises(ValueError):
