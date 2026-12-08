@@ -47,6 +47,15 @@ class FreezeFrameData(pd.DataFrame):
         return wrapper
 
     def copy(self, deep: bool = True) -> "FreezeFrameData":
+        """Make a copy of the freeze frame data.
+
+        Args:
+            deep (bool, optional): whether to copy the data, including the
+                visible area polygons, or only the references. Defaults to True.
+
+        Returns:
+            FreezeFrameData: the copied freeze frame data
+        """
         copied = super().copy(deep=deep)
         if deep and "visible_area" in copied.columns:
             # the polygons are lists, which a deep copy of pandas does not copy
