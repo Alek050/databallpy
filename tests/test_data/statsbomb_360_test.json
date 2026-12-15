@@ -80,37 +80,4 @@
     "keeper" : false,
     "location" : [ 80.0, 30.0 ]
   } ]
-}, {
-  "event_uuid" : "1b7c2d3e-4f50-4a61-9b72-8c93d4e5f601",
-  "visible_area" : [ 40.0, 20.0, 80.0, 20.0, 80.0, 60.0, 40.0, 60.0, 40.0, 20.0 ],
-  "freeze_frame" : [ {
-    "teammate" : true,
-    "actor" : true,
-    "keeper" : false,
-    "location" : [ 60.0, 40.0 ]
-  }, {
-    "teammate" : false,
-    "actor" : false,
-    "keeper" : false,
-    "location" : [ 65.0, 45.0 ]
-  } ]
-}, {
-  "event_uuid" : "2c8d3e4f-5061-4b72-8c83-9da4e5f60712",
-  "visible_area" : [ 90.0, 10.0, 120.0, 10.0, 120.0, 70.0, 90.0, 70.0, 90.0, 10.0 ],
-  "freeze_frame" : [ {
-    "teammate" : false,
-    "actor" : false,
-    "keeper" : true,
-    "location" : [ 118.0, 40.0 ]
-  }, {
-    "teammate" : true,
-    "actor" : true,
-    "keeper" : false,
-    "location" : [ 100.0, 35.0 ]
-  }, {
-    "teammate" : false,
-    "actor" : false,
-    "keeper" : false,
-    "location" : [ 104.0, 30.0 ]
-  } ]
 } ]

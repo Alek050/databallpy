@@ -1,6 +1,7 @@
 import json
 import os
 import warnings
+from collections import defaultdict
 
 import numpy as np
 import pandas as pd
@@ -61,6 +62,9 @@ SPADL_KEEPER_SAVES = [
 
 # number of anonymous columns per team in the freeze frame data
 N_ANONYMOUS_PLAYERS = 11
+# the largest distance in meters between the actor in a freeze frame and the start
+# location of the event for which the actor is at the location of the event
+MAX_ACTOR_DISTANCE = 1.0
 
 
 def load_statsbomb_event_data(
@@ -123,22 +127,23 @@ def load_statsbomb_360_data(
     frame is linked to the event in the event data with the same StatsBomb event id
     (the ``original_event_id``), so the event data should be loaded first with
     ``load_statsbomb_event_data()``. Events without a freeze frame are not in the
-    output.
+    output. Freeze frames of events that are not in the event data are ignored, with
+    one warning that says how many frames could not be matched.
 
-    The locations are converted like the event data: in meters, with (0, 0) being
-    the center of the pitch, and with the home team playing from left to right. The
-    ball location is the start location of the event. The actor of the event and the
-    goalkeepers get their own column id (e.g. ``home_7_x``), the goalkeepers are found
-    with the positions in the lineup file. All other visible players are stored in the
-    anonymous columns ``home_u1_x`` to ``home_u11_y`` and ``away_u1_x`` to
-    ``away_u11_y``, ordered by their distance to the ball. When the event has no
-    location, they keep the order of the 360 file. When more than 11 players of a
-    team are anonymous, only the 11 closest to the ball are kept, with a warning.
+    The locations are converted like the event data: in meters, with (0, 0) being the
+    center of the pitch and the home team playing from left to right. The goalkeepers
+    are found with the positions in the lineup file. See ``FreezeFrameData`` for an
+    explanation of the columns.
 
-    A keeper only gets a column id when exactly one player of that team is flagged
-    as keeper and that player is not the actor; otherwise the flagged keepers are
-    stored in the anonymous columns. The actor gets its column id first, so an actor
-    that is also a keeper keeps the column id of the actor.
+    StatsBomb gives the 360 locations from the view of the team of the event, but
+    some frames are a copy of the frame of an event of the opponent, rotated 180
+    degrees. These frames are recognised because the actor is not at the location of
+    the event, while the frame of an opponent's event, with its actor at the location
+    of that event, has exactly the same locations. When the ``teammate`` flags are the
+    inverse of those of the opponent's frame, only the locations are mirrored. When
+    the flags are the same, the frame is used as the frame of the opponent's event:
+    the locations are mirrored, the teams are swapped and the actor is the player of
+    the opponent's event. Other frames are used as they are.
 
     Args:
         three_sixty_loc (str): location of the 360 .json file.
@@ -215,9 +220,10 @@ def _three_sixty_locations_to_meters(
 
     Args:
         locations (np.ndarray): the locations in yards, shape (n, 2), seen from the
-            team of the event that plays from left to right.
+            team that plays from left to right.
         pitch_dimensions (tuple): the length and width of the pitch in meters.
-        is_home (bool): whether the event is of the home team.
+        is_home (bool): whether the team that plays from left to right in the
+            locations is the home team.
 
     Returns:
         np.ndarray: the locations in meters, shape (n, 2)
@@ -248,107 +254,340 @@ def _get_freeze_frame_data(
         FreezeFrameData: the freeze frames of the game, indexed by event_id.
     """
     frames = {frame["event_uuid"]: frame for frame in frames_json}
+    _warn_unmatched_frames(frames, event_data)
+    events = event_data[event_data["original_event_id"].isin(frames.keys())]
+    owners = _get_frame_owners(frames, events, metadata, pitch_dimensions)
+
     team_ids = {"home": metadata.home_team_id, "away": metadata.away_team_id}
     shirt_nums = {
-        "home": dict(
-            zip(metadata.home_players["id"], metadata.home_players["shirt_num"])
-        ),
-        "away": dict(
-            zip(metadata.away_players["id"], metadata.away_players["shirt_num"])
-        ),
+        side: dict(zip(players["id"], players["shirt_num"]))
+        for side, players in [
+            ("home", metadata.home_players),
+            ("away", metadata.away_players),
+        ]
+    }
+    rows = {}
+    n_events_too_many_players = 0
+    for event in events.itertuples(index=False):
+        owner, is_mirrored = owners[event.original_event_id]
+        side = "home" if owner.team_id == metadata.home_team_id else "away"
+        actor_shirt = shirt_nums[side].get(owner.player_id, MISSING_INT)
+        event_time = (event.period_id, event.minutes * 60 + event.seconds)
+        rows[event.event_id], has_too_many_players = _get_freeze_frame_row(
+            frames[event.original_event_id],
+            ball_location=(event.start_x, event.start_y),
+            teammate_side=side,
+            is_mirrored=is_mirrored,
+            actor_column=None if actor_shirt == MISSING_INT else f"{side}_{actor_shirt}",
+            keeper_columns=_get_keeper_columns(keeper_spells, team_ids, event_time),
+            pitch_dimensions=pitch_dimensions,
+        )
+        n_events_too_many_players += has_too_many_players
+
+    if n_events_too_many_players > 0:
+        message = (
+            f"The freeze frames of {n_events_too_many_players} events have more than "
+            f"{N_ANONYMOUS_PLAYERS} unidentified players of a team, only the "
+            f"{N_ANONYMOUS_PLAYERS} closest to the ball are kept."
+        )
+        LOGGER.warning(message)
+        warnings.warn(message=message, category=DataBallPyWarning)
+
+    columns = _get_freeze_frame_columns(rows)
+    freeze_frame_data = pd.DataFrame(
+        list(rows.values()),
+        index=pd.Index(list(rows.keys()), name="event_id", dtype="int64"),
+        columns=columns + ["visible_area"],
+    )
+    freeze_frame_data[columns] = freeze_frame_data[columns].astype("float64")
+    freeze_frame_data["visible_area"] = freeze_frame_data["visible_area"].astype(object)
+    return FreezeFrameData(freeze_frame_data.sort_index(), provider="statsbomb")
+
+
+def _warn_unmatched_frames(frames: dict, event_data: pd.DataFrame) -> None:
+    """Function to raise one warning for the freeze frames of events that are not in
+    the event data, for instance when the 360 file is of another game.
+
+    Args:
+        frames (dict): the 360 frames by StatsBomb event id
+        event_data (pd.DataFrame): the event data of the game
+    """
+    n_unmatched = len(frames.keys() - set(event_data["original_event_id"]))
+    if n_unmatched == 0:
+        return
+
+    message = (
+        f"{n_unmatched} of the {len(frames)} freeze frames in the 360 file could not "
+        "be matched to an event in the event data and are ignored."
+    )
+    if n_unmatched == len(frames):
+        message += " Is the 360 file of the same game as the event data?"
+    LOGGER.warning(message)
+    warnings.warn(message=message, category=DataBallPyWarning)
+
+
+def _get_actor_distance(
+    frame: dict, event: tuple, home_team_id: int, pitch_dimensions: tuple
+) -> float:
+    """Function to get the distance between the actor in a freeze frame and the start
+    location of the event, with the locations seen from the team of the event.
+
+    Args:
+        frame (dict): the 360 frame of the event
+        event (tuple): the event, a row of the event data
+        home_team_id (int): the id of the home team
+        pitch_dimensions (tuple): the length and width of the pitch in meters
+
+    Returns:
+        float: the distance in meters, NaN if the frame does not have exactly one
+            actor or the event has no location.
+    """
+    actors = [player["location"] for player in frame["freeze_frame"] if player["actor"]]
+    if len(actors) != 1:
+        return np.nan
+    actor_x, actor_y = _three_sixty_locations_to_meters(
+        np.array(actors, dtype=float), pitch_dimensions, event.team_id == home_team_id
+    )[0]
+    return float(np.hypot(actor_x - event.start_x, actor_y - event.start_y))
+
+
+def _get_frame_owners(
+    frames: dict, events: pd.DataFrame, metadata: Metadata, pitch_dimensions: tuple
+) -> dict[str, tuple[tuple, bool]]:
+    """Function to correct the freeze frames that are a copy of the frame of an
+    opponent's event, rotated 180 degrees. A frame is such a copy when its actor is
+    not at the location of the event, and the frame of an opponent's event, with
+    its actor at the location of that event, has exactly the same locations.
+
+    - When the ``teammate`` flags are the inverse of those in the opponent's frame,
+      only the locations are seen from the opponent: the frame is mirrored.
+    - When the flags are the same, the flags are of the opponent too: the frame
+      belongs to the opponent's event and is not mirrored for that event.
+
+    Other frames belong to their own event and are not mirrored.
+
+    Args:
+        frames (dict): the 360 frames by StatsBomb event id
+        events (pd.DataFrame): the events that have a freeze frame
+        metadata (Metadata): the metadata of the game
+        pitch_dimensions (tuple): the length and width of the pitch in meters
+
+    Returns:
+        dict[str, tuple[tuple, bool]]: for every StatsBomb event id the event that
+            the frame belongs to, so the event of the ``teammate`` and ``actor``
+            flags, and whether the locations are seen from the opponent of that event.
+    """
+    events_by_id = {
+        event.original_event_id: event
+        for event in events.drop_duplicates("original_event_id").itertuples(index=False)
+    }
+    distances = {
+        event_id: _get_actor_distance(
+            frames[event_id], event, metadata.home_team_id, pitch_dimensions
+        )
+        for event_id, event in events_by_id.items()
+    }
+    locations = {
+        event_id: _get_frame_locations(frames[event_id]) for event_id in events_by_id
+    }
+    same_locations = defaultdict(list)
+    for event_id, frame_locations in locations.items():
+        same_locations[frame_locations].append(event_id)
+
+    owners = {}
+    n_mirrored, n_swapped = 0, 0
+    for event_id, event in events_by_id.items():
+        owners[event_id] = (event, False)
+        if not distances[event_id] > MAX_ACTOR_DISTANCE:
+            continue
+        originals = [
+            other_id
+            for other_id in same_locations[locations[event_id]]
+            if events_by_id[other_id].team_id != event.team_id
+            and distances[other_id] <= MAX_ACTOR_DISTANCE
+        ]
+        if len(originals) == 0:
+            continue
+
+        # with more than one original, the first opponent's event is used, these
+        # are events of the same player at the same moment, like a duel and a carry
+        teammates = [player["teammate"] for player in frames[event_id]["freeze_frame"]]
+        original_teammates = [
+            player["teammate"] for player in frames[originals[0]]["freeze_frame"]
+        ]
+        if teammates == original_teammates:
+            owners[event_id] = (events_by_id[originals[0]], False)
+            n_swapped += 1
+        elif all(a != b for a, b in zip(teammates, original_teammates)):
+            owners[event_id] = (event, True)
+            n_mirrored += 1
+
+    if n_mirrored + n_swapped > 0:
+        LOGGER.info(
+            f"Corrected {n_mirrored + n_swapped} freeze frames that were a copy of "
+            f"the frame of an opponent's event: {n_mirrored} were mirrored, and "
+            f"{n_swapped} were mirrored and given to the opponent's event."
+        )
+    return owners
+
+
+def _get_frame_locations(frame: dict) -> tuple:
+    """Function to get the locations of all players in a 360 frame, in the order of
+    the 360 file, to find frames with exactly the same locations.
+
+    Args:
+        frame (dict): the 360 frame
+
+    Returns:
+        tuple: the (x, y) location of every player in the frame
+    """
+    return tuple(tuple(player["location"]) for player in frame["freeze_frame"])
+
+
+def _get_keeper_columns(
+    keeper_spells: list[tuple], team_ids: dict, event_time: tuple
+) -> dict[str, str | None]:
+    """Function to get the column id of the goalkeeper of both teams at the moment of
+    an event.
+
+    Args:
+        keeper_spells (list[tuple]): the goalkeeper spells, see _get_keeper_spells()
+        team_ids (dict): the team id of the home and the away team
+        event_time (tuple): the period and the seconds in the period of the event
+
+    Returns:
+        dict[str, str | None]: the column id of the keeper of the home and the away
+            team, None if no goalkeeper is found in the lineup.
+    """
+    return {
+        side: next(
+            (
+                f"{side}_{jersey}"
+                for spell_team_id, jersey, start, end in keeper_spells
+                if spell_team_id == team_ids[side] and start <= event_time < end
+            ),
+            None,
+        )
+        for side in ["home", "away"]
     }
 
-    events = event_data[event_data["original_event_id"].isin(frames.keys())]
-    rows = {}
-    for event_id, uuid, team_id, player_id, period_id, minutes, seconds, x, y in zip(
-        events["event_id"],
-        events["original_event_id"],
-        events["team_id"],
-        events["player_id"],
-        events["period_id"],
-        events["minutes"],
-        events["seconds"],
-        events["start_x"],
-        events["start_y"],
-    ):
-        frame = frames[uuid]
-        is_home = team_id == metadata.home_team_id
-        event_side, other_side = ("home", "away") if is_home else ("away", "home")
-        event_time = (period_id, minutes * 60 + seconds)
 
-        actor_shirt = shirt_nums[event_side].get(player_id, MISSING_INT)
-        actor_column = (
-            None if actor_shirt == MISSING_INT else f"{event_side}_{actor_shirt}"
+def _get_column_ids(
+    players: list[dict],
+    sides: list[str],
+    actor_column: str | None,
+    keeper_columns: dict[str, str | None],
+) -> list[str | None]:
+    """Function to get the column id of the identified players in a 360 frame. The
+    actor gets its column id first, so an actor that is also a keeper keeps the
+    column id of the actor. A keeper only gets a column id when exactly one player of
+    that team is flagged as keeper and that player is not the actor; with more than
+    one flagged keeper it is unknown who is who.
+
+    Args:
+        players (list[dict]): the players of the 360 frame
+        sides (list[str]): the side ("home" or "away") of every player
+        actor_column (str | None): the column id of the actor, None if unknown
+        keeper_columns (dict[str, str | None]): the column id of the keeper of both
+            sides, see _get_keeper_columns()
+
+    Returns:
+        list[str | None]: the column id of every player, None for anonymous players
+    """
+    column_ids = [None] * len(players)
+    actors = [i for i, player in enumerate(players) if player["actor"]]
+    if actor_column is not None and len(actors) == 1:
+        column_ids[actors[0]] = actor_column
+
+    for side, keeper_column in keeper_columns.items():
+        keepers = [
+            i
+            for i, player in enumerate(players)
+            if player["keeper"] and not player["actor"] and sides[i] == side
+        ]
+        if keeper_column not in (None, actor_column) and len(keepers) == 1:
+            column_ids[keepers[0]] = keeper_column
+    return column_ids
+
+
+def _get_freeze_frame_row(
+    frame: dict,
+    ball_location: tuple[float, float],
+    teammate_side: str,
+    is_mirrored: bool,
+    actor_column: str | None,
+    keeper_columns: dict[str, str | None],
+    pitch_dimensions: tuple,
+) -> tuple[dict, bool]:
+    """Function to create the row of an event in the freeze frame data.
+
+    Args:
+        frame (dict): the 360 frame of the event
+        ball_location (tuple[float, float]): the start location of the event
+        teammate_side (str): the side ("home" or "away") of the players with the
+            ``teammate`` flag
+        is_mirrored (bool): whether the locations are seen from the opponent of the
+            teammates instead of from the teammates
+        actor_column (str | None): the column id of the actor, None if unknown
+        keeper_columns (dict[str, str | None]): the column id of the keeper of both
+            sides, see _get_keeper_columns()
+        pitch_dimensions (tuple): the length and width of the pitch in meters
+
+    Returns:
+        tuple[dict, bool]: the row with the locations by column, and whether players
+            were left out because a team has more than N_ANONYMOUS_PLAYERS
+            anonymous players.
+    """
+    other_side = "away" if teammate_side == "home" else "home"
+    view_is_home = (teammate_side == "home") != is_mirrored
+    players = frame["freeze_frame"]
+    sides = [teammate_side if player["teammate"] else other_side for player in players]
+    locations = _three_sixty_locations_to_meters(
+        np.array([player["location"] for player in players], dtype=float).reshape(-1, 2),
+        pitch_dimensions,
+        view_is_home,
+    )
+    column_ids = _get_column_ids(players, sides, actor_column, keeper_columns)
+
+    ball_x, ball_y = ball_location
+    row = {"ball_x": ball_x, "ball_y": ball_y}
+    anonymous = {"home": [], "away": []}
+    for side, column_id, location in zip(sides, column_ids, locations):
+        if column_id is None:
+            anonymous[side].append(location)
+        else:
+            row[f"{column_id}_x"], row[f"{column_id}_y"] = location
+
+    has_too_many_players = False
+    for side, side_locations in anonymous.items():
+        has_too_many_players |= len(side_locations) > N_ANONYMOUS_PLAYERS
+        side_locations = np.array(side_locations).reshape(-1, 2)
+        # without a ball location all distances are NaN and the stable sort keeps
+        # the order of the 360 file
+        distances = np.hypot(
+            side_locations[:, 0] - ball_x, side_locations[:, 1] - ball_y
         )
-        keeper_columns = {}
-        for side in ["home", "away"]:
-            keeper_columns[side] = next(
-                (
-                    f"{side}_{jersey}"
-                    for spell_team_id, jersey, start, end in keeper_spells
-                    if spell_team_id == team_ids[side] and start <= event_time < end
-                ),
-                None,
-            )
+        order = np.argsort(distances, kind="stable")[:N_ANONYMOUS_PLAYERS]
+        for slot, idx in enumerate(order, start=1):
+            row[f"{side}_u{slot}_x"], row[f"{side}_u{slot}_y"] = side_locations[idx]
 
-        players = frame["freeze_frame"]
-        locations = _three_sixty_locations_to_meters(
-            np.array([player["location"] for player in players], dtype=float).reshape(
-                -1, 2
-            ),
-            pitch_dimensions,
-            is_home,
-        )
-        sides = [event_side if player["teammate"] else other_side for player in players]
-        column_ids = [None] * len(players)
+    visible_area = np.array(frame.get("visible_area", []), dtype=float)
+    row["visible_area"] = _three_sixty_locations_to_meters(
+        visible_area.reshape(-1, 2), pitch_dimensions, view_is_home
+    ).tolist()
+    return row, has_too_many_players
 
-        # the actor is reserved first, an actor that is also a keeper keeps the
-        # column id of the actor
-        actors = [i for i, player in enumerate(players) if player["actor"]]
-        if actor_column is not None and len(actors) == 1:
-            column_ids[actors[0]] = actor_column
 
-        # with more than one flagged keeper on a side, it is unknown who is who
-        for side in ["home", "away"]:
-            keepers = [
-                i
-                for i, player in enumerate(players)
-                if player["keeper"] and not player["actor"] and sides[i] == side
-            ]
-            if keeper_columns[side] not in (None, actor_column) and len(keepers) == 1:
-                column_ids[keepers[0]] = keeper_columns[side]
+def _get_freeze_frame_columns(rows: dict) -> list[str]:
+    """Function to get the location columns of the freeze frame data: the ball, then
+    per team the identified players by jersey number and the anonymous players.
 
-        row = {"ball_x": x, "ball_y": y}
-        anonymous = {"home": [], "away": []}
-        for side, column_id, location in zip(sides, column_ids, locations):
-            if column_id is None:
-                anonymous[side].append(location)
-            else:
-                row[f"{column_id}_x"], row[f"{column_id}_y"] = location
+    Args:
+        rows (dict): the rows of the freeze frame data by event_id
 
-        for side, side_locations in anonymous.items():
-            if len(side_locations) > N_ANONYMOUS_PLAYERS:
-                message = (
-                    f"The freeze frame of event {event_id} has {len(side_locations)} "
-                    f"unidentified {side} players, only the {N_ANONYMOUS_PLAYERS} "
-                    "closest to the ball are kept."
-                )
-                LOGGER.warning(message)
-                warnings.warn(message=message, category=DataBallPyWarning)
-            side_locations = np.array(side_locations).reshape(-1, 2)
-            # without a ball location all distances are NaN and the stable sort keeps
-            # the order of the 360 file
-            distances = np.hypot(side_locations[:, 0] - x, side_locations[:, 1] - y)
-            order = np.argsort(distances, kind="stable")[:N_ANONYMOUS_PLAYERS]
-            for slot, idx in enumerate(order, start=1):
-                row[f"{side}_u{slot}_x"], row[f"{side}_u{slot}_y"] = side_locations[idx]
-
-        visible_area = np.array(frame.get("visible_area", []), dtype=float)
-        row["visible_area"] = _three_sixty_locations_to_meters(
-            visible_area.reshape(-1, 2), pitch_dimensions, is_home
-        ).tolist()
-        rows[event_id] = row
-
+    Returns:
+        list[str]: the location columns
+    """
     columns = ["ball_x", "ball_y"]
     for side in ["home", "away"]:
         jerseys = sorted(
@@ -363,15 +602,7 @@ def _get_freeze_frame_data(
             f"{side}_u{slot}" for slot in range(1, N_ANONYMOUS_PLAYERS + 1)
         ]:
             columns.extend([f"{column_id}_x", f"{column_id}_y"])
-
-    freeze_frame_data = pd.DataFrame(
-        list(rows.values()),
-        index=pd.Index(list(rows.keys()), name="event_id", dtype="int64"),
-        columns=columns + ["visible_area"],
-    )
-    freeze_frame_data[columns] = freeze_frame_data[columns].astype("float64")
-    freeze_frame_data["visible_area"] = freeze_frame_data["visible_area"].astype(object)
-    return FreezeFrameData(freeze_frame_data.sort_index(), provider="statsbomb")
+    return columns
 
 
 def _check_input_values(loc: str, str_type: str) -> None:
@@ -379,7 +610,8 @@ def _check_input_values(loc: str, str_type: str) -> None:
 
     Args:
         loc (str): location of the file,
-        str_type (str): type of file, should be one of: events_loc, match_loc or lineup_loc
+        str_type (str): type of file, should be one of: events_loc, match_loc,
+            lineup_loc or three_sixty_loc
 
     Returns:
         None

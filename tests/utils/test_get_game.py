@@ -817,7 +817,7 @@ class TestGetGame(unittest.TestCase):
                 event_match_loc=self.statsbomb_match_loc,
                 event_lineup_loc=lineup_loc,
                 event_data_provider="statsbomb",
-                event_360_loc=self.statsbomb_360_loc,
+                event_360_loc="tests/test_data/statsbomb_360_second_half_test.json",
             )
 
         self.assertListEqual(
