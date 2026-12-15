@@ -27,7 +27,8 @@ class FreezeFrameData(pd.DataFrame):
       closest anonymous home player to the ball. For events without a location
       they keep the order of the provider. When more than 11 players of a team are
       anonymous, only the 11 closest to the ball are kept, with a warning.
-    - players that are not in view are NaN.
+    - missing coordinates, for instance of players that are not in the freeze
+      frame, are NaN.
     - ``visible_area``: the polygon of the area that was visible on camera, as a
       list of [x, y] points.
 

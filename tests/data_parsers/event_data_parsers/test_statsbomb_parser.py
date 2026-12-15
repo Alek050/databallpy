@@ -20,6 +20,7 @@ from databallpy.data_parsers.event_data_parsers.statsbomb_parser import (
     _load_event_data,
     _load_metadata,
     _location_to_meters,
+    _three_sixty_locations_to_meters,
     load_statsbomb_360_data,
     load_statsbomb_event_data,
 )
@@ -916,10 +917,34 @@ class TestStatsbomb360MirroredFrames(unittest.TestCase):
         with open(self.lineup_loc, "r", encoding="utf-8") as f:
             self.spells = _get_keeper_spells(json.load(f))
 
-    def _load(self, frames_json: list) -> FreezeFrameData:
+    def _load(
+        self, frames_json: list, event_data: pd.DataFrame | None = None
+    ) -> FreezeFrameData:
         return _get_freeze_frame_data(
-            frames_json, self.spells, self.event_data, self.metadata, (105.0, 68.0)
+            frames_json,
+            self.spells,
+            self.event_data if event_data is None else event_data,
+            self.metadata,
+            (105.0, 68.0),
         )
+
+    def _frame(self, frames: list, event_id: str) -> dict:
+        return next(frame for frame in frames if frame["event_uuid"] == event_id)
+
+    def _add_bonucci_copy(self, seconds_later: float) -> tuple[list, pd.DataFrame]:
+        # the foul won by Chiesa becomes a second Italian event with the frame of
+        # the clearance of Bonucci, some seconds after the clearance
+        frames = json.loads(json.dumps(self.frames_json))
+        chiesa = self._frame(frames, "9aa761a8-94fb-440e-838b-26117b856edf")
+        bonucci = self._frame(frames, "0c67f386-6670-42ca-bf95-f5b4a50d909c")
+        chiesa["freeze_frame"] = json.loads(json.dumps(bonucci["freeze_frame"]))
+        event_data = self.event_data.copy()
+        clearance = event_data["original_event_id"] == bonucci["event_uuid"]
+        foul_won = event_data["original_event_id"] == chiesa["event_uuid"]
+        for column in ["period_id", "minutes", "seconds", "start_x", "start_y"]:
+            event_data.loc[foul_won, column] = event_data.loc[clearance, column].iloc[0]
+        event_data.loc[foul_won, "seconds"] += seconds_later
+        return frames, event_data
 
     def _players(self, row: pd.Series, side: str) -> list[tuple]:
         columns = [c[:-2] for c in row.index if c.startswith(side) and c.endswith("x")]
@@ -1027,3 +1052,60 @@ class TestStatsbomb360MirroredFrames(unittest.TestCase):
         res = self._load(frames)
         foul_won = res.loc[self.event_ids["9aa761a8-94fb-440e-838b-26117b856edf"]]
         self.assertAlmostEqual(foul_won["home_14_x"], -32.196101, places=5)
+
+    def test_distant_opponent_frame_with_same_locations(self):
+        # the frame of Shaw is not used when it is in another period or too long
+        # before the foul won by Chiesa
+        foul = self.event_data["original_event_id"] == (
+            "6c6121d2-4958-4948-b5db-7e6ccb70d9fa"
+        )
+        for column, value in [("period_id", 2), ("seconds", 3.0)]:
+            event_data = self.event_data.copy()
+            event_data.loc[foul, column] = value
+            res = self._load(self.frames_json, event_data)
+            foul_won = res.loc[self.event_ids["9aa761a8-94fb-440e-838b-26117b856edf"]]
+            self.assertAlmostEqual(foul_won["home_14_x"], -32.196101, places=5)
+
+    def test_nearest_opponent_frame_is_used(self):
+        frames, event_data = self._add_bonucci_copy(seconds_later=1.0)
+        res = self._load(frames, event_data)
+        duel = res.loc[self.event_ids["09ed95db-e1f8-4148-9533-a0126a411aa0"]]
+        # the clearance of Bonucci is nearer in time than the copy for Chiesa
+        self.assertAlmostEqual(duel["home_19_x"], -40.1625, places=4)
+        self.assertTrue(np.isnan(duel["home_14_x"]))
+
+    def test_nearest_opponent_frames_disagree_on_actor(self):
+        frames, event_data = self._add_bonucci_copy(seconds_later=0.0)
+        res = self._load(frames, event_data)
+        duel = res.loc[self.event_ids["09ed95db-e1f8-4148-9533-a0126a411aa0"]]
+        # Bonucci and Chiesa are both the actor at the same time, so the frame of
+        # Mount is used as it is: Mount is the actor, on the wrong half
+        self.assertAlmostEqual(duel["away_19_x"], 40.1625, places=4)
+        self.assertAlmostEqual(duel["away_19_y"], 30.09, places=4)
+        self.assertTrue(np.isnan(duel["home_19_x"]))
+
+    def test_same_teammate_flags_other_actor(self):
+        # the duel of Mount has the teammate flags of the frame of Bonucci, but
+        # another actor: the frame is not a full copy and not mirrored either
+        frames = json.loads(json.dumps(self.frames_json))
+        players = self._frame(frames, "09ed95db-e1f8-4148-9533-a0126a411aa0")[
+            "freeze_frame"
+        ]
+        actor = next(i for i, player in enumerate(players) if player["actor"])
+        other = next(
+            i
+            for i, player in enumerate(players)
+            if player["teammate"] and not player["actor"] and not player["keeper"]
+        )
+        players[actor]["actor"], players[other]["actor"] = False, True
+        res = self._load(frames)
+        duel = res.loc[self.event_ids["09ed95db-e1f8-4148-9533-a0126a411aa0"]]
+        expected = _three_sixty_locations_to_meters(
+            np.array([players[other]["location"]]), (105.0, 68.0), is_home=False
+        )[0]
+        self.assertAlmostEqual(duel["away_19_x"], expected[0])
+        self.assertAlmostEqual(duel["away_19_y"], expected[1])
+        self.assertTrue(np.isnan(duel["home_19_x"]))
+        # the ball receipt of Mount still gets the frame of Bonucci
+        receipt = res.loc[self.event_ids["5696a233-328c-443d-9f7e-e41d4e5edea8"]]
+        self.assertAlmostEqual(receipt["home_19_x"], -40.1625, places=4)

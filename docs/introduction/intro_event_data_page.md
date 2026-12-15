@@ -103,12 +103,7 @@ game = get_game(
 freeze_frames = game.freeze_frame_data
 ```
 
-`game.freeze_frame_data` has one row per event that has a freeze frame in the 360 file, indexed by the `event_id` of the event data. Use `game.event_data.join(game.freeze_frame_data, on="event_id")` to add the freeze frames to the events. The columns follow the format of the tracking data, in meters with the home team playing from left to right:
-
-- `ball_x` and `ball_y`: the start location of the event, since the 360 data has no ball location.
-- the actor of the event and the goalkeepers get their own column id, for instance `home_18_x` and `home_18_y`. The goalkeeper at the moment of the event is found with the positions in the lineup file. When more than one player of a team is flagged as keeper, or no goalkeeper is found in the lineup, the flagged keepers are stored as anonymous players.
-- the identity of the other players is unknown. They are stored in the anonymous columns `home_u1_x` to `home_u11_y` and `away_u1_x` to `away_u11_y`, ordered by their distance to the ball, so `home_u1` is the closest home player to the ball (except for the actor and the goalkeeper). Players that are not in view are `NaN`. For events without a location the anonymous players keep the order of the 360 file. If more than 11 players of a team are anonymous, only the 11 closest to the ball are kept and a warning is raised.
-- `visible_area`: the polygon of the area that was visible on camera, as a list of `[x, y]` points. Players outside this area can still be in the freeze frame, since StatsBomb places some of them manually.
+`game.freeze_frame_data` has one row per event that has a freeze frame in the 360 file, indexed by the `event_id` of the event data. Use `game.event_data.join(game.freeze_frame_data, on="event_id")` to add the freeze frames to the events. The columns follow the format of the tracking data, in meters with the home team playing from left to right, and are explained in the [FreezeFrameData API](../api_docs/event_data_api.rst). Coordinates that are missing, for instance of players that are not in the freeze frame, are `NaN`. The `visible_area` column holds the area that was visible on camera. Players outside this area can still be in the freeze frame, since StatsBomb places some of them manually.
 
 Some 360 frames of StatsBomb are a copy of the frame of an opponent's event, rotated 180 degrees. DataBallPy recognises these frames and puts them in the right direction. 360 frames of events that are not in the event data are ignored with a warning.
 

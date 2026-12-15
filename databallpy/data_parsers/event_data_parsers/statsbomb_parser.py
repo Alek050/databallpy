@@ -65,6 +65,9 @@ N_ANONYMOUS_PLAYERS = 11
 # the largest distance in meters between the actor in a freeze frame and the start
 # location of the event for which the actor is at the location of the event
 MAX_ACTOR_DISTANCE = 1.0
+# the largest time difference in seconds between a 360 frame that is a copy of the
+# frame of an opponent's event and that event
+MAX_COPY_TIME_DIFFERENCE = 2.0
 
 
 def load_statsbomb_event_data(
@@ -356,15 +359,20 @@ def _get_frame_owners(
 ) -> dict[str, tuple[tuple, bool]]:
     """Function to correct the freeze frames that are a copy of the frame of an
     opponent's event, rotated 180 degrees. A frame is such a copy when its actor is
-    not at the location of the event, and the frame of an opponent's event, with
-    its actor at the location of that event, has exactly the same locations.
+    not at the location of the event, and the frame of an opponent's event in the
+    same period, at most MAX_COPY_TIME_DIFFERENCE seconds away and with its actor at
+    the location of that event, has exactly the same locations.
 
     - When the ``teammate`` flags are the inverse of those in the opponent's frame,
       only the locations are seen from the opponent: the frame is mirrored.
-    - When the flags are the same, the flags are of the opponent too: the frame
-      belongs to the opponent's event and is not mirrored for that event.
+    - When the ``teammate`` and ``actor`` flags are the same, the flags are of the
+      opponent too: the frame belongs to the opponent's event and is not mirrored
+      for that event.
 
-    Other frames belong to their own event and are not mirrored.
+    Opponent's frames with other flags are not used. With more than one opponent's
+    frame, the nearest in time is used. Other frames, and frames of which the
+    nearest opponent's frames disagree on the actor, belong to their own event and
+    are not mirrored.
 
     Args:
         frames (dict): the 360 frames by StatsBomb event id
@@ -400,25 +408,40 @@ def _get_frame_owners(
         owners[event_id] = (event, False)
         if not distances[event_id] > MAX_ACTOR_DISTANCE:
             continue
-        originals = [
-            other_id
-            for other_id in same_locations[locations[event_id]]
-            if events_by_id[other_id].team_id != event.team_id
-            and distances[other_id] <= MAX_ACTOR_DISTANCE
-        ]
+        originals = []
+        for other_id in same_locations[locations[event_id]]:
+            other = events_by_id[other_id]
+            time_difference = abs(_get_event_seconds(other) - _get_event_seconds(event))
+            copy_type = _get_copy_type(frames[event_id], frames[other_id])
+            if (
+                other.team_id != event.team_id
+                and distances[other_id] <= MAX_ACTOR_DISTANCE
+                and other.period_id == event.period_id
+                and time_difference <= MAX_COPY_TIME_DIFFERENCE
+                and copy_type is not None
+            ):
+                originals.append((time_difference, other, copy_type))
         if len(originals) == 0:
             continue
 
-        # with more than one original, the first opponent's event is used, these
-        # are events of the same player at the same moment, like a duel and a carry
-        teammates = [player["teammate"] for player in frames[event_id]["freeze_frame"]]
-        original_teammates = [
-            player["teammate"] for player in frames[originals[0]]["freeze_frame"]
+        min_time_difference = min(original[0] for original in originals)
+        nearest = [
+            (other, copy_type)
+            for time_difference, other, copy_type in originals
+            if time_difference == min_time_difference
         ]
-        if teammates == original_teammates:
-            owners[event_id] = (events_by_id[originals[0]], False)
+        actors = {
+            other.player_id if copy_type == "swapped" else event.player_id
+            for other, copy_type in nearest
+        }
+        if len(actors) > 1:
+            continue
+
+        original, copy_type = nearest[0]
+        if copy_type == "swapped":
+            owners[event_id] = (original, False)
             n_swapped += 1
-        elif all(a != b for a, b in zip(teammates, original_teammates)):
+        else:
             owners[event_id] = (event, True)
             n_mirrored += 1
 
@@ -429,6 +452,48 @@ def _get_frame_owners(
             f"{n_swapped} were mirrored and given to the opponent's event."
         )
     return owners
+
+
+def _get_event_seconds(event: tuple) -> float:
+    """Function to get the time of an event in seconds since the start of the game,
+    based on the minutes and seconds of the event.
+
+    Args:
+        event (tuple): the event, a row of the event data
+
+    Returns:
+        float: the time of the event in seconds
+    """
+    return event.minutes * 60 + event.seconds
+
+
+def _get_copy_type(frame: dict, original_frame: dict) -> str | None:
+    """Function to get how a 360 frame is a copy of the frame of an opponent's event
+    with exactly the same locations, based on the flags of the players.
+
+    Args:
+        frame (dict): the 360 frame that may be a copy
+        original_frame (dict): the 360 frame of the opponent's event
+
+    Returns:
+        str | None: "mirrored" when the ``teammate`` flags are the inverse of those
+            in the original frame, "swapped" when the ``teammate`` and ``actor``
+            flags are the same, and None otherwise.
+    """
+    players = frame["freeze_frame"]
+    original_players = original_frame["freeze_frame"]
+    if all(
+        player["teammate"] != original["teammate"]
+        for player, original in zip(players, original_players)
+    ):
+        return "mirrored"
+    if all(
+        player["teammate"] == original["teammate"]
+        and player["actor"] == original["actor"]
+        for player, original in zip(players, original_players)
+    ):
+        return "swapped"
+    return None
 
 
 def _get_frame_locations(frame: dict) -> tuple:
