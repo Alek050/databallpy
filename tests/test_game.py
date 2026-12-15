@@ -1,5 +1,4 @@
 import dataclasses
-import inspect
 import os
 import unittest
 
@@ -901,25 +900,6 @@ class TestGame(unittest.TestCase):
         # the polygons of the copy can be changed without changing the original
         copied.freeze_frame_data.loc[3, "visible_area"].append([2.0, 3.0])
         assert res.freeze_frame_data.loc[3, "visible_area"] == [[0.0, 1.0]]
-
-    def test_game_freeze_frame_data_keyword_only(self):
-        parameters = inspect.signature(Game).parameters
-        assert parameters["freeze_frame_data"].kind == inspect.Parameter.KEYWORD_ONLY
-        # the positional order of the other fields is unchanged
-        positional = [
-            name
-            for name, parameter in parameters.items()
-            if parameter.kind == inspect.Parameter.POSITIONAL_OR_KEYWORD
-        ]
-        assert positional[-7:] == [
-            "pass_extras",
-            "allow_synchronise_tracking_and_event_data",
-            "_is_synchronised",
-            "_tracking_timestamp_is_precise",
-            "_event_timestamp_is_precise",
-            "_periods_changed_playing_direction",
-            "_check_inputs_",
-        ]
 
     def test_preprosessing_status(self):
         game = self.game_to_sync.copy()

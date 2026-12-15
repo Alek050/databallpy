@@ -9,14 +9,27 @@ class FreezeFrameData(pd.DataFrame):
     is one event that has a freeze frame, indexed by the ``event_id`` of the event
     data, so it can be joined directly with the event data.
 
-    The columns follow the wide format of the tracking data: ``ball_x`` and
-    ``ball_y`` (the start location of the event), and an ``_x`` and ``_y`` column per
-    player. The actor of the event and the goalkeepers get their own column id (for
-    instance ``home_7``). The identity of the other players is unknown, they are
-    stored in anonymous columns (``home_u1`` to ``home_u11`` and ``away_u1`` to
-    ``away_u11``), ordered by their distance to the ball. Players that are not in view
-    are NaN. The ``visible_area`` column holds the polygon of the area that was
-    visible on camera, as a list of [x, y] points.
+    The columns follow the wide format of the tracking data, in meters with the home
+    team playing from left to right:
+
+    - ``ball_x`` and ``ball_y``: the start location of the event, since freeze
+      frames have no ball location.
+    - the actor of the event and the goalkeepers get their own column id, for
+      instance ``home_7_x`` and ``home_7_y``. The goalkeeper is the goalkeeper of the
+      team at the moment of the event in the lineup. A keeper only gets a column id
+      when exactly one player of that team is flagged as keeper and that player is
+      not the actor; otherwise the flagged keepers are anonymous. The actor gets its
+      column id first, so an actor that is also a keeper keeps the column id of the
+      actor.
+    - the identity of the other players is unknown. They are stored in the
+      anonymous columns ``home_u1_x`` to ``home_u11_y`` and ``away_u1_x`` to
+      ``away_u11_y``, ordered by their distance to the ball, so ``home_u1`` is the
+      closest anonymous home player to the ball. For events without a location
+      they keep the order of the provider. When more than 11 players of a team are
+      anonymous, only the 11 closest to the ball are kept, with a warning.
+    - players that are not in view are NaN.
+    - ``visible_area``: the polygon of the area that was visible on camera, as a
+      list of [x, y] points.
 
     Freeze frames are single moments, so there are no velocities or accelerations and
     the time series features of the tracking data do not apply.
