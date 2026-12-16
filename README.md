@@ -71,6 +71,7 @@ Optional extras:
 ```bash
 pip install 'databallpy[kloppy]'             # load any kloppy-supported provider
 pip install 'databallpy[accessible-space]'   # Dangerous Accessible Space
+pip install 'databallpy[statsbombpy]'        # load games with the StatsBomb API
 ```
 
 ## Quick start
