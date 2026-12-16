@@ -60,6 +60,10 @@ SPADL_KEEPER_SAVES = [
     "Smother",
 ]
 
+# the minute at which every period starts, the minutes of the events continue over the
+# periods
+PERIOD_START_MINUTES = {1: 0, 2: 45, 3: 90, 4: 105, 5: 120}
+
 # number of anonymous columns per team in the freeze frame data
 N_ANONYMOUS_PLAYERS = 11
 # the largest distance in meters between the actor in a freeze frame and the start
@@ -963,10 +967,11 @@ def _load_event_data(
                 x_multiplier,
                 y_multiplier,
             )
+        minutes_in_period = event["minute"] - PERIOD_START_MINUTES[event["period"]]
         event_data["datetime"][id] = pd.to_datetime(
             metadata.periods_frames["start_datetime_ed"][event["period"] - 1]
             + pd.to_timedelta(
-                event["minute"] * 60 + event_data["seconds"][id], unit="seconds"
+                minutes_in_period * 60 + event_data["seconds"][id], unit="seconds"
             )
         )
         event_data["original_event"][id] = event["type"]["name"].lower().replace("*", "")

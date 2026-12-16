@@ -178,6 +178,39 @@ class TestStatsbombParser(unittest.TestCase):
         assert_frame_equal(outcome_event_data, expected_outcome_event_data, rtol=1e-3)
         assert outcome_metadata == expected_outcome_metadata
 
+    def test_load_event_data_datetime_per_period(self):
+        with open(self.event_loc, "r", encoding="utf-8") as f:
+            events = json.load(f)
+        # the minutes of StatsBomb continue over the periods
+        times = [(1, 47, 10), (2, 45, 0), (2, 91, 30), (3, 90, 5)]
+        for event, (period, minute, second) in zip(events[2:6], times):
+            event.update(
+                period=period,
+                minute=minute,
+                second=second,
+                timestamp=f"00:00:{second:02d}.000",
+            )
+
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            events_loc = os.path.join(tmp_dir, "events.json")
+            with open(events_loc, "w", encoding="utf-8") as f:
+                json.dump(events[:6], f)
+            event_data, _, _ = _load_event_data(
+                events_loc=events_loc,
+                metadata=MD_STATSBOMB.copy(),
+                pitch_dimensions=(105.0, 68.0),
+            )
+
+        starts = MD_STATSBOMB.periods_frames["start_datetime_ed"]
+        assert event_data["period_id"].to_list() == [1, 2, 2, 3]
+        assert event_data["datetime"].to_list()[:3] == [
+            starts[0] + pd.Timedelta(minutes=47, seconds=10),
+            starts[1],
+            starts[1] + pd.Timedelta(minutes=46, seconds=30),
+        ]
+        # the start of extra time is unknown
+        assert pd.isna(event_data["datetime"].iloc[3])
+
     def test_load_statsbomb_event_data(self):
         expected_outcome_event_data = ED_STATSBOMB
         expected_outcome_metadata = MD_STATSBOMB

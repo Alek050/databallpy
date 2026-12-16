@@ -26,6 +26,7 @@
 - Added the StatsBomb open data: `get_open_game(provider="statsbomb", game_id=...)` loads a game, including the 360 freeze frames if available, and `get_statsbomb_open_match_ids()` lists all available matches
 - StatsBomb games with an unknown kick-off time or with players with the same shirt number can now be loaded, with a warning. Event data is now allowed from 1950 instead of 1975
 - Fixed synchronisation of games where only a part of the tracking data is loaded (`frames`/`period_id`): the event datetimes are aligned on the period start in the metadata instead of on the first loaded tracking frame, and events after the last tracking frame are no longer forced onto the last frames
+- Fixed the `datetime` of StatsBomb events in the second half, which was 45 minutes too late. Events in extra time and penalty shootouts still have no `datetime`, since the start of these periods is unknown
 
   
 ### V0.8.1 (11/08/2026)
