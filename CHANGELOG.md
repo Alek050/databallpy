@@ -28,6 +28,7 @@
 - StatsBomb games with an unknown kick-off time or with players with the same shirt number can now be loaded, with a warning. Event data is now allowed from 1950 instead of 1975
 - Fixed synchronisation of games where only a part of the tracking data is loaded (`frames`/`period_id`): the event datetimes are aligned on the period start in the metadata instead of on the first loaded tracking frame, and events after the last tracking frame are no longer forced onto the last frames
 - Fixed the `datetime` of StatsBomb events in the second half, which was 45 minutes too late. Events in extra time and penalty shootouts still have no `datetime`, since the start of these periods is unknown
+- The saved games in the docs are now open data (DFL and Metrica) with the SPADL columns, created with `docs/saved_games/create_saved_games.py`
 
   
 ### V0.8.1 (11/08/2026)
