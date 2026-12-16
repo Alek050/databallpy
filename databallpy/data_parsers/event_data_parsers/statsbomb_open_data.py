@@ -122,6 +122,20 @@ def download_statsbomb_open_game(game_id: int, directory: Path) -> dict[str, str
             f"three-sixty/{game_id}.json"
         )
 
+    return _save_game_files(files, directory)
+
+
+def _save_game_files(files: dict[str, bytes], directory: Path) -> dict[str, str]:
+    """Function to save the files of a match, so they can be loaded with get_game().
+
+    Args:
+        files (dict[str, bytes]): the content of the files, with the names of the
+            arguments of get_game() as keys
+        directory (Path): the directory to save the files in
+
+    Returns:
+        dict[str, str]: the location of every file
+    """
     locations = {}
     for name, content in files.items():
         location = directory / f"{name}.json"

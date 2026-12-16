@@ -14,6 +14,9 @@ from databallpy.data_parsers.event_data_parsers.sportec_parser import (
     load_sportec_event_data,
     load_sportec_open_event_data,
 )
+from databallpy.data_parsers.event_data_parsers.statsbomb_api import (
+    download_statsbomb_api_game,
+)
 from databallpy.data_parsers.event_data_parsers.statsbomb_open_data import (
     download_statsbomb_open_game,
     get_statsbomb_open_match_ids,

@@ -10,6 +10,7 @@ import pandas as pd
 
 from databallpy.data_parsers import Metadata
 from databallpy.data_parsers.event_data_parsers import (
+    download_statsbomb_api_game,
     download_statsbomb_open_game,
     load_fifa_event_data,
     load_instat_event_data,
@@ -87,6 +88,10 @@ def get_game(
     period_id: int | list[int] | None = None,
     frames: tuple[int, int] | None = None,
     event_360_loc: str | None = None,
+    event_game_id: int | None = None,
+    event_competition_id: int | None = None,
+    event_season_id: int | None = None,
+    event_credentials: dict[str, str] | None = None,
 ) -> Game:
     """
     Function to get all information of a game given its datasources
@@ -119,6 +124,20 @@ def get_game(
         event_360_loc (str, optional): location of the StatsBomb 360 file with the
             freeze frames of the events, stored in ``game.freeze_frame_data``. Only
             used for statsbomb event data. Defaults to None.
+        event_game_id (int, optional): the StatsBomb id of the game, to load the event
+            data (and the 360 data if available) with the StatsBomb API instead of
+            from files. Requires ``event_competition_id``, ``event_season_id`` and the
+            statsbombpy package: ``pip install 'databallpy[statsbombpy]'``. Only used
+            for statsbomb event data. Defaults to None.
+        event_competition_id (int, optional): the StatsBomb id of the competition of
+            the game. Only used with ``event_game_id``. Defaults to None.
+        event_season_id (int, optional): the StatsBomb id of the season of the game.
+            Only used with ``event_game_id``. Defaults to None.
+        event_credentials (dict[str, str], optional): the credentials of the StatsBomb
+            API, with the keys "user" and "passwd". Only used with ``event_game_id``.
+            Defaults to None, which uses the environment variables ``SB_USERNAME`` and
+            ``SB_PASSWORD``. Without credentials, only the open data of StatsBomb is
+            available.
 
     Returns:
         (Game): a game object with all information available of the game.
@@ -127,6 +146,41 @@ def get_game(
         The metadata, and thus the periods and the event data, always describe the
         full game, also when only a part of the tracking data is loaded.
     """
+    api_ids = (event_game_id, event_competition_id, event_season_id)
+    if any(api_id is not None for api_id in api_ids) or event_credentials is not None:
+        event_locs = (event_data_loc, event_match_loc, event_lineup_loc, event_360_loc)
+        if event_data_provider != "statsbomb":
+            raise ValueError(
+                "event_game_id, event_competition_id, event_season_id and "
+                "event_credentials are only supported with statsbomb as event data "
+                "provider"
+            )
+        if any(api_id is None for api_id in api_ids):
+            raise ValueError(
+                "Please provide event_game_id, event_competition_id and event_season_id"
+                " to load the event data with the StatsBomb API"
+            )
+        if any(event_loc is not None for event_loc in event_locs):
+            raise ValueError(
+                "Please provide either the locations of the statsbomb event data files, "
+                "or the ids to load the event data with the StatsBomb API, not both"
+            )
+        with tempfile.TemporaryDirectory() as directory:
+            return get_game(
+                tracking_data_loc=tracking_data_loc,
+                tracking_metadata_loc=tracking_metadata_loc,
+                tracking_data_provider=tracking_data_provider,
+                event_data_provider=event_data_provider,
+                check_quality=check_quality,
+                _check_game_class_=_check_game_class_,
+                verbose=verbose,
+                period_id=period_id,
+                frames=frames,
+                **download_statsbomb_api_game(
+                    *api_ids, Path(directory), event_credentials
+                ),
+            )
+
     LOGGER.info(
         "Trying to load a new game in get_game();"
         f"\n\tTracking data loc: {str(tracking_data_loc)}"

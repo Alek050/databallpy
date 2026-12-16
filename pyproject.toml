@@ -54,11 +54,13 @@ pyarrow = [
 ]
 kloppy = { version = ">=3.18.0", optional = true }
 accessible-space = { version = ">=2.0.13", optional = true }
+statsbombpy = { version = ">=1.22.0", optional = true }
 platformdirs = "^4.9.2"
 
 [tool.poetry.extras]
 kloppy = ["kloppy"]
 accessible-space = ["accessible-space"]
+statsbombpy = ["statsbombpy"]
 
 [tool.poetry.group.developing]
 optional = true
