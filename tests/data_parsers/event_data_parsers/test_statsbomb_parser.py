@@ -18,6 +18,7 @@ from databallpy.data_parsers.event_data_parsers.statsbomb_parser import (
     _get_shot_event,
     _get_statsbomb_spadl_action,
     _load_event_data,
+    _load_lineups,
     _load_metadata,
     _location_to_meters,
     _three_sixty_locations_to_meters,
@@ -96,6 +97,59 @@ class TestStatsbombParser(unittest.TestCase):
 
         assert expected_outcome == result
 
+    def test_load_metadata_unknown_kick_off(self):
+        with open(self.match_loc, "r", encoding="utf-8") as f:
+            match = json.load(f)
+        match[0]["kick_off"] = None
+        with tempfile.TemporaryDirectory() as directory:
+            match_loc = os.path.join(directory, "match.json")
+            with open(match_loc, "w", encoding="utf-8") as f:
+                json.dump(match, f)
+            with self.assertWarnsRegex(DataBallPyWarning, "kick-off time"):
+                result = _load_metadata(match_loc, self.lineup_loc, (105.0, 68.0))
+        self.assertEqual(
+            result.periods_frames["start_datetime_ed"].iloc[0],
+            pd.Timestamp(match[0]["match_date"], tz="UTC"),
+        )
+
+    def test_load_lineups_double_shirt_numbers(self):
+        def player(name, number, has_played):
+            positions = [{"position_id": 1}] if has_played else []
+            return {
+                "player_name": name,
+                "jersey_number": number,
+                "positions": positions,
+            }
+
+        lineups = [
+            {"lineup": [player("a", 1, False), player("b", 1, True)]},
+            {"lineup": [player("c", 0, True), player("d", 0, True)]},
+            {"lineup": [player("e", 1, True), player("f", 3, True)]},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            lineup_loc = os.path.join(directory, "lineup.json")
+            with open(lineup_loc, "w", encoding="utf-8") as f:
+                json.dump(lineups, f)
+            result, renumbered_players = _load_lineups(lineup_loc)
+
+        # the player that played keeps the number
+        numbers = [[p["jersey_number"] for p in team["lineup"]] for team in result]
+        self.assertListEqual(numbers, [[2, 1], [0, 1], [1, 3]])
+        self.assertListEqual(renumbered_players, ["a (2)", "d (1)"])
+
+    def test_load_metadata_double_shirt_numbers(self):
+        with open(self.lineup_loc, "r", encoding="utf-8") as f:
+            lineups = json.load(f)
+        for player in lineups[0]["lineup"]:
+            player["jersey_number"] = 0
+        with tempfile.TemporaryDirectory() as directory:
+            lineup_loc = os.path.join(directory, "lineup.json")
+            with open(lineup_loc, "w", encoding="utf-8") as f:
+                json.dump(lineups, f)
+            with self.assertWarnsRegex(DataBallPyWarning, "same shirt number"):
+                result = _load_metadata(self.match_loc, lineup_loc, (105.0, 68.0))
+        self.assertTrue(result.home_players["shirt_num"].is_unique)
+
     def test_get_player_info(self):
         expected_outcome = MD_STATSBOMB.home_players
         with open(self.lineup_loc, "r", encoding="utf-8") as f:
@@ -123,6 +177,39 @@ class TestStatsbombParser(unittest.TestCase):
 
         assert_frame_equal(outcome_event_data, expected_outcome_event_data, rtol=1e-3)
         assert outcome_metadata == expected_outcome_metadata
+
+    def test_load_event_data_datetime_per_period(self):
+        with open(self.event_loc, "r", encoding="utf-8") as f:
+            events = json.load(f)
+        # the minutes of StatsBomb continue over the periods
+        times = [(1, 47, 10), (2, 45, 0), (2, 91, 30), (3, 90, 5)]
+        for event, (period, minute, second) in zip(events[2:6], times):
+            event.update(
+                period=period,
+                minute=minute,
+                second=second,
+                timestamp=f"00:00:{second:02d}.000",
+            )
+
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            events_loc = os.path.join(tmp_dir, "events.json")
+            with open(events_loc, "w", encoding="utf-8") as f:
+                json.dump(events[:6], f)
+            event_data, _, _ = _load_event_data(
+                events_loc=events_loc,
+                metadata=MD_STATSBOMB.copy(),
+                pitch_dimensions=(105.0, 68.0),
+            )
+
+        starts = MD_STATSBOMB.periods_frames["start_datetime_ed"]
+        assert event_data["period_id"].to_list() == [1, 2, 2, 3]
+        assert event_data["datetime"].to_list()[:3] == [
+            starts[0] + pd.Timedelta(minutes=47, seconds=10),
+            starts[1],
+            starts[1] + pd.Timedelta(minutes=46, seconds=30),
+        ]
+        # the start of extra time is unknown
+        assert pd.isna(event_data["datetime"].iloc[3])
 
     def test_load_statsbomb_event_data(self):
         expected_outcome_event_data = ED_STATSBOMB

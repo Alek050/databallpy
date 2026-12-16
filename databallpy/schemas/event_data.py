@@ -44,10 +44,10 @@ class EventDataSchema(pa.DataFrameModel):
         return series.dropna().apply(lambda x: isinstance(x, pd.Timestamp)).all()
 
     @pa.check("datetime")
-    def after_1975(self, series: pa.typing.Series[object]) -> bool:
+    def after_1950(self, series: pa.typing.Series[object]) -> bool:
         return (
             series.dropna()
-            .apply(lambda x: x >= pd.Timestamp("1975-01-01", tz=x.tzinfo))
+            .apply(lambda x: x >= pd.Timestamp("1950-01-01", tz=x.tzinfo))
             .all()
         )
 

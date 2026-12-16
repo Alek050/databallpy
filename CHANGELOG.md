@@ -23,7 +23,10 @@
 - Passing `shot_events`, `pass_events` or `dribble_events` to `Game` is deprecated in favour of `shot_extras`, `pass_extras` and `dribble_extras`. `create_event_attributes_dataframe()` is deprecated. Selecting a synchronisation cost function by the databallpy event (e.g. `"pass"` for a `"cross"`) for event data with SPADL action types is deprecated, key `cost_functions` by the SPADL action type instead
 - `Game.save_game()` saves the extras (`shot_extras.parquet` etc.) instead of the event dataframes; `get_saved_game()` still loads games saved with the event dataframes and adds the `xt` column when it is missing
 - Added support for StatsBomb 360 data (by [jseiden12](https://github.com/jseiden12)): `get_game(..., event_360_loc=...)` and `load_statsbomb_360_data()` load the freeze frames in `game.freeze_frame_data`, with one row per event in the wide format of the tracking data. `Game.save_game()` saves them in `freeze_frame_data.parquet`
+- Added the StatsBomb open data: `get_open_game(provider="statsbomb", game_id=...)` loads a game, including the 360 freeze frames if available, and `get_statsbomb_open_match_ids()` lists all available matches
+- StatsBomb games with an unknown kick-off time or with players with the same shirt number can now be loaded, with a warning. Event data is now allowed from 1950 instead of 1975
 - Fixed synchronisation of games where only a part of the tracking data is loaded (`frames`/`period_id`): the event datetimes are aligned on the period start in the metadata instead of on the first loaded tracking frame, and events after the last tracking frame are no longer forced onto the last frames
+- Fixed the `datetime` of StatsBomb events in the second half, which was 45 minutes too late. Events in extra time and penalty shootouts still have no `datetime`, since the start of these periods is unknown
 
   
 ### V0.8.1 (11/08/2026)
