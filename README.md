@@ -42,6 +42,7 @@
 [accessible-space-url]: https://github.com/jonas-bischofberger/accessible-space
 [soccer-sync-url]: https://kwiatkowski.io/sync.soccer
 [open-data-url]: https://www.nature.com/articles/s41597-025-04505-y
+[statsbomb-open-data-url]: https://github.com/hudl/open-data
 
 [![Latest Version][version-image]][version-url]
 [![Python Version][python-image]][python-url]
@@ -168,6 +169,17 @@ Missing a provider? Please [open an issue](https://github.com/Alek050/databallpy
 
 `get_open_game()` downloads and caches one of the seven games (two 1. Bundesliga, five 2. Bundesliga) released by the DFL (Bassek et al., 2025, [Scientific Data][open-data-url]) under the CC-BY 4.0 licence. The available games are listed in `databallpy.utils.constants.OPEN_GAME_IDS_DFL`.
 
+All matches of the [StatsBomb open data][statsbomb-open-data-url] are available as well, with event data and for some matches freeze frames (StatsBomb 360):
+
+```python
+from databallpy import get_open_game, get_statsbomb_open_match_ids
+
+matches = get_statsbomb_open_match_ids()
+game = get_open_game(provider="statsbomb", game_id=3795506)
+```
+
+When you publish or share work that is based on this data, StatsBomb asks to name them as the data source and to use their logo.
+
 ## Citing
 
 If you use DataBallPy in your work, please cite the [JOSS paper][joss-url]:
@@ -203,7 +215,7 @@ DataBallPy builds on the work of others:
   - Expected threat: Singh, K. (2018).
   - Gaussian space occupation: Fernández, J., & Born, L. (2018).
   - Dangerous Accessible Space: Bischofberger, J., & Baca, A. (2025).
-- **Data**: the DFL and Sportec Solutions for the open dataset (Bassek et al., 2025), and the providers whose formats are supported.
+- **Data**: the DFL and Sportec Solutions for the open dataset (Bassek et al., 2025), StatsBomb for their [open data][statsbomb-open-data-url], and the providers whose formats are supported.
 
 ## Contributing and support
 

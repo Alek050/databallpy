@@ -1,5 +1,8 @@
 from importlib.metadata import version
 
+from databallpy.data_parsers.event_data_parsers import (
+    get_statsbomb_open_match_ids,
+)
 from databallpy.utils.get_game import (
     Game,
     get_game,

@@ -18,6 +18,7 @@ from databallpy.data_parsers.event_data_parsers.statsbomb_parser import (
     _get_shot_event,
     _get_statsbomb_spadl_action,
     _load_event_data,
+    _load_lineups,
     _load_metadata,
     _location_to_meters,
     _three_sixty_locations_to_meters,
@@ -95,6 +96,59 @@ class TestStatsbombParser(unittest.TestCase):
         )
 
         assert expected_outcome == result
+
+    def test_load_metadata_unknown_kick_off(self):
+        with open(self.match_loc, "r", encoding="utf-8") as f:
+            match = json.load(f)
+        match[0]["kick_off"] = None
+        with tempfile.TemporaryDirectory() as directory:
+            match_loc = os.path.join(directory, "match.json")
+            with open(match_loc, "w", encoding="utf-8") as f:
+                json.dump(match, f)
+            with self.assertWarnsRegex(DataBallPyWarning, "kick-off time"):
+                result = _load_metadata(match_loc, self.lineup_loc, (105.0, 68.0))
+        self.assertEqual(
+            result.periods_frames["start_datetime_ed"].iloc[0],
+            pd.Timestamp(match[0]["match_date"], tz="UTC"),
+        )
+
+    def test_load_lineups_double_shirt_numbers(self):
+        def player(name, number, has_played):
+            positions = [{"position_id": 1}] if has_played else []
+            return {
+                "player_name": name,
+                "jersey_number": number,
+                "positions": positions,
+            }
+
+        lineups = [
+            {"lineup": [player("a", 1, False), player("b", 1, True)]},
+            {"lineup": [player("c", 0, True), player("d", 0, True)]},
+            {"lineup": [player("e", 1, True), player("f", 3, True)]},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            lineup_loc = os.path.join(directory, "lineup.json")
+            with open(lineup_loc, "w", encoding="utf-8") as f:
+                json.dump(lineups, f)
+            result, renumbered_players = _load_lineups(lineup_loc)
+
+        # the player that played keeps the number
+        numbers = [[p["jersey_number"] for p in team["lineup"]] for team in result]
+        self.assertListEqual(numbers, [[2, 1], [0, 1], [1, 3]])
+        self.assertListEqual(renumbered_players, ["a (2)", "d (1)"])
+
+    def test_load_metadata_double_shirt_numbers(self):
+        with open(self.lineup_loc, "r", encoding="utf-8") as f:
+            lineups = json.load(f)
+        for player in lineups[0]["lineup"]:
+            player["jersey_number"] = 0
+        with tempfile.TemporaryDirectory() as directory:
+            lineup_loc = os.path.join(directory, "lineup.json")
+            with open(lineup_loc, "w", encoding="utf-8") as f:
+                json.dump(lineups, f)
+            with self.assertWarnsRegex(DataBallPyWarning, "same shirt number"):
+                result = _load_metadata(self.match_loc, lineup_loc, (105.0, 68.0))
+        self.assertTrue(result.home_players["shirt_num"].is_unique)
 
     def test_get_player_info(self):
         expected_outcome = MD_STATSBOMB.home_players

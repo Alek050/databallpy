@@ -1,6 +1,7 @@
 import json
 import os
 import shutil
+import tempfile
 import warnings
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -9,6 +10,7 @@ import pandas as pd
 
 from databallpy.data_parsers import Metadata
 from databallpy.data_parsers.event_data_parsers import (
+    download_statsbomb_open_game,
     load_fifa_event_data,
     load_instat_event_data,
     load_metrica_event_data,
@@ -666,26 +668,48 @@ def load_event_data(
 @logging_wrapper(__file__)
 def get_open_game(
     provider: str = "sportec",
-    game_id: str = "J03WMX",
+    game_id: str | int | None = None,
     verbose: bool = True,
     use_cache: bool = True,
 ) -> Game:
     """Function to load a game object from an open datasource
 
     Args:
-        provider (str, optional): What provider to get the open data from. Defaults to "sportec". Options are ["metrica", "dfl", "sportec", "tracab"]
-        game_id (str, optional): The Game id of the open game. Defaults to 'J03WMX',
+        provider (str, optional): What provider to get the open data from. Defaults to
+            "sportec". Options are ["metrica", "dfl", "sportec", "tracab",
+            "statsbomb"]. The games of "statsbomb" have event data and no tracking
+            data, and some of them have freeze frames (StatsBomb 360).
+        game_id (str | int, optional): The Game id of the open game. All options are in
+            ``databallpy.utils.constants.OPEN_GAME_IDS_DFL`` for "dfl", "sportec" and
+            "tracab", and in ``databallpy.get_statsbomb_open_match_ids()`` for
+            "statsbomb". Not used for "metrica", which has one open game. Defaults to
+            None, which loads "J03WMX" for "dfl", "sportec" and "tracab", and 3795506
+            (the final of Euro 2020) for "statsbomb".
         verbose (bool, optional): Whether or not to print info about progress
         in the terminal, Defaults to True.
         use_cache (bool, optional): Use cached version of match if available.
 
     Returns:
         Game: All information about the game
+
+    Note:
+        When you publish or share work that is based on the StatsBomb open data,
+        StatsBomb asks to name them as the data source and to use their logo, see
+        https://github.com/hudl/open-data.
     """
-    provider_options = ["metrica", "dfl", "sportec", "tracab"]
+    provider_options = ["metrica", "dfl", "sportec", "tracab", "statsbomb"]
     if provider not in provider_options:
         raise ValueError(
             f"Open game provider should be in {provider_options}, not {provider}."
+        )
+
+    if game_id is None:
+        game_id = "3795506" if provider == "statsbomb" else "J03WMX"
+    game_id = str(game_id)
+    if provider == "statsbomb" and not game_id.isdecimal():
+        raise ValueError(
+            f"The game id of a StatsBomb open game should be a number, not '{game_id}'."
+            " See `databallpy.get_statsbomb_open_match_ids()` for all options."
         )
 
     if use_cache:
@@ -694,6 +718,9 @@ def get_open_game(
             return game
 
     # no cache available or used
+    if provider == "statsbomb":
+        return _load_statsbomb_open_game(game_id, verbose=verbose)
+
     if provider == "metrica":
         cache_path = resolve_cache_dir(os.getenv("DATABALLPY_CACHE_DIR")) / "metrica"
         tracking_data, metadata = load_metrica_open_tracking_data(verbose=verbose)
@@ -773,6 +800,27 @@ def get_open_game(
     return game
 
 
+def _load_statsbomb_open_game(game_id: str, verbose: bool = True) -> Game:
+    """Function to download a game of the open data of StatsBomb and cache it.
+
+    Args:
+        game_id (str): the id of the game
+        verbose (bool, optional): whether or not to print info about progress
+
+    Returns:
+        Game: All information about the game
+    """
+    with tempfile.TemporaryDirectory() as directory:
+        locations = download_statsbomb_open_game(int(game_id), Path(directory))
+        game = get_game(**locations, event_data_provider="statsbomb", verbose=verbose)
+
+    cache_path = resolve_cache_dir(os.getenv("DATABALLPY_CACHE_DIR"))
+    game.save_game(
+        str(cache_path / "StatsBomb" / game_id), verbose=False, allow_overwrite=True
+    )
+    return game
+
+
 def _add_carries(
     event_data: pd.DataFrame,
     pitch_dimensions: list[float],
@@ -793,16 +841,12 @@ def try_cache(provider: str, game_id: str) -> Game | None:
     cache_path = resolve_cache_dir(os.getenv("DATABALLPY_CACHE_DIR"))
     old_cache_path = (Path(__file__).parent.parent.parent / "datasets").resolve()
 
-    cache_path = (
-        cache_path / "metrica"
-        if provider == "metrica"
-        else cache_path / "IDSSE" / game_id
-    )
-    old_cache_path = (
-        old_cache_path / "metrica"
-        if provider == "metrica"
-        else old_cache_path / "IDSSE" / game_id
-    )
+    sub_path = {
+        "metrica": Path("metrica"),
+        "statsbomb": Path("StatsBomb") / game_id,
+    }.get(provider, Path("IDSSE") / game_id)
+    cache_path = cache_path / sub_path
+    old_cache_path = old_cache_path / sub_path
 
     if not cache_path.is_dir() and old_cache_path.is_dir():
         os.makedirs(cache_path, exist_ok=True)

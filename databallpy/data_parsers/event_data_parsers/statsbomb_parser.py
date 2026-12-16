@@ -169,8 +169,8 @@ def load_statsbomb_360_data(
 
     with open(three_sixty_loc, "r", encoding="utf-8") as f:
         frames_json = json.load(f)
-    with open(lineup_loc, "r", encoding="utf-8") as f:
-        lineup_json = json.load(f)
+    # the double shirt numbers are already reported when loading the event data
+    lineup_json, _ = _load_lineups(lineup_loc)
 
     freeze_frame_data = _get_freeze_frame_data(
         frames_json,
@@ -710,8 +710,14 @@ def _load_metadata(match_loc: str, lineup_loc: str, pitch_dimensions: tuple) -> 
     with open(match_loc, "r", encoding="utf-8") as f:
         match_json = json.load(f)[0]
 
-    with open(lineup_loc, "r", encoding="utf-8") as f:
-        lineup_json = json.load(f)
+    lineup_json, renumbered_players = _load_lineups(lineup_loc)
+    if len(renumbered_players) > 0:
+        message = (
+            "Some players have the same shirt number as a teammate, they got an unused "
+            f"shirt number instead: {', '.join(renumbered_players)}."
+        )
+        LOGGER.warning(message)
+        warnings.warn(message=message, category=DataBallPyWarning)
 
     home_index = (
         0 if lineup_json[0]["team_id"] == match_json["home_team"]["home_team_id"] else 1
@@ -721,9 +727,13 @@ def _load_metadata(match_loc: str, lineup_loc: str, pitch_dimensions: tuple) -> 
     home_players = _get_player_info(lineup_json[home_index]["lineup"])
     away_players = _get_player_info(lineup_json[away_index]["lineup"])
 
-    game_start = pd.to_datetime(
-        match_json["match_date"] + " " + match_json["kick_off"], utc=True
-    )
+    kick_off = match_json["kick_off"]
+    if kick_off is None:
+        message = "The kick-off time of the game is unknown, 00:00 is used instead."
+        LOGGER.warning(message)
+        warnings.warn(message=message, category=DataBallPyWarning)
+        kick_off = "00:00"
+    game_start = pd.to_datetime(match_json["match_date"] + " " + kick_off, utc=True)
     periods = {
         "period_id": [1, 2, 3, 4, 5],
         "start_datetime_ed": [
@@ -760,6 +770,37 @@ def _load_metadata(match_loc: str, lineup_loc: str, pitch_dimensions: tuple) -> 
         country=match_json["competition"]["country_name"],
     )
     return metadata
+
+
+def _load_lineups(lineup_loc: str) -> tuple[list, list[str]]:
+    """Function to load the lineup.json file and make sure that all players of a team
+    have a unique shirt number. When players of a team have the same shirt number,
+    the first one that played keeps it, and the others get the lowest unused number.
+
+    Args:
+        lineup_loc (str): location of the lineup.json file
+
+    Returns:
+        tuple[list, list[str]]: the content of the lineup.json file, and the players
+            that got another shirt number, as "name (number)".
+    """
+    with open(lineup_loc, "r", encoding="utf-8") as f:
+        lineup_json = json.load(f)
+
+    renumbered_players = []
+    for team in lineup_json:
+        used_numbers = {player["jersey_number"] for player in team["lineup"]}
+        unused_numbers = (i for i in range(1, 101) if i not in used_numbers)
+        taken_numbers = set()
+        # players with a position played in the game
+        for player in sorted(team["lineup"], key=lambda x: len(x["positions"]) == 0):
+            if player["jersey_number"] in taken_numbers:
+                player["jersey_number"] = next(unused_numbers)
+                renumbered_players.append(
+                    f"{player['player_name']} ({player['jersey_number']})"
+                )
+            taken_numbers.add(player["jersey_number"])
+    return lineup_json, renumbered_players
 
 
 def _get_player_info(players_data: list) -> pd.DataFrame:
