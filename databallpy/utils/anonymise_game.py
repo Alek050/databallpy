@@ -234,6 +234,14 @@ def anonymise_players(game: Game, keys: pd.DataFrame) -> tuple[Game, pd.DataFram
             game.tracking_data, away_players_jersey_map, "away"
         )
 
+    if len(game.freeze_frame_data) > 0:
+        game.freeze_frame_data = rename_tracking_data_columns(
+            game.freeze_frame_data, home_players_jersey_map, "home"
+        )
+        game.freeze_frame_data = rename_tracking_data_columns(
+            game.freeze_frame_data, away_players_jersey_map, "away"
+        )
+
     # update event data
     if len(game.event_data) > 0:
         game.event_data["player_name"] = game.event_data["player_name"].map(
@@ -264,10 +272,12 @@ def rename_tracking_data_columns(
     side: str,
 ) -> pd.DataFrame:
     """Function to rename the columns in the tracking data. The function will rename
-    all player columns.
+    all player columns. Anonymous player columns of freeze frames (like ``home_u1_x``)
+    are not renamed.
 
     Args:
-        tracking_data (pd.DataFrame): tracking data to rename columns for
+        tracking_data (pd.DataFrame): tracking data or freeze frame data to rename
+            columns for
         jersey_map (dict): dictionary containing the mapping from original
             jersey numbers to new jersey numbers for one team.
         side (str): either "home" or "away", indicating which team the mapping is for
@@ -279,6 +289,8 @@ def rename_tracking_data_columns(
     col_rename_mappings = {}
     side_columns = [col for col in tracking_data.columns if col.startswith(side)]
     for col in side_columns:
+        if col.split("_")[1].startswith("u"):
+            continue
         jersey_number = int(col.split("_")[1])
 
         if jersey_number not in jersey_map.keys():

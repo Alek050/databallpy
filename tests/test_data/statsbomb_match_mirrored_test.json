@@ -1,0 +1,92 @@
+[
+ {
+  "match_id": 3795506,
+  "match_date": "2021-07-11",
+  "kick_off": "21:00:00.000",
+  "competition": {
+   "competition_id": 55,
+   "country_name": "Europe",
+   "competition_name": "UEFA Euro"
+  },
+  "season": {
+   "season_id": 43,
+   "season_name": "2020"
+  },
+  "home_team": {
+   "home_team_id": 914,
+   "home_team_name": "Italy",
+   "home_team_gender": "male",
+   "home_team_group": "A",
+   "country": {
+    "id": 112,
+    "name": "Italy"
+   },
+   "managers": [
+    {
+     "id": 2997,
+     "name": "Roberto Mancini",
+     "nickname": null,
+     "dob": "1964-11-27",
+     "country": {
+      "id": 112,
+      "name": "Italy"
+     }
+    }
+   ]
+  },
+  "away_team": {
+   "away_team_id": 768,
+   "away_team_name": "England",
+   "away_team_gender": "male",
+   "away_team_group": "D",
+   "country": {
+    "id": 68,
+    "name": "England"
+   },
+   "managers": [
+    {
+     "id": 277,
+     "name": "Gareth Southgate",
+     "nickname": null,
+     "dob": "1970-09-03",
+     "country": {
+      "id": 68,
+      "name": "England"
+     }
+    }
+   ]
+  },
+  "home_score": 1,
+  "away_score": 1,
+  "match_status": "available",
+  "match_status_360": "available",
+  "last_updated": "2024-07-31T12:29:15.702309",
+  "last_updated_360": "2024-07-31T12:30:57.587087",
+  "metadata": {
+   "data_version": "1.1.0",
+   "shot_fidelity_version": "2",
+   "xy_fidelity_version": "2"
+  },
+  "match_week": 7,
+  "competition_stage": {
+   "id": 26,
+   "name": "Final"
+  },
+  "stadium": {
+   "id": 4666,
+   "name": "Wembley Stadium",
+   "country": {
+    "id": 68,
+    "name": "England"
+   }
+  },
+  "referee": {
+   "id": 287,
+   "name": "Björn Kuipers",
+   "country": {
+    "id": 160,
+    "name": "Netherlands"
+   }
+  }
+ }
+]

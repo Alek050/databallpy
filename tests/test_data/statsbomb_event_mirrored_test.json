@@ -1,0 +1,676 @@
+[
+ {
+  "id": "0a58f547-aa52-4d0f-82a7-eda2a2794016",
+  "index": 1,
+  "period": 1,
+  "timestamp": "00:00:00.000",
+  "minute": 0,
+  "second": 0,
+  "type": {
+   "id": 35,
+   "name": "Starting XI"
+  },
+  "possession": 1,
+  "possession_team": {
+   "id": 914,
+   "name": "Italy"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 914,
+   "name": "Italy"
+  },
+  "duration": 0.0,
+  "tactics": {
+   "formation": 433,
+   "lineup": [
+    {
+     "player": {
+      "id": 7036,
+      "name": "Gianluigi Donnarumma"
+     },
+     "position": {
+      "id": 1,
+      "name": "Goalkeeper"
+     },
+     "jersey_number": 21
+    },
+    {
+     "player": {
+      "id": 11514,
+      "name": "Giovanni Di Lorenzo"
+     },
+     "position": {
+      "id": 2,
+      "name": "Right Back"
+     },
+     "jersey_number": 2
+    },
+    {
+     "player": {
+      "id": 7173,
+      "name": "Leonardo Bonucci"
+     },
+     "position": {
+      "id": 3,
+      "name": "Right Center Back"
+     },
+     "jersey_number": 19
+    },
+    {
+     "player": {
+      "id": 6954,
+      "name": "Giorgio Chiellini"
+     },
+     "position": {
+      "id": 5,
+      "name": "Left Center Back"
+     },
+     "jersey_number": 3
+    },
+    {
+     "player": {
+      "id": 4355,
+      "name": "Emerson Palmieri dos Santos"
+     },
+     "position": {
+      "id": 6,
+      "name": "Left Back"
+     },
+     "jersey_number": 13
+    },
+    {
+     "player": {
+      "id": 7024,
+      "name": "Jorge Luiz Frello Filho"
+     },
+     "position": {
+      "id": 10,
+      "name": "Center Defensive Midfield"
+     },
+     "jersey_number": 8
+    },
+    {
+     "player": {
+      "id": 8181,
+      "name": "Nicolò Barella"
+     },
+     "position": {
+      "id": 13,
+      "name": "Right Center Midfield"
+     },
+     "jersey_number": 18
+    },
+    {
+     "player": {
+      "id": 3166,
+      "name": "Marco Verratti"
+     },
+     "position": {
+      "id": 15,
+      "name": "Left Center Midfield"
+     },
+     "jersey_number": 6
+    },
+    {
+     "player": {
+      "id": 7156,
+      "name": "Federico Chiesa"
+     },
+     "position": {
+      "id": 17,
+      "name": "Right Wing"
+     },
+     "jersey_number": 14
+    },
+    {
+     "player": {
+      "id": 7037,
+      "name": "Lorenzo Insigne"
+     },
+     "position": {
+      "id": 21,
+      "name": "Left Wing"
+     },
+     "jersey_number": 10
+    },
+    {
+     "player": {
+      "id": 7788,
+      "name": "Ciro Immobile"
+     },
+     "position": {
+      "id": 23,
+      "name": "Center Forward"
+     },
+     "jersey_number": 17
+    }
+   ]
+  }
+ },
+ {
+  "id": "a547024f-9000-4dc5-866b-fbd88b137810",
+  "index": 2,
+  "period": 1,
+  "timestamp": "00:00:00.000",
+  "minute": 0,
+  "second": 0,
+  "type": {
+   "id": 35,
+   "name": "Starting XI"
+  },
+  "possession": 1,
+  "possession_team": {
+   "id": 914,
+   "name": "Italy"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 768,
+   "name": "England"
+  },
+  "duration": 0.0,
+  "tactics": {
+   "formation": 3421,
+   "lineup": [
+    {
+     "player": {
+      "id": 3468,
+      "name": "Jordan Pickford"
+     },
+     "position": {
+      "id": 1,
+      "name": "Goalkeeper"
+     },
+     "jersey_number": 1
+    },
+    {
+     "player": {
+      "id": 3205,
+      "name": "Kyle Walker"
+     },
+     "position": {
+      "id": 3,
+      "name": "Right Center Back"
+     },
+     "jersey_number": 2
+    },
+    {
+     "player": {
+      "id": 3244,
+      "name": "John Stones"
+     },
+     "position": {
+      "id": 4,
+      "name": "Center Back"
+     },
+     "jersey_number": 5
+    },
+    {
+     "player": {
+      "id": 3336,
+      "name": "Harry Maguire"
+     },
+     "position": {
+      "id": 5,
+      "name": "Left Center Back"
+     },
+     "jersey_number": 6
+    },
+    {
+     "player": {
+      "id": 3308,
+      "name": "Kieran Trippier"
+     },
+     "position": {
+      "id": 7,
+      "name": "Right Wing Back"
+     },
+     "jersey_number": 12
+    },
+    {
+     "player": {
+      "id": 3382,
+      "name": "Luke Shaw"
+     },
+     "position": {
+      "id": 8,
+      "name": "Left Wing Back"
+     },
+     "jersey_number": 3
+    },
+    {
+     "player": {
+      "id": 4706,
+      "name": "Kalvin Phillips"
+     },
+     "position": {
+      "id": 9,
+      "name": "Right Defensive Midfield"
+     },
+     "jersey_number": 14
+    },
+    {
+     "player": {
+      "id": 3943,
+      "name": "Declan Rice"
+     },
+     "position": {
+      "id": 11,
+      "name": "Left Defensive Midfield"
+     },
+     "jersey_number": 4
+    },
+    {
+     "player": {
+      "id": 3233,
+      "name": "Raheem Sterling"
+     },
+     "position": {
+      "id": 18,
+      "name": "Right Attacking Midfield"
+     },
+     "jersey_number": 10
+    },
+    {
+     "player": {
+      "id": 7843,
+      "name": "Mason Mount"
+     },
+     "position": {
+      "id": 20,
+      "name": "Left Attacking Midfield"
+     },
+     "jersey_number": 19
+    },
+    {
+     "player": {
+      "id": 10955,
+      "name": "Harry Kane"
+     },
+     "position": {
+      "id": 23,
+      "name": "Center Forward"
+     },
+     "jersey_number": 9
+    }
+   ]
+  }
+ },
+ {
+  "id": "6c6121d2-4958-4948-b5db-7e6ccb70d9fa",
+  "index": 207,
+  "period": 1,
+  "timestamp": "00:06:13.174",
+  "minute": 6,
+  "second": 13,
+  "type": {
+   "id": 22,
+   "name": "Foul Committed"
+  },
+  "possession": 11,
+  "possession_team": {
+   "id": 914,
+   "name": "Italy"
+  },
+  "play_pattern": {
+   "id": 3,
+   "name": "From Free Kick"
+  },
+  "team": {
+   "id": 768,
+   "name": "England"
+  },
+  "player": {
+   "id": 3382,
+   "name": "Luke Shaw"
+  },
+  "position": {
+   "id": 8,
+   "name": "Left Wing Back"
+  },
+  "location": [
+   24.0,
+   24.1
+  ],
+  "duration": 0.0,
+  "related_events": [
+   "9aa761a8-94fb-440e-838b-26117b856edf"
+  ]
+ },
+ {
+  "id": "9aa761a8-94fb-440e-838b-26117b856edf",
+  "index": 208,
+  "period": 1,
+  "timestamp": "00:06:13.174",
+  "minute": 6,
+  "second": 13,
+  "type": {
+   "id": 21,
+   "name": "Foul Won"
+  },
+  "possession": 11,
+  "possession_team": {
+   "id": 914,
+   "name": "Italy"
+  },
+  "play_pattern": {
+   "id": 3,
+   "name": "From Free Kick"
+  },
+  "team": {
+   "id": 914,
+   "name": "Italy"
+  },
+  "player": {
+   "id": 7156,
+   "name": "Federico Chiesa"
+  },
+  "position": {
+   "id": 17,
+   "name": "Right Wing"
+  },
+  "location": [
+   96.1,
+   56.0
+  ],
+  "duration": 0.0,
+  "under_pressure": true,
+  "related_events": [
+   "6c6121d2-4958-4948-b5db-7e6ccb70d9fa"
+  ]
+ },
+ {
+  "id": "5696a233-328c-443d-9f7e-e41d4e5edea8",
+  "index": 261,
+  "period": 1,
+  "timestamp": "00:09:15.332",
+  "minute": 9,
+  "second": 15,
+  "type": {
+   "id": 42,
+   "name": "Ball Receipt*"
+  },
+  "possession": 17,
+  "possession_team": {
+   "id": 768,
+   "name": "England"
+  },
+  "play_pattern": {
+   "id": 4,
+   "name": "From Throw In"
+  },
+  "team": {
+   "id": 768,
+   "name": "England"
+  },
+  "player": {
+   "id": 7843,
+   "name": "Mason Mount"
+  },
+  "position": {
+   "id": 20,
+   "name": "Left Attacking Midfield"
+  },
+  "location": [
+   104.4,
+   4.1
+  ],
+  "related_events": [
+   "00b9a87f-8f8b-44c6-a956-07ff8d43b4c8"
+  ],
+  "ball_receipt": {
+   "outcome": {
+    "id": 9,
+    "name": "Incomplete"
+   }
+  }
+ },
+ {
+  "id": "09ed95db-e1f8-4148-9533-a0126a411aa0",
+  "index": 262,
+  "period": 1,
+  "timestamp": "00:09:15.332",
+  "minute": 9,
+  "second": 15,
+  "type": {
+   "id": 4,
+   "name": "Duel"
+  },
+  "possession": 17,
+  "possession_team": {
+   "id": 768,
+   "name": "England"
+  },
+  "play_pattern": {
+   "id": 4,
+   "name": "From Throw In"
+  },
+  "team": {
+   "id": 768,
+   "name": "England"
+  },
+  "player": {
+   "id": 7843,
+   "name": "Mason Mount"
+  },
+  "position": {
+   "id": 20,
+   "name": "Left Attacking Midfield"
+  },
+  "location": [
+   106.0,
+   4.7
+  ],
+  "duration": 0.0,
+  "under_pressure": true,
+  "related_events": [
+   "0c67f386-6670-42ca-bf95-f5b4a50d909c"
+  ],
+  "duel": {
+   "type": {
+    "id": 10,
+    "name": "Aerial Lost"
+   }
+  }
+ },
+ {
+  "id": "0c67f386-6670-42ca-bf95-f5b4a50d909c",
+  "index": 263,
+  "period": 1,
+  "timestamp": "00:09:15.332",
+  "minute": 9,
+  "second": 15,
+  "type": {
+   "id": 9,
+   "name": "Clearance"
+  },
+  "possession": 17,
+  "possession_team": {
+   "id": 768,
+   "name": "England"
+  },
+  "play_pattern": {
+   "id": 4,
+   "name": "From Throw In"
+  },
+  "out": true,
+  "team": {
+   "id": 914,
+   "name": "Italy"
+  },
+  "player": {
+   "id": 7173,
+   "name": "Leonardo Bonucci"
+  },
+  "position": {
+   "id": 3,
+   "name": "Right Center Back"
+  },
+  "location": [
+   14.1,
+   75.4
+  ],
+  "duration": 0.0,
+  "under_pressure": true,
+  "related_events": [
+   "00b9a87f-8f8b-44c6-a956-07ff8d43b4c8",
+   "09ed95db-e1f8-4148-9533-a0126a411aa0"
+  ],
+  "clearance": {
+   "head": true,
+   "body_part": {
+    "id": 37,
+    "name": "Head"
+   },
+   "aerial_won": true
+  }
+ },
+ {
+  "id": "5be32c7c-66e3-4b21-9097-c9999dd26ebc",
+  "index": 4286,
+  "period": 4,
+  "timestamp": "00:00:25.116",
+  "minute": 105,
+  "second": 25,
+  "type": {
+   "id": 42,
+   "name": "Ball Receipt*"
+  },
+  "possession": 189,
+  "possession_team": {
+   "id": 914,
+   "name": "Italy"
+  },
+  "play_pattern": {
+   "id": 9,
+   "name": "From Kick Off"
+  },
+  "team": {
+   "id": 914,
+   "name": "Italy"
+  },
+  "player": {
+   "id": 7471,
+   "name": "Andrea Belotti"
+  },
+  "position": {
+   "id": 23,
+   "name": "Center Forward"
+  },
+  "location": [
+   89.8,
+   46.3
+  ],
+  "under_pressure": true,
+  "related_events": [
+   "12b89a1c-2017-48e8-bc63-276f20a92132",
+   "613f5f55-55bd-46fc-a711-419aeff9f6a2"
+  ],
+  "ball_receipt": {
+   "outcome": {
+    "id": 9,
+    "name": "Incomplete"
+   }
+  }
+ },
+ {
+  "id": "650787ca-258c-43bc-a577-81ae18bf4392",
+  "index": 4287,
+  "period": 4,
+  "timestamp": "00:00:25.116",
+  "minute": 105,
+  "second": 25,
+  "type": {
+   "id": 22,
+   "name": "Foul Committed"
+  },
+  "possession": 189,
+  "possession_team": {
+   "id": 914,
+   "name": "Italy"
+  },
+  "play_pattern": {
+   "id": 9,
+   "name": "From Kick Off"
+  },
+  "team": {
+   "id": 768,
+   "name": "England"
+  },
+  "player": {
+   "id": 3336,
+   "name": "Harry Maguire"
+  },
+  "position": {
+   "id": 5,
+   "name": "Left Center Back"
+  },
+  "location": [
+   31.2,
+   36.6
+  ],
+  "duration": 0.0,
+  "related_events": [
+   "06e5ddd4-69bf-412b-933e-407250b00990"
+  ],
+  "foul_committed": {
+   "card": {
+    "id": 7,
+    "name": "Yellow Card"
+   }
+  }
+ },
+ {
+  "id": "06e5ddd4-69bf-412b-933e-407250b00990",
+  "index": 4288,
+  "period": 4,
+  "timestamp": "00:00:25.116",
+  "minute": 105,
+  "second": 25,
+  "type": {
+   "id": 21,
+   "name": "Foul Won"
+  },
+  "possession": 189,
+  "possession_team": {
+   "id": 914,
+   "name": "Italy"
+  },
+  "play_pattern": {
+   "id": 9,
+   "name": "From Kick Off"
+  },
+  "team": {
+   "id": 914,
+   "name": "Italy"
+  },
+  "player": {
+   "id": 7471,
+   "name": "Andrea Belotti"
+  },
+  "position": {
+   "id": 23,
+   "name": "Center Forward"
+  },
+  "location": [
+   88.9,
+   43.5
+  ],
+  "duration": 0.0,
+  "under_pressure": true,
+  "related_events": [
+   "12b89a1c-2017-48e8-bc63-276f20a92132",
+   "650787ca-258c-43bc-a577-81ae18bf4392"
+  ],
+  "foul_won": {
+   "defensive": true
+  }
+ }
+]

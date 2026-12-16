@@ -11,6 +11,16 @@ EventData
     :no-index:
 
 
+FreezeFrameData
+---------------
+`databallpy.schemas.FreezeFrameData`
+
+.. autoclass:: databallpy.schemas.FreezeFrameData
+    :members:
+    :show-inheritance:
+    :no-index:
+
+
 SPADL vocabulary
 ----------------
 
