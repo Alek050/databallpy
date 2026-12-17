@@ -123,3 +123,37 @@ class TestDifferentiate(unittest.TestCase):
                 poly_order=1,
                 column_ids=["home_1"],
             )
+
+    def test_differentiate_non_default_index(self):
+        input = self.input[["home_1_x", "home_1_y"]].copy()
+        input.index = [10, 11, 12, 13, 14, 15]
+        expected_output = _differentiate(
+            input.reset_index(drop=True),
+            new_name="velocity",
+            metric="",
+            frame_rate=self.framerate,
+            filter_type=None,
+            column_ids=["home_1"],
+        )
+        expected_output.index = input.index
+
+        output = _differentiate(
+            input,
+            new_name="velocity",
+            metric="",
+            frame_rate=self.framerate,
+            filter_type=None,
+            column_ids=["home_1"],
+        )
+        assert_frame_equal(output, expected_output)
+
+        _differentiate(
+            input,
+            new_name="velocity",
+            metric="",
+            frame_rate=self.framerate,
+            filter_type=None,
+            column_ids=["home_1"],
+            inplace=True,
+        )
+        assert_frame_equal(input, expected_output)

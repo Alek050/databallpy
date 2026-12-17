@@ -32,6 +32,7 @@
 - Fixed the colors of `save_tracking_video()` and `plot_tracking_data()` with a (partly) transparent `overlay_cmap`: the pitch behind the heatmap is now white instead of the first color of the colormap
 - Replaced `inplace=True` in pandas methods, which is deprecated in pandas 4
 - Fixed `TrackingData.add_dangerous_accessible_space()` raising a `KeyError` when called a second time, and assigning values to the wrong frames when the index of the tracking data is not 0..n-1
+- Fixed `TrackingData.add_velocity()` and `add_acceleration()` on tracking data whose index does not start at 0 (e.g. `td[td["period_id"] == 2]`): the new columns were aligned by index label instead of by row, so values were shifted to the wrong frames or became NaN
 
   
 ### V0.8.1 (11/08/2026)

@@ -116,7 +116,7 @@ def _differentiate(
             category=DataBallPyWarning,
         )
 
-    new_columns_df = pd.DataFrame(res_dict)
+    new_columns_df = pd.DataFrame(res_dict, index=df.index)
 
     if inplace:
         with warnings.catch_warnings():

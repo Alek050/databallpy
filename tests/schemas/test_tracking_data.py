@@ -390,6 +390,32 @@ class TestTrackingData(unittest.TestCase):
         with self.assertRaises(ValueError):
             tracking_data.add_velocity(["home_1"], filter_type="test")
 
+    def test_add_velocity_and_acceleration_non_default_index(self):
+        # e.g. only the second half: td[td["period_id"] == 2]
+        x = np.array([0.0, 1, 3, 6, 10, 15, 21, 28, 36, 45])
+        tracking_data = TrackingData(
+            {"home_1_x": x, "home_1_y": np.zeros(len(x))},
+            provider="test",
+            frame_rate=1,
+        )
+        for selection in [
+            tracking_data.iloc[3:].copy(),  # overlaps 0..6 with a RangeIndex
+            tracking_data.iloc[7:].copy(),  # no overlap with a RangeIndex
+        ]:
+            expected = selection.reset_index(drop=True)
+            expected.add_velocity("home_1")
+            expected.add_acceleration("home_1")
+            expected.index = selection.index
+
+            selection.add_velocity("home_1")
+            selection.add_acceleration("home_1")
+
+            np.testing.assert_allclose(
+                selection["home_1_velocity"], np.gradient(selection["home_1_x"])
+            )
+            self.assertFalse(selection["home_1_acceleration"].isna().any())
+            assert_frame_equal(selection, expected)
+
     def test_get_acceleration(self):
         tracking_data = self.td_diff.copy()
         tracking_data.drop(columns=["home_1_vx"], inplace=True)
