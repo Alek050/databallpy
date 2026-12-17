@@ -32,6 +32,7 @@
 - Fixed the colors of `save_tracking_video()` and `plot_tracking_data()` with a (partly) transparent `overlay_cmap`: the pitch behind the heatmap is now white instead of the first color of the colormap
 - Replaced `inplace=True` in pandas methods, which is deprecated in pandas 4
 - Fixed `TrackingData.add_dangerous_accessible_space()` raising a `KeyError` when called a second time, and assigning values to the wrong frames when the index of the tracking data is not 0..n-1
+- Fixed `TrackingData.filter_tracking_data()` silently skipping player columns: ids with an underscore (e.g. `home_1`) were never matched, so only the ball was filtered
 
   
 ### V0.8.1 (11/08/2026)
