@@ -365,6 +365,6 @@ def _get_player_data(team: list) -> pd.DataFrame:
     df["position"] = np.where(
         df["player_type"] == "Goalkeeper", "goalkeeper", "unspecified"
     )
-    df.drop(columns=["player_type"], inplace=True)
+    df = df.drop(columns=["player_type"])
 
     return df

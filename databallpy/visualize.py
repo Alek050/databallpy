@@ -459,7 +459,7 @@ def plot_tracking_data(
     pitch_color = "mediumseagreen"
     if fig is None and ax is None:
         if heatmap_overlay is not None:
-            pitch_color = plt.get_cmap(overlay_cmap)(0)
+            pitch_color = _get_overlay_pitch_color(overlay_cmap)
         fig, ax = plot_soccer_pitch(
             field_dimen=game.pitch_dimensions, pitch_color=pitch_color
         )
@@ -625,7 +625,7 @@ def save_tracking_video(
     video_loc = f"{save_folder}/{title}.mp4"
 
     pitch_color = (
-        plt.get_cmap(overlay_cmap)(0)
+        _get_overlay_pitch_color(overlay_cmap)
         if heatmap_overlay is not None
         else "mediumseagreen"
     )
@@ -803,6 +803,15 @@ def _pre_check_plot_td_inputs(
 
         if not isinstance(cmap, Colormap) and cmap not in mpl.colormaps:
             raise DataBallPyError("cmap should be a matplotlib.colors.Colomap.")
+
+
+def _get_overlay_pitch_color(cmap: Colormap | str) -> str | tuple:
+    """Helper function to get the pitch color to use behind a heatmap overlay. The
+    pitch is visible through a (partly) transparent colormap, it is white in that case
+    so it does not change the colors of the heatmap."""
+    cmap = plt.get_cmap(cmap)
+    is_transparent = (cmap(np.arange(cmap.N))[:, 3] < 1).any()
+    return "white" if is_transparent else cmap(0)
 
 
 def _plot_heatmap_overlay(

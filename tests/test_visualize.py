@@ -4,11 +4,13 @@ import unittest
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.colors import LinearSegmentedColormap
 
 from databallpy.utils.errors import DataBallPyError
 from databallpy.utils.get_game import get_game
 from databallpy.visualize import (
     _get_events_mask,
+    _get_overlay_pitch_color,
     _plot_player_positions,
     _pre_check_plot_td_inputs,
     diff_frames,
@@ -32,6 +34,15 @@ class TestVisualize(unittest.TestCase):
             check_quality=False,
         )
         self.game.tracking_data["player_possession"] = "home_34"
+
+    def test_get_overlay_pitch_color(self):
+        assert _get_overlay_pitch_color("viridis") == plt.get_cmap("viridis")(0)
+
+        # visible through the transparent middle of the colormap
+        cmap = LinearSegmentedColormap.from_list(
+            "test", [(0, 1, 0, 1), (0.5, 0.5, 0, 0), (1, 0, 0, 1)]
+        )
+        assert _get_overlay_pitch_color(cmap) == "white"
 
     def test_requires_ffmpeg_wrapper(self):
         @requires_ffmpeg

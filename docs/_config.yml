@@ -14,7 +14,7 @@ execute:
   exclude_patterns: ["features/*models*", "features/optimization.ipynb"]
   timeout: 30
   allow_errors: false
-  nb_output_stderr: error
+  stderr_output: remove
 
 # Define the name of the latex output file for PDF builds
 latex:

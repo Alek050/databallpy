@@ -67,7 +67,9 @@ def _differentiate(
             ]
         ).ravel()
 
-        df.drop(cols_to_drop, axis=1, errors="ignore", inplace=True)
+        for col in cols_to_drop:
+            if col in df.columns:
+                del df[col]
 
     res_dict = {}
     for column_id in column_ids:

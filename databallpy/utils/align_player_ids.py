@@ -33,8 +33,8 @@ def align_player_ids_jersey(metadata1: Metadata, metadata2: Metadata) -> Metadat
         Metadata: metadata1 with replaced player ids
     """
 
-    metadata1.home_players.drop(columns=["id"], inplace=True)
-    metadata1.away_players.drop(columns=["id"], inplace=True)
+    del metadata1.home_players["id"]
+    del metadata1.away_players["id"]
 
     metadata1.home_players.insert(
         0,

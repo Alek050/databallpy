@@ -650,8 +650,8 @@ class TrackingData(pd.DataFrame):
         player's influence, and the result is normalized to obtain values within a [0, 1]
         range.
         The values are then passed through a sigmoid function to obtain the pitch control
-        values within a [0, 1] range. Values near 1 indicate high pitch control by the home
-        team, while values near 0 indicate high pitch control by the away team.
+        values within a [0, 1] range. Values near 1 indicate high pitch control by the away
+        team, while values near 0 indicate high pitch control by the home team.
 
         Args:
             self.
@@ -993,8 +993,8 @@ class TrackingData(pd.DataFrame):
                 value_cols = [x for x in value_cols if x in player_columns]
 
             df_player = self[["frame"] + [player + "_" + x for x in value_cols]].copy()
-            df_player.rename(
-                columns={player + "_" + x: x for x in value_cols}, inplace=True
+            df_player = df_player.rename(
+                columns={player + "_" + x: x for x in value_cols}
             )
             df_player.insert(1, "column_id", player)
 
