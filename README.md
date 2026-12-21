@@ -224,7 +224,7 @@ Contributions are welcome, see the [contributing guidelines](https://databallpy.
 
 **Maintainer**: [Alek050](https://github.com/Alek050/)
 
-**Contributors**: [DaanGro](https://github.com/DaanGro/), [rdghe](https://github.com/rdghe/), [swopper050](https://github.com/Swopper050), [maritsloots](https://github.com/maritsloots), [jan-swiatek](https://github.com/jan-swiatek), [UnravelSports](https://github.com/UnravelSports), [migvidal5](https://github.com/migvidal5), [jonas-bischofberger](https://github.com/jonas-bischofberger), [ouyang1030](https://github.com/ouyang1030), [amarshah1999](https://github.com/amarshah1999)
+**Contributors**: [DaanGro](https://github.com/DaanGro/), [rdghe](https://github.com/rdghe/), [swopper050](https://github.com/Swopper050), [maritsloots](https://github.com/maritsloots), [jan-swiatek](https://github.com/jan-swiatek), [UnravelSports](https://github.com/UnravelSports), [migvidal5](https://github.com/migvidal5), [jonas-bischofberger](https://github.com/jonas-bischofberger), [ouyang1030](https://github.com/ouyang1030), [amarshah1999](https://github.com/amarshah1999), [jseiden12](https://github.com/jseiden12), [amin8448](https://github.com/amin8448), [bensynapse](https://github.com/bensynapse), [codenarok](https://github.com/codenarok), [Joe-McMullen](https://github.com/Joe-McMullen), [mifuha](https://github.com/mifuha)
 
 ## Similar projects
 
