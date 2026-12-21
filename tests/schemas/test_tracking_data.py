@@ -1005,3 +1005,63 @@ class TestTrackingData(unittest.TestCase):
             td_das.drop(columns=["player_possession"]).add_dangerous_accessible_space(
                 mask=td_das["frame"] >= 0
             )
+
+    @staticmethod
+    def _get_td_das(index):
+        return TrackingData(
+            {
+                "frame": [10, 11, 12],
+                "ball_status": ["alive"] * 3,
+                "period_id": [1] * 3,
+                "ball_x": [1.0, 5.0, 10.0],
+                "ball_y": [0.0] * 3,
+                "ball_vx": [0.1] * 3,
+                "ball_vy": [0.0] * 3,
+                "home_1_x": [0.0, 4.0, 9.0],
+                "home_1_y": [0.0] * 3,
+                "home_1_vx": [0.1] * 3,
+                "home_1_vy": [0.0] * 3,
+                "home_2_x": [20.0, 25.0, 30.0],
+                "home_2_y": [10.0] * 3,
+                "home_2_vx": [2.0] * 3,
+                "home_2_vy": [0.0] * 3,
+                "away_1_x": [35.0] * 3,
+                "away_1_y": [0.0] * 3,
+                "away_1_vx": [0.0] * 3,
+                "away_1_vy": [0.0] * 3,
+                "player_possession": ["home_1"] * 3,
+            },
+            index=index,
+        )
+
+    def test_dangerous_accessible_space_second_call(self):
+        td = self._get_td_das(index=[0, 1, 2])
+        columns = td.columns.to_list() + ["dangerous_accessible_space"]
+
+        td.add_dangerous_accessible_space(mask=td["frame"] == 10)
+        self.assertListEqual(td.columns.to_list(), columns)
+        das = td["dangerous_accessible_space"]
+        self.assertListEqual(das.notna().to_list(), [True, False, False])
+
+        td.add_dangerous_accessible_space(mask=td["frame"] > 10)
+        self.assertListEqual(td.columns.to_list(), columns)
+        das = td["dangerous_accessible_space"].copy()
+        self.assertListEqual(das.notna().to_list(), [False, True, True])
+
+        # a failing call leaves the tracking data as it was
+        with self.assertRaises(TypeError):
+            td.add_dangerous_accessible_space(not_an_argument=1)
+        self.assertListEqual(td.columns.to_list(), columns)
+        assert_series_equal(td["dangerous_accessible_space"], das)
+
+    def test_dangerous_accessible_space_index(self):
+        td = self._get_td_das(index=[0, 1, 2])
+        td.add_dangerous_accessible_space()
+        expected = td["dangerous_accessible_space"].to_numpy()
+        self.assertEqual(len(np.unique(expected)), 3)
+
+        # index labels that overlap with, but are not equal to, 0..n-1
+        td = self._get_td_das(index=[2, 3, 4])
+        td.add_dangerous_accessible_space()
+        self.assertListEqual(td.index.to_list(), [2, 3, 4])
+        np.testing.assert_allclose(td["dangerous_accessible_space"], expected)

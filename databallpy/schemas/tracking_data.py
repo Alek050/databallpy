@@ -901,17 +901,16 @@ class TrackingData(pd.DataFrame):
                 " game.tracking_data.add_individual_player_possession method to do so."
             )
 
-        self["team_in_possession"] = (
-            self["player_possession"]
+        td_long = self[mask].to_long_format(
+            player_columns=["x", "y", "vx", "vy"],
+            frame_columns=["period_id", "player_possession"],
+        )
+        td_long["team"] = td_long["column_id"].str[:4]
+        td_long["team_in_possession"] = (
+            td_long["player_possession"]
             .str.startswith("home")
             .map({True: "home", False: "away"})
         )
-
-        td_long = self[mask].to_long_format(
-            player_columns=["x", "y", "vx", "vy"],
-            frame_columns=["period_id", "player_possession", "team_in_possession"],
-        )
-        td_long["team"] = td_long["column_id"].str[:4]
 
         # accessible_space indexes these columns as numpy arrays, which pandas 3
         # string arrays do not support
@@ -940,10 +939,9 @@ class TrackingData(pd.DataFrame):
         del res
 
         td_long = td_long[["frame", "dangerous_accessible_space"]].drop_duplicates()
-        self["dangerous_accessible_space"] = self.merge(
-            td_long, on="frame", how="left", validate="one_to_one"
-        )["dangerous_accessible_space"]
-        self.drop(columns="team_in_possession", inplace=True)
+        self["dangerous_accessible_space"] = self["frame"].map(
+            td_long.set_index("frame")["dangerous_accessible_space"]
+        )
 
     def to_long_format(
         self,

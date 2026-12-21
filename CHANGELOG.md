@@ -31,6 +31,7 @@
 - The saved games in the docs are now open data (DFL and Metrica) with the SPADL columns, created with `docs/saved_games/create_saved_games.py`
 - Fixed the colors of `save_tracking_video()` and `plot_tracking_data()` with a (partly) transparent `overlay_cmap`: the pitch behind the heatmap is now white instead of the first color of the colormap
 - Replaced `inplace=True` in pandas methods, which is deprecated in pandas 4
+- Fixed `TrackingData.add_dangerous_accessible_space()` raising a `KeyError` when called a second time, and assigning values to the wrong frames when the index of the tracking data is not 0..n-1
 
   
 ### V0.8.1 (11/08/2026)
