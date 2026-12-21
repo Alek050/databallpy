@@ -280,8 +280,8 @@ def get_pitch_control_single_frame(
     player's influence, and the result is normalized to obtain values within a [0, 1]
     range.
     The values are then passed through a sigmoid function to obtain the pitch control
-    values within a [0, 1] range. Values near 1 indicate high pitch control by the home
-    team, while values near 0 indicate high pitch control by the away team.
+    values within a [0, 1] range. Values near 1 indicate high pitch control by the away
+    team, while values near 0 indicate high pitch control by the home team.
 
     Args:
         frame (pd.Series): Row of the tracking data.

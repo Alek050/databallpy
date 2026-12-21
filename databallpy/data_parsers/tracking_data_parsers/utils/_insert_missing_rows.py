@@ -54,8 +54,7 @@ def _insert_missing_rows(
     to_concat = (df, to_add_df)
     if outside_selection is not None:
         to_concat += (outside_selection,)
-    df = pd.concat(to_concat).sort_values(by=col)
-    df.reset_index(drop=True, inplace=True)
+    df = pd.concat(to_concat).sort_values(by=col).reset_index(drop=True)
 
     if "datetime" in df.columns:
         df["datetime"] = df["datetime"].astype(dtypes["datetime"])

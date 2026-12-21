@@ -684,7 +684,7 @@ class Game:
 
         for col in ["sync_certainty", "databallpy_event", "action_type", "event_id"]:
             if col in self.tracking_data.columns:
-                self.tracking_data.drop(columns=[col], inplace=True)
+                del self.tracking_data[col]
         for col in [
             "tracking_frame",
             "sync_certainty",
@@ -692,7 +692,7 @@ class Game:
             "tracking_start_y",
         ]:
             if col in self.event_data.columns:
-                self.event_data.drop(columns=[col], inplace=True)
+                del self.event_data[col]
 
         self.tracking_data = pre_compute_synchronisation_variables(
             self.tracking_data, self.tracking_data.frame_rate, self.pitch_dimensions
@@ -749,11 +749,8 @@ class Game:
             )
 
         # remove columns that are not needed anymore (added for synchronisation)
-        self.tracking_data.drop(
-            ["goal_angle_home_team", "goal_angle_away_team"],
-            axis=1,
-            inplace=True,
-        )
+        for col in ["goal_angle_home_team", "goal_angle_away_team"]:
+            del self.tracking_data[col]
 
         self._is_synchronised = True
 

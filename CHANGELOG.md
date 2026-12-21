@@ -29,6 +29,8 @@
 - Fixed synchronisation of games where only a part of the tracking data is loaded (`frames`/`period_id`): the event datetimes are aligned on the period start in the metadata instead of on the first loaded tracking frame, and events after the last tracking frame are no longer forced onto the last frames
 - Fixed the `datetime` of StatsBomb events in the second half, which was 45 minutes too late. Events in extra time and penalty shootouts still have no `datetime`, since the start of these periods is unknown
 - The saved games in the docs are now open data (DFL and Metrica) with the SPADL columns, created with `docs/saved_games/create_saved_games.py`
+- Fixed the colors of `save_tracking_video()` and `plot_tracking_data()` with a (partly) transparent `overlay_cmap`: the pitch behind the heatmap is now white instead of the first color of the colormap
+- Replaced `inplace=True` in pandas methods, which is deprecated in pandas 4
 
   
 ### V0.8.1 (11/08/2026)

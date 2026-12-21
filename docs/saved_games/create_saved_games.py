@@ -163,7 +163,7 @@ def add_dangerous_accessible_space(
         for column in game.tracking_data.columns
         if column not in columns + new_columns
     ]
-    game.tracking_data.drop(columns=velocity_columns, inplace=True)
+    game.tracking_data = game.tracking_data.drop(columns=velocity_columns)
 
 
 if __name__ == "__main__":

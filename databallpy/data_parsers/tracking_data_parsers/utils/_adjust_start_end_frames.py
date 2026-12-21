@@ -89,8 +89,7 @@ def _adjust_start_end_frames(td: pd.DataFrame, metadata: Metadata) -> Metadata:
             metadata.periods_frames["period_id"] == 1, "start_frame"
         ].iloc[0]
     )
-    new_tracking_data = td[~mask]
-    new_tracking_data.reset_index(drop=True, inplace=True)
+    new_tracking_data = td[~mask].reset_index(drop=True)
     return new_tracking_data, metadata
 
 
