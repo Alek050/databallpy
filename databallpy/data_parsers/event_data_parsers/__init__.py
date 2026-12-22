@@ -25,3 +25,10 @@ from databallpy.data_parsers.event_data_parsers.statsbomb_parser import (
     load_statsbomb_360_data,
     load_statsbomb_event_data,
 )
+from databallpy.data_parsers.event_data_parsers.wyscout_open_data import (
+    download_wyscout_open_game,
+    get_wyscout_open_match_ids,
+)
+from databallpy.data_parsers.event_data_parsers.wyscout_parser import (
+    load_wyscout_event_data,
+)

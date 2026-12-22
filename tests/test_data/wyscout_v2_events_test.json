@@ -1,0 +1,968 @@
+{
+ "events": [
+  {
+   "eventId": 8,
+   "subEventId": 85,
+   "eventName": "Pass",
+   "subEventName": "Simple pass",
+   "tags": [
+    {
+     "id": 1801
+    }
+   ],
+   "playerId": 101,
+   "positions": [
+    {
+     "x": 50,
+     "y": 50
+    },
+    {
+     "x": 60,
+     "y": 40
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 1,
+   "matchPeriod": "1H",
+   "eventSec": 1.0,
+   "id": 10001
+  },
+  {
+   "eventId": 7,
+   "subEventId": 72,
+   "eventName": "Others on the ball",
+   "subEventName": "Touch",
+   "tags": [],
+   "playerId": 102,
+   "positions": [
+    {
+     "x": 60,
+     "y": 40
+    },
+    {
+     "x": 62,
+     "y": 42
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 1,
+   "matchPeriod": "1H",
+   "eventSec": 2.0,
+   "id": 10002
+  },
+  {
+   "eventId": 1,
+   "subEventId": 12,
+   "eventName": "Duel",
+   "subEventName": "Ground defending duel",
+   "tags": [
+    {
+     "id": 1601
+    },
+    {
+     "id": 703
+    },
+    {
+     "id": 1801
+    }
+   ],
+   "playerId": 201,
+   "positions": [
+    {
+     "x": 38,
+     "y": 58
+    },
+    {
+     "x": 38,
+     "y": 58
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 2,
+   "matchPeriod": "1H",
+   "eventSec": 3.0,
+   "id": 10003
+  },
+  {
+   "eventId": 8,
+   "subEventId": 85,
+   "eventName": "Pass",
+   "subEventName": "Simple pass",
+   "tags": [
+    {
+     "id": 1401
+    },
+    {
+     "id": 1801
+    }
+   ],
+   "playerId": 202,
+   "positions": [
+    {
+     "x": 40,
+     "y": 50
+    },
+    {
+     "x": 70,
+     "y": 20
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 2,
+   "matchPeriod": "1H",
+   "eventSec": 4.0,
+   "id": 10004
+  },
+  {
+   "eventId": 1,
+   "subEventId": 11,
+   "eventName": "Duel",
+   "subEventName": "Ground attacking duel",
+   "tags": [
+    {
+     "id": 503
+    },
+    {
+     "id": 703
+    },
+    {
+     "id": 1801
+    }
+   ],
+   "playerId": 203,
+   "positions": [
+    {
+     "x": 70,
+     "y": 20
+    },
+    {
+     "x": 75,
+     "y": 25
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 2,
+   "matchPeriod": "1H",
+   "eventSec": 5.0,
+   "id": 10005
+  },
+  {
+   "eventId": 10,
+   "subEventId": 100,
+   "eventName": "Shot",
+   "subEventName": "Shot",
+   "tags": [
+    {
+     "id": 101
+    },
+    {
+     "id": 401
+    },
+    {
+     "id": 1201
+    },
+    {
+     "id": 1801
+    }
+   ],
+   "playerId": 203,
+   "positions": [
+    {
+     "x": 85,
+     "y": 40
+    },
+    {
+     "x": 100,
+     "y": 100
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 2,
+   "matchPeriod": "1H",
+   "eventSec": 6.0,
+   "id": 10006
+  },
+  {
+   "eventId": 9,
+   "subEventId": 91,
+   "eventName": "Save attempt",
+   "subEventName": "Save attempt",
+   "tags": [
+    {
+     "id": 101
+    },
+    {
+     "id": 1201
+    },
+    {
+     "id": 1802
+    }
+   ],
+   "playerId": 103,
+   "positions": [
+    {
+     "x": 100,
+     "y": 100
+    },
+    {
+     "x": 15,
+     "y": 60
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 1,
+   "matchPeriod": "1H",
+   "eventSec": 7.0,
+   "id": 10007
+  },
+  {
+   "eventId": 8,
+   "subEventId": 85,
+   "eventName": "Pass",
+   "subEventName": "Simple pass",
+   "tags": [
+    {
+     "id": 1801
+    }
+   ],
+   "playerId": 101,
+   "positions": [
+    {
+     "x": 50,
+     "y": 50
+    },
+    {
+     "x": 80,
+     "y": 30
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 1,
+   "matchPeriod": "1H",
+   "eventSec": 60.0,
+   "id": 10008
+  },
+  {
+   "eventId": 6,
+   "subEventId": "",
+   "eventName": "Offside",
+   "subEventName": "",
+   "tags": [],
+   "playerId": 102,
+   "positions": [
+    {
+     "x": 80,
+     "y": 30
+    },
+    {
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 1,
+   "matchPeriod": "1H",
+   "eventSec": 62.0,
+   "id": 10009
+  },
+  {
+   "eventId": 3,
+   "subEventId": 31,
+   "eventName": "Free Kick",
+   "subEventName": "Free Kick",
+   "tags": [
+    {
+     "id": 1801
+    }
+   ],
+   "playerId": 201,
+   "positions": [
+    {
+     "x": 20,
+     "y": 70
+    },
+    {
+     "x": 40,
+     "y": 60
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 2,
+   "matchPeriod": "1H",
+   "eventSec": 70.0,
+   "id": 10010
+  },
+  {
+   "eventId": 2,
+   "subEventId": 20,
+   "eventName": "Foul",
+   "subEventName": "Foul",
+   "tags": [
+    {
+     "id": 1702
+    }
+   ],
+   "playerId": 102,
+   "positions": [
+    {
+     "x": 45,
+     "y": 45
+    },
+    {
+     "x": 50,
+     "y": 50
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 1,
+   "matchPeriod": "1H",
+   "eventSec": 80.0,
+   "id": 10011
+  },
+  {
+   "eventId": 1,
+   "subEventId": 11,
+   "eventName": "Duel",
+   "subEventName": "Ground attacking duel",
+   "tags": [
+    {
+     "id": 701
+    },
+    {
+     "id": 1802
+    }
+   ],
+   "playerId": 101,
+   "positions": [
+    {
+     "x": 60,
+     "y": 30
+    },
+    {
+     "x": 62,
+     "y": 28
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 1,
+   "matchPeriod": "1H",
+   "eventSec": 90.0,
+   "id": 10012
+  },
+  {
+   "eventId": 1,
+   "subEventId": 10,
+   "eventName": "Duel",
+   "subEventName": "Air duel",
+   "tags": [
+    {
+     "id": 703
+    },
+    {
+     "id": 1801
+    }
+   ],
+   "playerId": 202,
+   "positions": [
+    {
+     "x": 40,
+     "y": 70
+    },
+    {
+     "x": 38,
+     "y": 72
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 2,
+   "matchPeriod": "1H",
+   "eventSec": 90.5,
+   "id": 10013
+  },
+  {
+   "eventId": 5,
+   "subEventId": 50,
+   "eventName": "Interruption",
+   "subEventName": "Ball out of the field",
+   "tags": [],
+   "playerId": 0,
+   "positions": [
+    {
+     "x": 95,
+     "y": 10
+    },
+    {
+     "x": 100,
+     "y": 100
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 1,
+   "matchPeriod": "1H",
+   "eventSec": 91.0,
+   "id": 10014
+  },
+  {
+   "eventId": 3,
+   "subEventId": 30,
+   "eventName": "Free Kick",
+   "subEventName": "Corner",
+   "tags": [
+    {
+     "id": 801
+    },
+    {
+     "id": 1801
+    }
+   ],
+   "playerId": 203,
+   "positions": [
+    {
+     "x": 100,
+     "y": 100
+    },
+    {
+     "x": 95,
+     "y": 50
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 2,
+   "matchPeriod": "1H",
+   "eventSec": 100.0,
+   "id": 10015
+  },
+  {
+   "eventId": 7,
+   "subEventId": 71,
+   "eventName": "Others on the ball",
+   "subEventName": "Clearance",
+   "tags": [
+    {
+     "id": 1401
+    },
+    {
+     "id": 1802
+    }
+   ],
+   "playerId": 102,
+   "positions": [
+    {
+     "x": 5,
+     "y": 50
+    },
+    {
+     "x": 30,
+     "y": 40
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 1,
+   "matchPeriod": "1H",
+   "eventSec": 101.0,
+   "id": 10016
+  },
+  {
+   "eventId": 3,
+   "subEventId": 34,
+   "eventName": "Free Kick",
+   "subEventName": "Goal kick",
+   "tags": [],
+   "playerId": 103,
+   "positions": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 40,
+     "y": 30
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 1,
+   "matchPeriod": "1H",
+   "eventSec": 110.0,
+   "id": 10017
+  },
+  {
+   "eventId": 8,
+   "subEventId": 85,
+   "eventName": "Pass",
+   "subEventName": "Simple pass",
+   "tags": [
+    {
+     "id": 1801
+    }
+   ],
+   "playerId": 101,
+   "positions": [
+    {
+     "x": 40,
+     "y": 30
+    },
+    {
+     "x": 50,
+     "y": 50
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 1,
+   "matchPeriod": "1H",
+   "eventSec": 115.0,
+   "id": 10018
+  },
+  {
+   "eventId": 10,
+   "subEventId": 100,
+   "eventName": "Shot",
+   "subEventName": "Shot",
+   "tags": [
+    {
+     "id": 403
+    },
+    {
+     "id": 2101
+    },
+    {
+     "id": 1802
+    }
+   ],
+   "playerId": 102,
+   "positions": [
+    {
+     "x": 90,
+     "y": 50
+    },
+    {
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 1,
+   "matchPeriod": "2H",
+   "eventSec": 30.0,
+   "id": 10019
+  },
+  {
+   "eventId": 3,
+   "subEventId": 35,
+   "eventName": "Free Kick",
+   "subEventName": "Penalty",
+   "tags": [
+    {
+     "id": 101
+    },
+    {
+     "id": 402
+    },
+    {
+     "id": 1205
+    },
+    {
+     "id": 1801
+    }
+   ],
+   "playerId": 101,
+   "positions": [
+    {
+     "x": 89,
+     "y": 50
+    },
+    {
+     "x": 100,
+     "y": 100
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 1,
+   "matchPeriod": "2H",
+   "eventSec": 200.0,
+   "id": 10020
+  },
+  {
+   "eventId": 2,
+   "subEventId": 20,
+   "eventName": "Foul",
+   "subEventName": "Foul",
+   "tags": [],
+   "playerId": 201,
+   "positions": [
+    {
+     "x": 30,
+     "y": 30
+    },
+    {
+     "x": 30,
+     "y": 30
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 2,
+   "matchPeriod": "2H",
+   "eventSec": 290.0,
+   "id": 10021
+  },
+  {
+   "eventId": 7,
+   "subEventId": 72,
+   "eventName": "Others on the ball",
+   "subEventName": "Touch",
+   "tags": [
+    {
+     "id": 102
+    }
+   ],
+   "playerId": 201,
+   "positions": [
+    {
+     "x": 2,
+     "y": 50
+    },
+    {
+     "x": 0,
+     "y": 50
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 2,
+   "matchPeriod": "2H",
+   "eventSec": 300.0,
+   "id": 10022
+  },
+  {
+   "eventId": 2,
+   "subEventId": 22,
+   "eventName": "Foul",
+   "subEventName": "Late card foul",
+   "tags": [
+    {
+     "id": 1702
+    }
+   ],
+   "playerId": 201,
+   "positions": [
+    {
+     "x": 30,
+     "y": 30
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 2,
+   "matchPeriod": "2H",
+   "eventSec": 320.0,
+   "id": 10023
+  },
+  {
+   "eventId": 2,
+   "subEventId": 25,
+   "eventName": "Foul",
+   "subEventName": "Simulation",
+   "tags": [
+    {
+     "id": 1702
+    }
+   ],
+   "playerId": 202,
+   "positions": [
+    {
+     "x": 80,
+     "y": 40
+    },
+    {
+     "x": 80,
+     "y": 40
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 2,
+   "matchPeriod": "2H",
+   "eventSec": 400.0,
+   "id": 10024
+  },
+  {
+   "eventId": 7,
+   "subEventId": 70,
+   "eventName": "Others on the ball",
+   "subEventName": "Acceleration",
+   "tags": [
+    {
+     "id": 1801
+    }
+   ],
+   "playerId": 101,
+   "positions": [
+    {
+     "x": 50,
+     "y": 50
+    },
+    {
+     "x": 60,
+     "y": 50
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 1,
+   "matchPeriod": "2H",
+   "eventSec": 410.0,
+   "id": 10025
+  },
+  {
+   "eventId": 8,
+   "subEventId": 85,
+   "eventName": "Pass",
+   "subEventName": "Simple pass",
+   "tags": [
+    {
+     "id": 1001
+    },
+    {
+     "id": 1801
+    }
+   ],
+   "playerId": 101,
+   "positions": [
+    {
+     "x": 60,
+     "y": 50
+    },
+    {
+     "x": 40,
+     "y": 50
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 1,
+   "matchPeriod": "2H",
+   "eventSec": 420.0,
+   "id": 10026
+  },
+  {
+   "eventId": 10,
+   "subEventId": 100,
+   "eventName": "Shot",
+   "subEventName": "Shot",
+   "tags": [
+    {
+     "id": 1203
+    },
+    {
+     "id": 402
+    },
+    {
+     "id": 1801
+    }
+   ],
+   "playerId": 203,
+   "positions": [
+    {
+     "x": 88,
+     "y": 55
+    },
+    {
+     "x": 0,
+     "y": 0
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 2,
+   "matchPeriod": "2H",
+   "eventSec": 430.0,
+   "id": 10027
+  },
+  {
+   "eventId": 9,
+   "subEventId": 90,
+   "eventName": "Save attempt",
+   "subEventName": "Reflexes",
+   "tags": [
+    {
+     "id": 1203
+    },
+    {
+     "id": 1801
+    }
+   ],
+   "playerId": 103,
+   "positions": [
+    {
+     "x": 100,
+     "y": 100
+    },
+    {
+     "x": 12,
+     "y": 45
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 1,
+   "matchPeriod": "2H",
+   "eventSec": 431.0,
+   "id": 10028
+  },
+  {
+   "eventId": 8,
+   "subEventId": 85,
+   "eventName": "Pass",
+   "subEventName": "Simple pass",
+   "tags": [
+    {
+     "id": 1801
+    }
+   ],
+   "playerId": 102,
+   "positions": [
+    {
+     "x": 50,
+     "y": 50
+    },
+    {
+     "x": 55,
+     "y": 55
+    }
+   ],
+   "matchId": 1001,
+   "teamId": 1,
+   "matchPeriod": "E1",
+   "eventSec": 10.0,
+   "id": 10029
+  }
+ ],
+ "teams": {
+  "1": {
+   "team": {
+    "wyId": 1,
+    "name": "Home Team",
+    "officialName": "Home Team",
+    "type": "club",
+    "area": {
+     "name": "Test Country",
+     "alpha3code": "TST"
+    }
+   }
+  },
+  "2": {
+   "team": {
+    "wyId": 2,
+    "name": "Away Team",
+    "officialName": "Away Team",
+    "type": "club",
+    "area": {
+     "name": "Test Country",
+     "alpha3code": "TST"
+    }
+   }
+  }
+ },
+ "players": {
+  "1": [
+   {
+    "player": {
+     "wyId": 101,
+     "shortName": "H. Player 1",
+     "firstName": "Home",
+     "lastName": "Player 1",
+     "role": {
+      "code2": "MD",
+      "code3": "MD",
+      "name": "MD"
+     }
+    }
+   },
+   {
+    "player": {
+     "wyId": 102,
+     "shortName": "H. Player 2",
+     "firstName": "Home",
+     "lastName": "Player 2",
+     "role": {
+      "code2": "FW",
+      "code3": "FW",
+      "name": "FW"
+     }
+    }
+   },
+   {
+    "player": {
+     "wyId": 103,
+     "shortName": "H. Keeper",
+     "firstName": "Home",
+     "lastName": "Keeper",
+     "role": {
+      "code2": "GK",
+      "code3": "GK",
+      "name": "GK"
+     }
+    }
+   },
+   {
+    "player": {
+     "wyId": 104,
+     "shortName": "H. Substitute",
+     "firstName": "Home",
+     "lastName": "Substitute",
+     "role": {
+      "code2": "DF",
+      "code3": "DF",
+      "name": "DF"
+     }
+    }
+   }
+  ],
+  "2": [
+   {
+    "player": {
+     "wyId": 201,
+     "shortName": "A. Player 1",
+     "firstName": "Away",
+     "lastName": "Player 1",
+     "role": {
+      "code2": "DF",
+      "code3": "DF",
+      "name": "DF"
+     }
+    }
+   },
+   {
+    "player": {
+     "wyId": 202,
+     "shortName": "A. Player 2",
+     "firstName": "Away",
+     "lastName": "Player 2",
+     "role": {
+      "code2": "MD",
+      "code3": "MD",
+      "name": "MD"
+     }
+    }
+   },
+   {
+    "player": {
+     "wyId": 203,
+     "shortName": "A. Player 3",
+     "firstName": "Away",
+     "lastName": "Player 3",
+     "role": {
+      "code2": "FW",
+      "code3": "FW",
+      "name": "FW"
+     }
+    }
+   },
+   {
+    "player": {
+     "wyId": 204,
+     "shortName": "A. Keeper",
+     "firstName": "Away",
+     "lastName": "Keeper",
+     "role": {
+      "code2": "GK",
+      "code3": "GK",
+      "name": "GK"
+     }
+    }
+   }
+  ]
+ }
+}

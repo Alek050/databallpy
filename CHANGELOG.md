@@ -2,6 +2,8 @@
 
 ## Version 0.8
 ### V0.8.2
+- Added native support for Wyscout event data, of version 2 (like the open data) and version 3 of the Wyscout API: `get_game(event_data_loc=..., event_match_loc=..., event_data_provider="wyscout")` and `load_wyscout_event_data()`. The events are mapped to SPADL like socceraction does. Players without a shirt number (the open data has none) get made-up shirt numbers, counting down from 59
+- Added the Wyscout open data (Pappalardo et al., 2019): `get_open_game(provider="wyscout", game_id=...)` loads one of the 1,941 matches and `get_wyscout_open_match_ids()` lists them
 - Added `home_oriented`, `away_oriented`, and `out_of_possession_oriented` playing directions to `Game.get_frames()` and `Game.get_event_frame()`, alongside the existing `possession_oriented`; `team_oriented` is now deprecated in favour of `home_oriented`
 - Deprecated InStat event data (`load_instat_event_data` and `get_game(event_data_provider="instat")`), since InStat Football has been merged into Hudl Wyscout. It will be removed in version 0.10.0 and has no SPADL support
 - Fixed `Game.save_game()` crashing on id columns mixing string and integer/float values (e.g. Opta MA13/MA2 opaque alphanumeric player IDs alongside legacy numeric or missing-value IDs)
