@@ -86,7 +86,7 @@
     return { value, name };
   };
   const successful = addStat("successful ball moves");
-  const failed = addStat("failed ball moves or lost balls");
+  const failed = addStat("failed ball moves");
   const shots = addStat("shots");
 
   const svg = svgElement("svg", {
