@@ -36,6 +36,8 @@
 - Replaced `inplace=True` in pandas methods, which is deprecated in pandas 4
 - Fixed `TrackingData.add_dangerous_accessible_space()` raising a `KeyError` when called a second time, and assigning values to the wrong frames when the index of the tracking data is not 0..n-1
 - Fixed `TrackingData.filter_tracking_data()` silently skipping player columns: ids with an underscore (e.g. `home_1`) were never matched, so only the ball was filtered
+- Fixed `TrackingData.add_individual_player_possession()` on tracking data whose index does not start at 0 (e.g. `td[td["period_id"] == 2]`): row positions were used as index labels, which raised a `KeyError` or used the ball positions of the wrong frames
+- Added a test that runs every `TrackingData` method on a slice of a game and compares it with the same slice with a reset index
 
   
 ### V0.8.1 (11/08/2026)
