@@ -32,6 +32,12 @@ V2_MATCH_LOC = "tests/test_data/wyscout_v2_match_test.json"
 V3_LOC = "tests/test_data/wyscout_v3_test.json"
 
 
+def _to_list(column: pd.Series) -> list:
+    """The values of a column, with None for missing values (pandas 3 gives nan for
+    missing strings)."""
+    return [None if pd.isna(value) else value for value in column]
+
+
 class TestWyscoutParserV2(unittest.TestCase):
     """Made-up Wyscout v2 events (like the open data) with a separate match file,
     without shirt numbers."""
@@ -130,7 +136,7 @@ class TestWyscoutParserV2(unittest.TestCase):
             "keeper_save",
             "pass",
         ]
-        self.assertEqual(ed["action_type"].tolist(), expected_types)
+        self.assertEqual(_to_list(ed["action_type"]), expected_types)
         expected_results = [
             "success",
             "fail",
@@ -164,7 +170,7 @@ class TestWyscoutParserV2(unittest.TestCase):
             "success",
             "success",
         ]
-        self.assertEqual(ed["action_result"].tolist(), expected_results)
+        self.assertEqual(_to_list(ed["action_result"]), expected_results)
         bodyparts = ed["action_bodypart"].tolist()
         self.assertEqual(bodyparts[6], "foot_left")
         self.assertEqual(bodyparts[13], "head")
@@ -173,7 +179,7 @@ class TestWyscoutParserV2(unittest.TestCase):
         self.assertEqual(bodyparts[29], "other")
 
         self.assertEqual(
-            ed["databallpy_event"].tolist()[:7],
+            _to_list(ed["databallpy_event"])[:7],
             ["pass", "pass", "tackle", None, "pass", "dribble", "shot"],
         )
         self.assertEqual(ed["databallpy_event"].iloc[23], "own_goal")
@@ -375,7 +381,13 @@ class TestWyscoutParserV3(unittest.TestCase):
             (None, None, None),  # ball out
             ("keeper_save", "success", "other"),
         ]
-        actual = list(zip(ed["action_type"], ed["action_result"], ed["action_bodypart"]))
+        actual = list(
+            zip(
+                _to_list(ed["action_type"]),
+                _to_list(ed["action_result"]),
+                _to_list(ed["action_bodypart"]),
+            )
+        )
         self.assertEqual(actual, expected)
         self.assertEqual(ed["original_event"].iloc[1], "interception")
         self.assertEqual(ed["original_event"].iloc[2], "pass")
