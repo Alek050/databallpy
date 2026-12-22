@@ -86,6 +86,9 @@ class TestWyscoutParserV2(unittest.TestCase):
 
         periods = md.periods_frames
         self.assertEqual(periods["period_id"].tolist(), [1, 2, 3, 4, 5])
+        # nanoseconds like the event datetimes, also on pandas 3
+        for col in ["start_datetime_ed", "end_datetime_ed"]:
+            self.assertEqual(periods[col].dt.unit, "ns")
         self.assertEqual(
             periods["start_datetime_ed"].iloc[0],
             pd.Timestamp("2020-01-01 15:00:00", tz="UTC"),
@@ -500,6 +503,13 @@ class TestWyscoutParserHelpers(unittest.TestCase):
         result, made_up = _get_players(players, {})
         self.assertEqual(result["full_name"].tolist(), ["Same Name", "Same Name (2)"])
         self.assertTrue(made_up)
+
+    def test_get_players_null_entry(self):
+        players = [{"player": {"wyId": 1, "firstName": "A", "lastName": "B"}}, None]
+        formation = {"lineup": [{"playerId": 1}, {"playerId": 2}]}
+        result, _ = _get_players(players, formation)
+        self.assertEqual(result["id"].tolist(), [1, 2])
+        self.assertEqual(result["full_name"].tolist(), ["A B", "2"])
 
     def test_fix_text_invalid_escape(self):
         self.assertEqual(_fix_text("Bad \\u00"), "Bad \\u00")
