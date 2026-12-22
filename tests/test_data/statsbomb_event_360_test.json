@@ -1,158 +1,146 @@
 [
- {
-  "id": "9f6e2ecf-6685-45df-a62e-c2db3090f6c1",
-  "index": 1,
-  "period": 1,
-  "timestamp": "00:00:00.000",
-  "minute": 0,
-  "second": 0,
-  "type": {
-   "id": 35,
-   "name": "Starting XI"
+  {
+    "id": "c7a2ea20-b2f1-4c94-ae05-319acb5c7427",
+    "index": 1,
+    "period": 1,
+    "timestamp": "00:00:00.000",
+    "minute": 0,
+    "second": 0,
+    "type": {
+      "id": 35,
+      "name": "Starting XI"
+    },
+    "team": {
+      "id": 1,
+      "name": "Home Team"
+    },
+    "tactics": {
+      "formation": 442
+    }
   },
-  "team": {
-   "id": 217,
-   "name": "Barcelona"
+  {
+    "id": "d23f0824-128b-4f33-8c5c-7fd0a6a3a450",
+    "index": 2,
+    "period": 1,
+    "timestamp": "00:00:00.000",
+    "minute": 0,
+    "second": 0,
+    "type": {
+      "id": 35,
+      "name": "Starting XI"
+    },
+    "team": {
+      "id": 2,
+      "name": "Away Team"
+    },
+    "tactics": {
+      "formation": 451
+    }
   },
-  "tactics": {
-   "formation": 442
+  {
+    "id": "a170b338-3926-4059-b28c-105d1fb17c23",
+    "index": 2001,
+    "period": 2,
+    "timestamp": "00:05:00.000",
+    "minute": 50,
+    "second": 0,
+    "type": {
+      "id": 30,
+      "name": "Pass"
+    },
+    "possession": 3,
+    "possession_team": {
+      "id": 1,
+      "name": "Home Team"
+    },
+    "play_pattern": {
+      "id": 1,
+      "name": "Regular Play"
+    },
+    "team": {
+      "id": 1,
+      "name": "Home Team"
+    },
+    "player": {
+      "id": 118,
+      "name": "Home Player 18"
+    },
+    "position": {
+      "id": 6,
+      "name": "Left Back"
+    },
+    "location": [60.0, 40.0],
+    "duration": 4.725756,
+    "related_events": [],
+    "pass": {
+      "length": 22.4,
+      "angle": -0.46,
+      "height": {
+        "id": 1,
+        "name": "Ground Pass"
+      },
+      "end_location": [80.0, 30.0],
+      "body_part": {
+        "id": 40,
+        "name": "Right Foot"
+      },
+      "recipient": {
+        "id": 118,
+        "name": "Home Player 18"
+      }
+    }
+  },
+  {
+    "id": "0fd630f1-f29d-4da9-953f-48f1a09f76b5",
+    "index": 2002,
+    "period": 2,
+    "timestamp": "00:05:04.000",
+    "minute": 50,
+    "second": 4,
+    "type": {
+      "id": 30,
+      "name": "Pass"
+    },
+    "possession": 3,
+    "possession_team": {
+      "id": 1,
+      "name": "Home Team"
+    },
+    "play_pattern": {
+      "id": 1,
+      "name": "Regular Play"
+    },
+    "team": {
+      "id": 1,
+      "name": "Home Team"
+    },
+    "player": {
+      "id": 118,
+      "name": "Home Player 18"
+    },
+    "position": {
+      "id": 6,
+      "name": "Left Back"
+    },
+    "location": [100.0, 35.0],
+    "duration": 4.725756,
+    "related_events": [],
+    "pass": {
+      "length": 18.0,
+      "angle": -0.98,
+      "height": {
+        "id": 1,
+        "name": "Ground Pass"
+      },
+      "end_location": [110.0, 20.0],
+      "body_part": {
+        "id": 40,
+        "name": "Right Foot"
+      },
+      "outcome": {
+        "id": 9,
+        "name": "Incomplete"
+      }
+    }
   }
- },
- {
-  "id": "0300039d-150d-41e4-b29a-76602ef002e6",
-  "index": 2,
-  "period": 1,
-  "timestamp": "00:00:00.000",
-  "minute": 0,
-  "second": 0,
-  "type": {
-   "id": 35,
-   "name": "Starting XI"
-  },
-  "team": {
-   "id": 206,
-   "name": "Deportivo Alavés"
-  },
-  "tactics": {
-   "formation": 451
-  }
- },
- {
-  "id": "1b7c2d3e-4f50-4a61-9b72-8c93d4e5f601",
-  "index": 2001,
-  "period": 2,
-  "timestamp": "00:05:00.000",
-  "minute": 50,
-  "second": 0,
-  "type": {
-   "id": 30,
-   "name": "Pass"
-  },
-  "possession": 3,
-  "possession_team": {
-   "id": 217,
-   "name": "Barcelona"
-  },
-  "play_pattern": {
-   "id": 1,
-   "name": "Regular Play"
-  },
-  "team": {
-   "id": 217,
-   "name": "Barcelona"
-  },
-  "player": {
-   "id": 5211,
-   "name": "Jordi Alba Ramos"
-  },
-  "position": {
-   "id": 6,
-   "name": "Left Back"
-  },
-  "location": [
-   60.0,
-   40.0
-  ],
-  "duration": 4.725756,
-  "related_events": [],
-  "pass": {
-   "length": 22.4,
-   "angle": -0.46,
-   "height": {
-    "id": 1,
-    "name": "Ground Pass"
-   },
-   "end_location": [
-    80.0,
-    30.0
-   ],
-   "body_part": {
-    "id": 40,
-    "name": "Right Foot"
-   },
-   "recipient": {
-    "id": 5211,
-    "name": "Jordi Alba Ramos"
-   }
-  }
- },
- {
-  "id": "2c8d3e4f-5061-4b72-8c83-9da4e5f60712",
-  "index": 2002,
-  "period": 2,
-  "timestamp": "00:05:04.000",
-  "minute": 50,
-  "second": 4,
-  "type": {
-   "id": 30,
-   "name": "Pass"
-  },
-  "possession": 3,
-  "possession_team": {
-   "id": 217,
-   "name": "Barcelona"
-  },
-  "play_pattern": {
-   "id": 1,
-   "name": "Regular Play"
-  },
-  "team": {
-   "id": 217,
-   "name": "Barcelona"
-  },
-  "player": {
-   "id": 5211,
-   "name": "Jordi Alba Ramos"
-  },
-  "position": {
-   "id": 6,
-   "name": "Left Back"
-  },
-  "location": [
-   100.0,
-   35.0
-  ],
-  "duration": 4.725756,
-  "related_events": [],
-  "pass": {
-   "length": 18.0,
-   "angle": -0.98,
-   "height": {
-    "id": 1,
-    "name": "Ground Pass"
-   },
-   "end_location": [
-    110.0,
-    20.0
-   ],
-   "body_part": {
-    "id": 40,
-    "name": "Right Foot"
-   },
-   "outcome": {
-    "id": 9,
-    "name": "Incomplete"
-   }
-  }
- }
 ]

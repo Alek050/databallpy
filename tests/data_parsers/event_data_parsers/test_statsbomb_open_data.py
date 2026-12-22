@@ -19,15 +19,16 @@ TEST_FILES = "tests/test_data/statsbomb_{}_mirrored_test.json"
 
 
 class TestStatsbombOpenData(unittest.TestCase):
-    """The open data with two matches: the final of Euro 2020 with 360 data, and a
-    copy of it without 360 data."""
+    """The open data with two matches: a match with 360 data, and a copy
+    of it without 360 data."""
 
     def setUp(self):
         match = json.loads(self._read_test_file("match"))[0]
+        match["match_id"] = GAME_ID
         other_match = {
             **match,
             "match_id": 1,
-            "match_date": "2021-06-11",
+            "match_date": "2019-12-01",
             "match_status_360": "scheduled",
         }
         self.files = {
@@ -66,13 +67,13 @@ class TestStatsbombOpenData(unittest.TestCase):
         expected = pd.DataFrame(
             {
                 "game_id": [1, GAME_ID],
-                "competition": ["UEFA Euro"] * 2,
+                "competition": ["Test Cup"] * 2,
                 "season": ["2020"] * 2,
-                "date": pd.to_datetime(["2021-06-11", "2021-07-11"]).astype(
+                "date": pd.to_datetime(["2019-12-01", "2020-01-01"]).astype(
                     "datetime64[ns]"
                 ),
-                "home_team": ["Italy"] * 2,
-                "away_team": ["England"] * 2,
+                "home_team": ["Home Team"] * 2,
+                "away_team": ["Away Team"] * 2,
                 "home_score": [1, 1],
                 "away_score": [1, 1],
                 "has_360": [False, True],
@@ -129,7 +130,7 @@ class TestStatsbombOpenData(unittest.TestCase):
 
     def test_get_open_game(self):
         game = get_open_game(provider="statsbomb", verbose=False)
-        self.assertEqual(game.home_team_name, "Italy")
+        self.assertEqual(game.home_team_name, "Home Team")
         self.assertEqual(game.event_data.provider, "statsbomb")
         self.assertGreater(len(game.freeze_frame_data), 0)
         self.assertEqual(len(game.tracking_data), 0)

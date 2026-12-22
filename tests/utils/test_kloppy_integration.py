@@ -161,8 +161,8 @@ class TestKloppyStatsBombSignality(unittest.TestCase):
 
     def setUp(self):
         self.event_dataset = statsbomb.load(
-            event_data="tests/test_data/from_kloppy/statsbomb_15986_event.json",
-            lineup_data="tests/test_data/from_kloppy/statsbomb_15986_lineup.json",
+            event_data="tests/test_data/from_kloppy/statsbomb_event.json",
+            lineup_data="tests/test_data/from_kloppy/statsbomb_lineup.json",
         )
         self.tracking_dataset = signality.load(
             meta_data="tests/test_data/from_kloppy/signality_meta_data.json",
@@ -530,17 +530,17 @@ class TestKloppySpadl(unittest.TestCase):
 
     def test_statsbomb_spadl(self):
         event_dataset = statsbomb.load(
-            event_data="tests/test_data/from_kloppy/statsbomb_15986_event.json",
-            lineup_data="tests/test_data/from_kloppy/statsbomb_15986_lineup.json",
+            event_data="tests/test_data/from_kloppy/statsbomb_event.json",
+            lineup_data="tests/test_data/from_kloppy/statsbomb_lineup.json",
         )
         game = get_game_from_kloppy(event_dataset=event_dataset)
         actions = game.to_spadl()
         event_data = game.event_data
 
         # miscontrols have no end location, so no carry is added after them
-        assert len(actions) == 2387
+        assert len(actions) == 17
         fouls = event_data[event_data["action_type"] == "foul"]
-        assert (fouls["action_result"] == "yellow_card").sum() == 7
+        assert (fouls["action_result"] == "yellow_card").sum() == 1
         assert (fouls["action_result"] == "red_card").sum() == 1
         # recoveries are no actions, the carry after them is a separate event
         is_recovery = event_data["original_event"] == "RECOVERY"

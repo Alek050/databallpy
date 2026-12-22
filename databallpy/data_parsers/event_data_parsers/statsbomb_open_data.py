@@ -30,9 +30,10 @@ def get_statsbomb_open_match_ids(use_cache: bool = True) -> pd.DataFrame:
             competition_id and season_id.
 
     Note:
-        When you publish or share work that is based on this data, StatsBomb asks to
-        name them as the data source and to use their logo, see
-        https://github.com/hudl/open-data.
+        This data is not covered by the license of databallpy. The terms of StatsBomb do
+        not allow commercial use of the data or of analyses based on it, and require you
+        to name StatsBomb as the data source and to use their logo when you publish or
+        share your work, see https://github.com/hudl/open-data.
     """
     if not isinstance(use_cache, bool):
         raise TypeError(f"use_cache must be a bool, not a {type(use_cache)}")

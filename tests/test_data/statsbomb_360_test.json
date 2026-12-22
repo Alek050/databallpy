@@ -1,83 +1,104 @@
-[ {
-  "event_uuid" : "4f2502b5-2014-4265-afa1-f011aa4fd32e",
-  "visible_area" : [ 40.0, 0.0, 70.0, 0.0, 70.0, 30.0, 40.0, 30.0, 40.0, 0.0 ],
-  "freeze_frame" : [ {
-    "teammate" : false,
-    "actor" : false,
-    "keeper" : false,
-    "location" : [ 60.0, 8.0 ]
-  }, {
-    "teammate" : true,
-    "actor" : true,
-    "keeper" : false,
-    "location" : [ 54.6, 4.4 ]
-  }, {
-    "teammate" : true,
-    "actor" : false,
-    "keeper" : false,
-    "location" : [ 50.0, 10.0 ]
-  } ]
-}, {
-  "event_uuid" : "9107d374-2942-4876-a14f-1b9f86901c15",
-  "visible_area" : [ 90.0, 10.0, 120.0, 0.0, 120.0, 80.0, 90.0, 70.0, 90.0, 10.0 ],
-  "freeze_frame" : [ {
-    "teammate" : false,
-    "actor" : false,
-    "keeper" : false,
-    "location" : [ 95.0, 40.0 ]
-  }, {
-    "teammate" : true,
-    "actor" : false,
-    "keeper" : false,
-    "location" : [ 100.0, 50.0 ]
-  }, {
-    "teammate" : false,
-    "actor" : false,
-    "keeper" : false,
-    "location" : [ 112.0, 35.0 ]
-  }, {
-    "teammate" : true,
-    "actor" : true,
-    "keeper" : false,
-    "location" : [ 113.9, 26.4 ]
-  }, {
-    "teammate" : false,
-    "actor" : false,
-    "keeper" : true,
-    "location" : [ 118.0, 39.0 ]
-  }, {
-    "teammate" : true,
-    "actor" : false,
-    "keeper" : false,
-    "location" : [ 110.0, 30.0 ]
-  }, {
-    "teammate" : false,
-    "actor" : false,
-    "keeper" : false,
-    "location" : [ 108.0, 25.0 ]
-  } ]
-}, {
-  "event_uuid" : "d9cbb43c-e1a4-45d1-a4b9-2151657bb62a",
-  "visible_area" : [ 70.0, 0.0, 120.0, 0.0, 120.0, 80.0, 70.0, 80.0, 70.0, 0.0 ],
-  "freeze_frame" : [ {
-    "teammate" : true,
-    "actor" : true,
-    "keeper" : false,
-    "location" : [ 91.4, 24.1 ]
-  }, {
-    "teammate" : false,
-    "actor" : false,
-    "keeper" : false,
-    "location" : [ 95.0, 20.0 ]
-  }, {
-    "teammate" : false,
-    "actor" : false,
-    "keeper" : true,
-    "location" : [ 119.0, 40.0 ]
-  }, {
-    "teammate" : true,
-    "actor" : false,
-    "keeper" : false,
-    "location" : [ 80.0, 30.0 ]
-  } ]
-} ]
+[
+  {
+    "event_uuid": "6b4cb242-4a23-4596-a217-beaddbc496cb",
+    "visible_area": [40.0, 0.0, 70.0, 0.0, 70.0, 30.0, 40.0, 30.0, 40.0, 0.0],
+    "freeze_frame": [
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [60.0, 8.0]
+      },
+      {
+        "teammate": true,
+        "actor": true,
+        "keeper": false,
+        "location": [55.0, 5.0]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [50.0, 10.0]
+      }
+    ]
+  },
+  {
+    "event_uuid": "c6f87718-6d76-407e-881e-d162ae2eb154",
+    "visible_area": [90.0, 10.0, 120.0, 0.0, 120.0, 80.0, 90.0, 70.0, 90.0, 10.0],
+    "freeze_frame": [
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [95.0, 40.0]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [100.0, 50.0]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [112.0, 35.0]
+      },
+      {
+        "teammate": true,
+        "actor": true,
+        "keeper": false,
+        "location": [114.0, 28.0]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": true,
+        "location": [118.0, 39.0]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [110.0, 30.0]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [108.0, 25.0]
+      }
+    ]
+  },
+  {
+    "event_uuid": "5790f82e-c1d3-4cff-aa3a-f4d46b0a18e8",
+    "visible_area": [70.0, 0.0, 120.0, 0.0, 120.0, 80.0, 70.0, 80.0, 70.0, 0.0],
+    "freeze_frame": [
+      {
+        "teammate": true,
+        "actor": true,
+        "keeper": false,
+        "location": [90.0, 26.0]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [95.0, 20.0]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": true,
+        "location": [119.0, 40.0]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [80.0, 30.0]
+      }
+    ]
+  }
+]

@@ -183,7 +183,7 @@ matches = get_statsbomb_open_match_ids()
 game = get_open_game(provider="statsbomb", game_id=3795506)
 ```
 
-When you publish or share work that is based on this data, StatsBomb asks to name them as the data source and to use their logo.
+The StatsBomb open data is not covered by the MIT license of DataBallPy. DataBallPy downloads it from StatsBomb to your computer, and you are responsible for following the [terms of StatsBomb](https://github.com/hudl/open-data#terms--conditions). Among other things, you may not use the data, or analyses based on it, commercially, and you have to name StatsBomb as the data source and use their logo when you publish or share your work.
 
 The 1,941 matches of the [Wyscout open data][wyscout-open-data-url] (the 2017/2018 season of the Premier League, Ligue 1, Bundesliga, Serie A and La Liga, the 2018 World Cup and the 2016 European Championship) are available too, with event data:
 
@@ -247,4 +247,4 @@ Other packages may suit your needs better, make sure to check out [kloppy][klopp
 
 ## License
 
-DataBallPy was created by Alexander Oonk & Daan Grob and is licensed under the MIT license.
+DataBallPy was created by Alexander Oonk & Daan Grob and is licensed under the MIT license. This license covers the code, not the open data that you download with `get_open_game()`, see [Open data](#open-data).
