@@ -232,7 +232,7 @@ class TestStatsbombParser(unittest.TestCase):
 
     def test_get_shot_event(self):
         expected_outcome = {
-            "related_event_id": ["7fb36c67-4b6c-4c3d-bc52-4e1cd712e790"],
+            "related_event_id": ["7f150524-34b9-45df-9e77-69b10f4205b4"],
             "outcome": False,
             "body_part": "left_foot",
             "possession_type": "open_play",
@@ -255,12 +255,12 @@ class TestStatsbombParser(unittest.TestCase):
 
     def test_get_pass_event(self):
         expected_outcome = {
-            "related_event_id": ["994ee6b7-0e8b-4168-ac79-81c68ee580f7"],
+            "related_event_id": ["ec66a787-95e7-41d1-b731-af10506bf2ef"],
             "outcome": False,
             "body_part": "left_foot",
             "possession_type": "corner_kick",
             "set_piece": "corner_kick",
-            "receiver_player_id": 5246,
+            "receiver_player_id": 109,
             "outcome_str": "unspecified",
             "pass_type": "through_ball",
         }
@@ -272,7 +272,7 @@ class TestStatsbombParser(unittest.TestCase):
 
     def test_get_dribble_event(self):
         expected_outcome = {
-            "related_event_id": ["4c601a79-df4f-4001-902b-6fc9788718eb"],
+            "related_event_id": ["8e81973e-0bec-47b0-b898-d190f9ebdacc"],
             "outcome": False,
             "body_part": "unspecified",
             "possession_type": "unspecified",
@@ -527,8 +527,8 @@ class TestStatsbombSpadl(unittest.TestCase):
                 "minute": 10,
                 "second": 0,
                 "type": {"id": 20, "name": "Own Goal Against"},
-                "team": {"id": 206, "name": "Deportivo Alavés"},
-                "player": {"id": 6581, "name": "Jonathan Rodríguez Menéndez"},
+                "team": {"id": 2, "name": "Away Team"},
+                "player": {"id": 223, "name": "Away Player 23"},
                 "location": [5.0, 30.0],
             }
         )
@@ -660,10 +660,10 @@ class TestStatsbomb360Parser(unittest.TestCase):
         # distance to the ball
         shot = res.loc[2]
         expected_shot = {
-            "ball_x": 47.11875,
-            "ball_y": 11.6025,
-            "home_18_x": 47.1625,
-            "home_18_y": 11.56,
+            "ball_x": 47.20625,
+            "ball_y": 10.2425,
+            "home_18_x": 47.25,
+            "home_18_y": 10.2,
             "home_u1_x": 43.75,
             "home_u1_y": 8.5,
             "home_u2_x": 35.0,
@@ -689,10 +689,10 @@ class TestStatsbomb360Parser(unittest.TestCase):
         # the dribble of the away team is mirrored, the home keeper is home_13
         dribble = res.loc[3]
         expected_dribble = {
-            "ball_x": -27.43125,
-            "ball_y": -13.5575,
-            "away_23_x": -27.475,
-            "away_23_y": -13.515,
+            "ball_x": -26.20625,
+            "ball_y": -11.9425,
+            "away_23_x": -26.25,
+            "away_23_y": -11.9,
             "away_u1_x": -17.5,
             "away_u1_y": -8.5,
             "home_13_x": -51.625,
@@ -716,8 +716,8 @@ class TestStatsbomb360Parser(unittest.TestCase):
         )
 
         carry = res.loc[1]
-        self.assertAlmostEqual(carry["home_18_x"], -4.725)
-        self.assertAlmostEqual(carry["home_18_y"], 30.26)
+        self.assertAlmostEqual(carry["home_18_x"], -4.375)
+        self.assertAlmostEqual(carry["home_18_y"], 29.75)
         self.assertAlmostEqual(carry["away_u1_x"], 0.0)
         self.assertAlmostEqual(carry["away_u1_y"], 27.2)
         self.assertEqual(carry.drop("visible_area").notna().sum(), 8)
@@ -743,9 +743,9 @@ class TestStatsbomb360Parser(unittest.TestCase):
             self.metadata,
             pitch_dimensions=(120.0, 80.0),
         )
-        # the shot actor is at the statsbomb location of 113.9, 26.4 yards
-        self.assertAlmostEqual(res.loc[2, "home_18_x"], 53.9)
-        self.assertAlmostEqual(res.loc[2, "home_18_y"], 13.6)
+        # the shot actor is at the statsbomb location of 114.0, 28.0 yards
+        self.assertAlmostEqual(res.loc[2, "home_18_x"], 54.0)
+        self.assertAlmostEqual(res.loc[2, "home_18_y"], 12.0)
 
     def test_load_statsbomb_360_data_errors(self):
         with self.assertRaises(TypeError):
@@ -769,30 +769,30 @@ class TestStatsbomb360Parser(unittest.TestCase):
         self.assertListEqual(
             _get_keeper_spells(self.lineup_json),
             [
-                (217, 13, (1, 0), (np.inf, np.inf)),
-                (206, 15, (1, 0), (1, 360)),
+                (1, 13, (1, 0), (np.inf, np.inf)),
+                (2, 15, (1, 0), (1, 360)),
             ],
         )
 
     def test_get_freeze_frame_data_actor_is_keeper(self):
         frame = {
-            "event_uuid": "9107d374-2942-4876-a14f-1b9f86901c15",
+            "event_uuid": "c6f87718-6d76-407e-881e-d162ae2eb154",
             "visible_area": [],
             "freeze_frame": [
                 {
                     "teammate": True,
                     "actor": True,
                     "keeper": True,
-                    "location": [113.9, 26.4],
+                    "location": [114.0, 28.0],
                 }
             ],
         }
-        spells = [(217, 13, (1, 0), (np.inf, np.inf))]
+        spells = [(1, 13, (1, 0), (np.inf, np.inf))]
         res = _get_freeze_frame_data(
             [frame], spells, self.event_data, self.metadata, (105.0, 68.0)
         )
         # the actor keeps the column id of the event, the keeper is not added twice
-        self.assertAlmostEqual(res.loc[2, "home_18_x"], 47.1625)
+        self.assertAlmostEqual(res.loc[2, "home_18_x"], 47.25)
         self.assertNotIn("home_13_x", res.columns)
         self.assertTrue(np.isnan(res.loc[2, "home_u1_x"]))
         self.assertListEqual(res.loc[2, "visible_area"], [])
@@ -801,7 +801,7 @@ class TestStatsbomb360Parser(unittest.TestCase):
         # a flagged keeper listed before the actor can not take the column of the
         # actor, even when the lineup keeper has the jersey of the actor
         frame = {
-            "event_uuid": "9107d374-2942-4876-a14f-1b9f86901c15",
+            "event_uuid": "c6f87718-6d76-407e-881e-d162ae2eb154",
             "visible_area": [],
             "freeze_frame": [
                 {
@@ -814,16 +814,16 @@ class TestStatsbomb360Parser(unittest.TestCase):
                     "teammate": True,
                     "actor": True,
                     "keeper": True,
-                    "location": [113.9, 26.4],
+                    "location": [114.0, 28.0],
                 },
             ],
         }
-        spells = [(217, 18, (1, 0), (np.inf, np.inf))]
+        spells = [(1, 18, (1, 0), (np.inf, np.inf))]
         res = _get_freeze_frame_data(
             [frame], spells, self.event_data, self.metadata, (105.0, 68.0)
         )
-        self.assertAlmostEqual(res.loc[2, "home_18_x"], 47.1625)
-        self.assertAlmostEqual(res.loc[2, "home_18_y"], 11.56)
+        self.assertAlmostEqual(res.loc[2, "home_18_x"], 47.25)
+        self.assertAlmostEqual(res.loc[2, "home_18_y"], 10.2)
         self.assertAlmostEqual(res.loc[2, "home_u1_x"], 43.75)
         self.assertAlmostEqual(res.loc[2, "home_u1_y"], 8.5)
 
@@ -837,20 +837,20 @@ class TestStatsbomb360Parser(unittest.TestCase):
                 "location": [117.0, 41.0],
             }
         )
-        spells = [(206, 15, (1, 0), (np.inf, np.inf))]
+        spells = [(2, 15, (1, 0), (np.inf, np.inf))]
         res = _get_freeze_frame_data(
             frames, spells, self.event_data, self.metadata, (105.0, 68.0)
         )
         # it is unknown which of the two flagged players is the keeper
         self.assertNotIn("away_15_x", res.columns)
         self.assertEqual(res.loc[2, [f"away_u{i}_x" for i in range(1, 12)]].count(), 5)
-        self.assertAlmostEqual(res.loc[2, "home_18_x"], 47.1625)
+        self.assertAlmostEqual(res.loc[2, "home_18_x"], 47.25)
 
     def test_get_freeze_frame_data_keeper_substitution_and_dismissal(self):
         # the keeper of the away team is replaced at 48:00 in the second half
         spells = [
-            (206, 1, (1, 0), (2, 2880)),
-            (206, 15, (2, 2880), (np.inf, np.inf)),
+            (2, 1, (1, 0), (2, 2880)),
+            (2, 15, (2, 2880), (np.inf, np.inf)),
         ]
         event_data = self.event_data.copy()
         event_data.loc[2, "period_id"] = 2
@@ -885,7 +885,7 @@ class TestStatsbomb360Parser(unittest.TestCase):
 
     def test_get_freeze_frame_data_too_many_players(self):
         frame = {
-            "event_uuid": "9107d374-2942-4876-a14f-1b9f86901c15",
+            "event_uuid": "c6f87718-6d76-407e-881e-d162ae2eb154",
             "visible_area": [],
             "freeze_frame": [
                 {
@@ -899,7 +899,7 @@ class TestStatsbomb360Parser(unittest.TestCase):
         }
         # the dribble has 12 unidentified home players too, one warning for the game
         dribble_frame = {
-            "event_uuid": "d9cbb43c-e1a4-45d1-a4b9-2151657bb62a",
+            "event_uuid": "5790f82e-c1d3-4cff-aa3a-f4d46b0a18e8",
             "visible_area": [],
             "freeze_frame": frame["freeze_frame"],
         }
@@ -926,9 +926,9 @@ class TestStatsbomb360Parser(unittest.TestCase):
                 self.frames_json, [], event_data, self.metadata, (105.0, 68.0)
             )
         self.assertListEqual(res.index.to_list(), [1, 2, 3])
-        self.assertAlmostEqual(res.loc[1, "home_18_x"], 47.1625)
-        self.assertAlmostEqual(res.loc[1, "ball_x"], -4.76875)
-        self.assertAlmostEqual(res.loc[2, "ball_x"], 47.11875)
+        self.assertAlmostEqual(res.loc[1, "home_18_x"], 47.25)
+        self.assertAlmostEqual(res.loc[1, "ball_x"], -4.41875)
+        self.assertAlmostEqual(res.loc[2, "ball_x"], 47.20625)
 
     def test_get_freeze_frame_data_renumbered_event_ids(self):
         # get_game renumbers the event ids when carries are added, the freeze frames
@@ -939,7 +939,7 @@ class TestStatsbomb360Parser(unittest.TestCase):
             self.frames_json, [], event_data, self.metadata, (105.0, 68.0)
         )
         self.assertListEqual(res.index.to_list(), [11, 12, 13])
-        self.assertAlmostEqual(res.loc[12, "home_18_x"], 47.1625)
+        self.assertAlmostEqual(res.loc[12, "home_18_x"], 47.25)
 
     def test_get_freeze_frame_data_no_frames(self):
         res = _get_freeze_frame_data(
@@ -986,8 +986,8 @@ class TestStatsbomb360Parser(unittest.TestCase):
 
 
 class TestStatsbomb360MirroredFrames(unittest.TestCase):
-    """Events of the Euro 2020 final (StatsBomb open data, match 3795506) of which
-    some 360 frames are a copy of the frame of an opponent's event."""
+    """Made-up events in the format of StatsBomb, of which some 360 frames are a copy
+    of the frame of an opponent's event, like in the data of StatsBomb."""
 
     def setUp(self):
         test_data = "tests/test_data/statsbomb_{}_mirrored_test.json"
@@ -1018,16 +1018,18 @@ class TestStatsbomb360MirroredFrames(unittest.TestCase):
     def _frame(self, frames: list, event_id: str) -> dict:
         return next(frame for frame in frames if frame["event_uuid"] == event_id)
 
-    def _add_bonucci_copy(self, seconds_later: float) -> tuple[list, pd.DataFrame]:
-        # the foul won by Chiesa becomes a second Italian event with the frame of
-        # the clearance of Bonucci, some seconds after the clearance
+    def _add_clearance_copy(self, seconds_later: float) -> tuple[list, pd.DataFrame]:
+        # the foul won by home_14 becomes a second event of the home team with the frame of
+        # the clearance of home_19, some seconds after the clearance
         frames = json.loads(json.dumps(self.frames_json))
-        chiesa = self._frame(frames, "9aa761a8-94fb-440e-838b-26117b856edf")
-        bonucci = self._frame(frames, "0c67f386-6670-42ca-bf95-f5b4a50d909c")
-        chiesa["freeze_frame"] = json.loads(json.dumps(bonucci["freeze_frame"]))
+        foul_won_frame = self._frame(frames, "3f98e277-4cbd-47ad-9c90-a9587403e430")
+        clearance_frame = self._frame(frames, "8d116ece-1738-47d9-bd9c-172411e20b8f")
+        foul_won_frame["freeze_frame"] = json.loads(
+            json.dumps(clearance_frame["freeze_frame"])
+        )
         event_data = self.event_data.copy()
-        clearance = event_data["original_event_id"] == bonucci["event_uuid"]
-        foul_won = event_data["original_event_id"] == chiesa["event_uuid"]
+        clearance = event_data["original_event_id"] == clearance_frame["event_uuid"]
+        foul_won = event_data["original_event_id"] == foul_won_frame["event_uuid"]
         for column in ["period_id", "minutes", "seconds", "start_x", "start_y"]:
             event_data.loc[foul_won, column] = event_data.loc[clearance, column].iloc[0]
         event_data.loc[foul_won, "seconds"] += seconds_later
@@ -1057,17 +1059,17 @@ class TestStatsbomb360MirroredFrames(unittest.TestCase):
         self.assertEqual(len(res), 8)
 
     def test_mirrored_locations(self):
-        # Chiesa wins a foul from Shaw, the frame of Chiesa has the locations of the
-        # frame of Shaw, with the inverse teammate flags
+        # home_14 wins a foul from away_3, the frame of home_14 has the locations of the
+        # frame of away_3, with the inverse teammate flags
         res = self._load(self.frames_json)
-        foul_won = res.loc[self.event_ids["9aa761a8-94fb-440e-838b-26117b856edf"]]
-        foul = res.loc[self.event_ids["6c6121d2-4958-4948-b5db-7e6ccb70d9fa"]]
+        foul_won = res.loc[self.event_ids["3f98e277-4cbd-47ad-9c90-a9587403e430"]]
+        foul = res.loc[self.event_ids["907a70c3-1012-4037-b64c-e4228c38fb29"]]
 
-        # Chiesa (home_14) is close to the location of the event (instead of on the
+        # home_14 is close to the location of the event (instead of on the
         # other half), and the players and the visible area are the same as in the
-        # frame of Shaw
-        self.assertAlmostEqual(foul_won["home_14_x"], 32.196101, places=5)
-        self.assertAlmostEqual(foul_won["home_14_y"], -12.748085, places=5)
+        # frame of away_3
+        self.assertAlmostEqual(foul_won["home_14_x"], 36.471401, places=5)
+        self.assertAlmostEqual(foul_won["home_14_y"], -10.499233, places=5)
         self.assertLess(
             np.hypot(
                 foul_won["home_14_x"] - foul_won["ball_x"],
@@ -1076,106 +1078,106 @@ class TestStatsbomb360MirroredFrames(unittest.TestCase):
             2.0,
         )
         self._assert_same_players(foul_won, foul)
-        # Pickford keeps goal on the right side
+        # away_1 keeps goal on the right side
         self.assertAlmostEqual(foul_won["away_1_x"], foul["away_1_x"])
         self.assertGreater(foul_won["away_1_x"], 45.0)
 
     def test_frame_of_opponent_event(self):
-        # Mount loses a duel to Bonucci, the frame of Mount is the frame of the
-        # clearance of Bonucci with the same teammate and actor flags
+        # away_19 loses a duel to home_19, the frame of away_19 is the frame of the
+        # clearance of home_19 with the same teammate and actor flags
         res = self._load(self.frames_json)
-        clearance = res.loc[self.event_ids["0c67f386-6670-42ca-bf95-f5b4a50d909c"]]
+        clearance = res.loc[self.event_ids["8d116ece-1738-47d9-bd9c-172411e20b8f"]]
         for event_id in [
-            "09ed95db-e1f8-4148-9533-a0126a411aa0",  # duel of Mount
-            "5696a233-328c-443d-9f7e-e41d4e5edea8",  # ball receipt of Mount
+            "36f675cc-81e7-4ef5-a8e2-5d940ed90475",  # duel of away_19
+            "92276658-1e27-41c0-8a6a-63ec24ede6a4",  # ball receipt of away_19
         ]:
             row = res.loc[self.event_ids[event_id]]
-            # the actor location is given to Bonucci (home_19), not to Mount
-            self.assertAlmostEqual(row["home_19_x"], -40.1625, places=4)
-            self.assertAlmostEqual(row["home_19_y"], -30.09, places=4)
+            # the actor location is given to home_19, not to away_19
+            self.assertAlmostEqual(row["home_19_x"], -36.908307, places=4)
+            self.assertAlmostEqual(row["home_19_y"], -26.707313, places=4)
             self.assertAlmostEqual(row["home_21_x"], clearance["home_21_x"])
             self._assert_same_players(row, clearance)
         self.assertNotIn("away_19_x", res.columns)
 
-        duel = res.loc[self.event_ids["09ed95db-e1f8-4148-9533-a0126a411aa0"]]
-        self.assertAlmostEqual(duel["ball_x"], -40.20625)
-        self.assertAlmostEqual(duel["ball_y"], -30.0475)
+        duel = res.loc[self.event_ids["36f675cc-81e7-4ef5-a8e2-5d940ed90475"]]
+        self.assertAlmostEqual(duel["ball_x"], -36.96875)
+        self.assertAlmostEqual(duel["ball_y"], -26.6475)
 
     def test_copy_of_a_copy(self):
-        # the actor of the foul won by Belotti is not at the event location, the
-        # frame of the foul of Maguire has the same locations, but that frame is a
-        # copy itself: Belotti is the actor, so the foul won stays as it is
+        # the actor of the foul won by home_9 is not at the event location, the
+        # frame of the foul of away_6 has the same locations, but that frame is a
+        # copy itself: home_9 is the actor, so the foul won stays as it is
         res = self._load(self.frames_json)
-        foul_won = res.loc[self.event_ids["06e5ddd4-69bf-412b-933e-407250b00990"]]
-        receipt = res.loc[self.event_ids["5be32c7c-66e3-4b21-9097-c9999dd26ebc"]]
-        foul = res.loc[self.event_ids["650787ca-258c-43bc-a577-81ae18bf4392"]]
+        foul_won = res.loc[self.event_ids["9531985d-5d9d-49f8-9818-e811892f902b"]]
+        receipt = res.loc[self.event_ids["ae97ba94-d0ed-482f-8f6d-05584ef8aa38"]]
+        foul = res.loc[self.event_ids["18f135d2-5f55-4203-b018-50c5a38fd547"]]
         for row in [foul_won, foul]:
-            self.assertAlmostEqual(row["home_9_x"], 26.075003, places=5)
-            self.assertAlmostEqual(row["home_9_y"], -5.354999, places=5)
+            self.assertAlmostEqual(row["home_9_x"], 28.744221, places=5)
+            self.assertAlmostEqual(row["home_9_y"], -6.034109, places=5)
             self._assert_same_players(row, receipt)
-        # the actor of the frame of Maguire is Belotti, Maguire is anonymous
+        # the actor of the frame of away_6 is home_9, away_6 is anonymous
         self.assertNotIn("away_6_x", res.columns)
 
     def test_no_opponent_frame_with_same_locations(self):
-        # without the frame of Shaw, the frame of Chiesa is used as it is
+        # without the frame of away_3, the frame of home_14 is used as it is
         frames = [
             frame
             for frame in self.frames_json
-            if frame["event_uuid"] != "6c6121d2-4958-4948-b5db-7e6ccb70d9fa"
+            if frame["event_uuid"] != "907a70c3-1012-4037-b64c-e4228c38fb29"
         ]
         res = self._load(frames)
-        foul_won = res.loc[self.event_ids["9aa761a8-94fb-440e-838b-26117b856edf"]]
-        self.assertAlmostEqual(foul_won["home_14_x"], -32.196101, places=5)
-        self.assertAlmostEqual(foul_won["home_14_y"], 12.748085, places=5)
+        foul_won = res.loc[self.event_ids["3f98e277-4cbd-47ad-9c90-a9587403e430"]]
+        self.assertAlmostEqual(foul_won["home_14_x"], -36.471401, places=5)
+        self.assertAlmostEqual(foul_won["home_14_y"], 10.499233, places=5)
 
     def test_flags_neither_same_nor_inverse(self):
         frames = json.loads(json.dumps(self.frames_json))
         frame = next(
             frame
             for frame in frames
-            if frame["event_uuid"] == "9aa761a8-94fb-440e-838b-26117b856edf"
+            if frame["event_uuid"] == "3f98e277-4cbd-47ad-9c90-a9587403e430"
         )
         frame["freeze_frame"][0]["teammate"] = not frame["freeze_frame"][0]["teammate"]
         res = self._load(frames)
-        foul_won = res.loc[self.event_ids["9aa761a8-94fb-440e-838b-26117b856edf"]]
-        self.assertAlmostEqual(foul_won["home_14_x"], -32.196101, places=5)
+        foul_won = res.loc[self.event_ids["3f98e277-4cbd-47ad-9c90-a9587403e430"]]
+        self.assertAlmostEqual(foul_won["home_14_x"], -36.471401, places=5)
 
     def test_distant_opponent_frame_with_same_locations(self):
-        # the frame of Shaw is not used when it is in another period or too long
-        # before the foul won by Chiesa
+        # the frame of away_3 is not used when it is in another period or too long
+        # before the foul won by home_14
         foul = self.event_data["original_event_id"] == (
-            "6c6121d2-4958-4948-b5db-7e6ccb70d9fa"
+            "907a70c3-1012-4037-b64c-e4228c38fb29"
         )
         for column, value in [("period_id", 2), ("seconds", 3.0)]:
             event_data = self.event_data.copy()
             event_data.loc[foul, column] = value
             res = self._load(self.frames_json, event_data)
-            foul_won = res.loc[self.event_ids["9aa761a8-94fb-440e-838b-26117b856edf"]]
-            self.assertAlmostEqual(foul_won["home_14_x"], -32.196101, places=5)
+            foul_won = res.loc[self.event_ids["3f98e277-4cbd-47ad-9c90-a9587403e430"]]
+            self.assertAlmostEqual(foul_won["home_14_x"], -36.471401, places=5)
 
     def test_nearest_opponent_frame_is_used(self):
-        frames, event_data = self._add_bonucci_copy(seconds_later=1.0)
+        frames, event_data = self._add_clearance_copy(seconds_later=1.0)
         res = self._load(frames, event_data)
-        duel = res.loc[self.event_ids["09ed95db-e1f8-4148-9533-a0126a411aa0"]]
-        # the clearance of Bonucci is nearer in time than the copy for Chiesa
-        self.assertAlmostEqual(duel["home_19_x"], -40.1625, places=4)
+        duel = res.loc[self.event_ids["36f675cc-81e7-4ef5-a8e2-5d940ed90475"]]
+        # the clearance of home_19 is nearer in time than the copy for home_14
+        self.assertAlmostEqual(duel["home_19_x"], -36.908307, places=4)
         self.assertTrue(np.isnan(duel["home_14_x"]))
 
     def test_nearest_opponent_frames_disagree_on_actor(self):
-        frames, event_data = self._add_bonucci_copy(seconds_later=0.0)
+        frames, event_data = self._add_clearance_copy(seconds_later=0.0)
         res = self._load(frames, event_data)
-        duel = res.loc[self.event_ids["09ed95db-e1f8-4148-9533-a0126a411aa0"]]
-        # Bonucci and Chiesa are both the actor at the same time, so the frame of
-        # Mount is used as it is: Mount is the actor, on the wrong half
-        self.assertAlmostEqual(duel["away_19_x"], 40.1625, places=4)
-        self.assertAlmostEqual(duel["away_19_y"], 30.09, places=4)
+        duel = res.loc[self.event_ids["36f675cc-81e7-4ef5-a8e2-5d940ed90475"]]
+        # home_19 and home_14 are both the actor at the same time, so the frame of
+        # away_19 is used as it is: away_19 is the actor, on the wrong half
+        self.assertAlmostEqual(duel["away_19_x"], 36.908307, places=4)
+        self.assertAlmostEqual(duel["away_19_y"], 26.707313, places=4)
         self.assertTrue(np.isnan(duel["home_19_x"]))
 
     def test_same_teammate_flags_other_actor(self):
-        # the duel of Mount has the teammate flags of the frame of Bonucci, but
+        # the duel of away_19 has the teammate flags of the frame of home_19, but
         # another actor: the frame is not a full copy and not mirrored either
         frames = json.loads(json.dumps(self.frames_json))
-        players = self._frame(frames, "09ed95db-e1f8-4148-9533-a0126a411aa0")[
+        players = self._frame(frames, "36f675cc-81e7-4ef5-a8e2-5d940ed90475")[
             "freeze_frame"
         ]
         actor = next(i for i, player in enumerate(players) if player["actor"])
@@ -1186,13 +1188,13 @@ class TestStatsbomb360MirroredFrames(unittest.TestCase):
         )
         players[actor]["actor"], players[other]["actor"] = False, True
         res = self._load(frames)
-        duel = res.loc[self.event_ids["09ed95db-e1f8-4148-9533-a0126a411aa0"]]
+        duel = res.loc[self.event_ids["36f675cc-81e7-4ef5-a8e2-5d940ed90475"]]
         expected = _three_sixty_locations_to_meters(
             np.array([players[other]["location"]]), (105.0, 68.0), is_home=False
         )[0]
         self.assertAlmostEqual(duel["away_19_x"], expected[0])
         self.assertAlmostEqual(duel["away_19_y"], expected[1])
         self.assertTrue(np.isnan(duel["home_19_x"]))
-        # the ball receipt of Mount still gets the frame of Bonucci
-        receipt = res.loc[self.event_ids["5696a233-328c-443d-9f7e-e41d4e5edea8"]]
-        self.assertAlmostEqual(receipt["home_19_x"], -40.1625, places=4)
+        # the ball receipt of away_19 still gets the frame of home_19
+        receipt = res.loc[self.event_ids["92276658-1e27-41c0-8a6a-63ec24ede6a4"]]
+        self.assertAlmostEqual(receipt["home_19_x"], -36.908307, places=4)

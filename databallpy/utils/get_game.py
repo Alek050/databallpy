@@ -762,13 +762,14 @@ def get_open_game(
         Game: All information about the game
 
     Note:
-        When you publish or share work that is based on the StatsBomb open data,
-        StatsBomb asks to name them as the data source and to use their logo, see
-        https://github.com/hudl/open-data. The Wyscout open data is released under
-        the CC BY 4.0 licence. When you publish or share work that is based on it,
-        cite Pappalardo et al. (2019), "A public data set of spatio-temporal match
-        events in soccer competitions", Scientific Data 6, 236,
-        https://doi.org/10.1038/s41597-019-0247-7.
+        The StatsBomb open data is not covered by the license of databallpy. The terms
+        of StatsBomb do not allow commercial use of the data or of analyses based on
+        it, and require you to name StatsBomb as the data source and to use their logo
+        when you publish or share your work, see https://github.com/hudl/open-data.
+        The Wyscout open data is released under the CC BY 4.0 licence. When you publish
+        or share work that is based on it, cite Pappalardo et al. (2019), "A public data
+        set of spatio-temporal match events in soccer competitions", Scientific Data 6,
+        236, https://doi.org/10.1038/s41597-019-0247-7.
     """
     provider_options = ["metrica", "dfl", "sportec", "tracab", "statsbomb", "wyscout"]
     if provider not in provider_options:

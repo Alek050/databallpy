@@ -13,7 +13,7 @@ from databallpy.data_parsers.event_data_parsers.statsbomb_api import (
 )
 from databallpy.utils.warnings import DataBallPyWarning
 
-GAME_ID = 3795506
+GAME_ID = 1002
 IDS = {
     "event_data_provider": "statsbomb",
     "event_game_id": GAME_ID,

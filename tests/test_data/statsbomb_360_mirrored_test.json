@@ -1,1151 +1,716 @@
 [
- {
-  "event_uuid": "6c6121d2-4958-4948-b5db-7e6ccb70d9fa",
-  "visible_area": [
-   0.0,
-   80.0,
-   0.0,
-   30.8579025146887,
-   21.508972167214,
-   0.0,
-   30.266527990833,
-   0.0,
-   41.0265747770422,
-   6.11486704538712,
-   16.1682312793435,
-   80.0,
-   0.0,
-   80.0
-  ],
-  "freeze_frame": [
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": true,
-    "location": [
-     3.535432884655634,
-     36.7458619536931
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     16.723752312138743,
-     38.398641646828665
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     17.57791577386891,
-     41.705968072324936
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     19.814377951441145,
-     45.57708818571442
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     20.79375955785227,
-     47.78921311907436
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     22.407739528228262,
-     30.788783123026008
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     22.647393300545502,
-     26.91818419262698
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     23.204456269662586,
-     25.00225301462666
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": true,
-    "keeper": false,
-    "location": [
-     24.0,
-     24.100000381469727
-    ]
-   }
-  ]
- },
- {
-  "event_uuid": "9aa761a8-94fb-440e-838b-26117b856edf",
-  "visible_area": [
-   0.0,
-   80.0,
-   0.0,
-   30.8579025146887,
-   21.508972167214,
-   0.0,
-   30.266527990833,
-   0.0,
-   41.0265747770422,
-   6.11486704538712,
-   16.1682312793435,
-   80.0,
-   0.0,
-   80.0
-  ],
-  "freeze_frame": [
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": true,
-    "location": [
-     3.535432884655634,
-     36.7458619536931
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     16.723752312138743,
-     38.398641646828665
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     17.57791577386891,
-     41.705968072324936
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     19.814377951441145,
-     45.57708818571442
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     20.79375955785227,
-     47.78921311907436
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     22.407739528228262,
-     30.788783123026008
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     22.647393300545502,
-     26.91818419262698
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": true,
-    "keeper": false,
-    "location": [
-     23.204456269662586,
-     25.00225301462666
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     24.0,
-     24.100000381469727
-    ]
-   }
-  ]
- },
- {
-  "event_uuid": "5696a233-328c-443d-9f7e-e41d4e5edea8",
-  "visible_area": [
-   38.0909671459606,
-   80.0,
-   11.8137686266101,
-   80.0,
-   0.0,
-   65.4323437277745,
-   0.0,
-   0.0,
-   1.29230620729082,
-   0.0,
-   38.0909671459606,
-   80.0
-  ],
-  "freeze_frame": [
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": true,
-    "location": [
-     7.132996361369749,
-     45.89513989952705
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": true,
-    "keeper": false,
-    "location": [
-     14.100000381469727,
-     75.4000015258789
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     15.096441757423136,
-     52.54636458290105
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     16.495917743986837,
-     79.07800164674175
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     17.548121110893106,
-     44.54574205287226
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     19.15969941670742,
-     44.54277579937197
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     20.220464930625752,
-     75.59561415430525
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     20.822300220167662,
-     78.8142009943056
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     20.92695399642635,
-     74.86930806663267
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     25.748595930766534,
-     64.05793202945631
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     27.761488363894422,
-     79.73335343476893
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     29.786748214636567,
-     74.76503960477326
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     33.378431232338265,
-     75.54063037136369
-    ]
-   }
-  ]
- },
- {
-  "event_uuid": "09ed95db-e1f8-4148-9533-a0126a411aa0",
-  "visible_area": [
-   38.0909671459606,
-   80.0,
-   11.8137686266101,
-   80.0,
-   0.0,
-   65.4323437277745,
-   0.0,
-   0.0,
-   1.29230620729082,
-   0.0,
-   38.0909671459606,
-   80.0
-  ],
-  "freeze_frame": [
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": true,
-    "location": [
-     7.132996361369749,
-     45.89513989952705
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": true,
-    "keeper": false,
-    "location": [
-     14.100000381469727,
-     75.4000015258789
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     15.096441757423136,
-     52.54636458290105
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     16.495917743986837,
-     79.07800164674175
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     17.548121110893106,
-     44.54574205287226
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     19.15969941670742,
-     44.54277579937197
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     20.220464930625752,
-     75.59561415430525
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     20.822300220167662,
-     78.8142009943056
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     20.92695399642635,
-     74.86930806663267
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     25.748595930766534,
-     64.05793202945631
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     27.761488363894422,
-     79.73335343476893
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     29.786748214636567,
-     74.76503960477326
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     33.378431232338265,
-     75.54063037136369
-    ]
-   }
-  ]
- },
- {
-  "event_uuid": "0c67f386-6670-42ca-bf95-f5b4a50d909c",
-  "visible_area": [
-   38.0909671459606,
-   80.0,
-   11.8137686266101,
-   80.0,
-   0.0,
-   65.4323437277745,
-   0.0,
-   0.0,
-   1.29230620729082,
-   0.0,
-   38.0909671459606,
-   80.0
-  ],
-  "freeze_frame": [
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": true,
-    "location": [
-     7.132996361369749,
-     45.89513989952705
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": true,
-    "keeper": false,
-    "location": [
-     14.100000381469727,
-     75.4000015258789
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     15.096441757423136,
-     52.54636458290105
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     16.495917743986837,
-     79.07800164674175
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     17.548121110893106,
-     44.54574205287226
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     19.15969941670742,
-     44.54277579937197
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     20.220464930625752,
-     75.59561415430525
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     20.822300220167662,
-     78.8142009943056
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     20.92695399642635,
-     74.86930806663267
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     25.748595930766534,
-     64.05793202945631
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     27.761488363894422,
-     79.73335343476893
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     29.786748214636567,
-     74.76503960477326
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     33.378431232338265,
-     75.54063037136369
-    ]
-   }
-  ]
- },
- {
-  "event_uuid": "5be32c7c-66e3-4b21-9097-c9999dd26ebc",
-  "visible_area": [
-   68.8747532530966,
-   80.0,
-   64.7696047494652,
-   11.9550372764585,
-   84.7136438843688,
-   6.15868784787649,
-   119.605489547897,
-   80.0,
-   68.8747532530966,
-   80.0
-  ],
-  "freeze_frame": [
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     66.74286560091743,
-     28.377616566380034
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     67.8068532054505,
-     42.68763060832555
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     68.25175749916703,
-     55.20197149256377
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     75.42134043896252,
-     35.7162583520947
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     78.17563429366385,
-     49.57091100264587
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     78.3029085538023,
-     65.76515523069497
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     81.63599812302147,
-     56.88579339040003
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     83.23163997241949,
-     45.395182943151276
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     85.80338104379196,
-     14.80634526825311
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     87.65670145735066,
-     35.9019271449459
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": true,
-    "keeper": false,
-    "location": [
-     89.80000305175781,
-     46.29999923706055
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     90.00655814816989,
-     47.69935071444928
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     91.9944686721862,
-     60.30917267411133
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     92.53250170374861,
-     60.695048608936766
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     93.7498658496748,
-     32.45717175848037
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     94.12953275162398,
-     44.9372234024857
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     95.39897094589966,
-     81.12586959371842
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     97.0347228455546,
-     67.13978808463487
-    ]
-   }
-  ]
- },
- {
-  "event_uuid": "650787ca-258c-43bc-a577-81ae18bf4392",
-  "visible_area": [
-   68.8747532530966,
-   80.0,
-   64.7696047494652,
-   11.9550372764585,
-   84.7136438843688,
-   6.15868784787649,
-   119.605489547897,
-   80.0,
-   68.8747532530966,
-   80.0
-  ],
-  "freeze_frame": [
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     66.74286560091743,
-     28.377616566380034
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     67.8068532054505,
-     42.68763060832555
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     68.25175749916703,
-     55.20197149256377
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     75.42134043896252,
-     35.7162583520947
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     78.17563429366385,
-     49.57091100264587
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     78.3029085538023,
-     65.76515523069497
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     81.63599812302147,
-     56.88579339040003
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     83.23163997241949,
-     45.395182943151276
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     85.80338104379196,
-     14.80634526825311
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     87.65670145735066,
-     35.9019271449459
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": true,
-    "keeper": false,
-    "location": [
-     89.80000305175781,
-     46.29999923706055
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     90.00655814816989,
-     47.69935071444928
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     91.9944686721862,
-     60.30917267411133
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     92.53250170374861,
-     60.695048608936766
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     93.7498658496748,
-     32.45717175848037
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     94.12953275162398,
-     44.9372234024857
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     95.39897094589966,
-     81.12586959371842
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     97.0347228455546,
-     67.13978808463487
-    ]
-   }
-  ]
- },
- {
-  "event_uuid": "06e5ddd4-69bf-412b-933e-407250b00990",
-  "visible_area": [
-   68.8747532530966,
-   80.0,
-   64.7696047494652,
-   11.9550372764585,
-   84.7136438843688,
-   6.15868784787649,
-   119.605489547897,
-   80.0,
-   68.8747532530966,
-   80.0
-  ],
-  "freeze_frame": [
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     66.74286560091743,
-     28.377616566380034
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     67.8068532054505,
-     42.68763060832555
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     68.25175749916703,
-     55.20197149256377
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     75.42134043896252,
-     35.7162583520947
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     78.17563429366385,
-     49.57091100264587
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     78.3029085538023,
-     65.76515523069497
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     81.63599812302147,
-     56.88579339040003
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     83.23163997241949,
-     45.395182943151276
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     85.80338104379196,
-     14.80634526825311
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     87.65670145735066,
-     35.9019271449459
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": true,
-    "keeper": false,
-    "location": [
-     89.80000305175781,
-     46.29999923706055
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     90.00655814816989,
-     47.69935071444928
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     91.9944686721862,
-     60.30917267411133
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     92.53250170374861,
-     60.695048608936766
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     93.7498658496748,
-     32.45717175848037
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     94.12953275162398,
-     44.9372234024857
-    ]
-   },
-   {
-    "teammate": true,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     95.39897094589966,
-     81.12586959371842
-    ]
-   },
-   {
-    "teammate": false,
-    "actor": false,
-    "keeper": false,
-    "location": [
-     97.0347228455546,
-     67.13978808463487
-    ]
-   }
-  ]
- }
+  {
+    "event_uuid": "907a70c3-1012-4037-b64c-e4228c38fb29",
+    "visible_area": [0.0, 80.0, 0.0, 27.84064036078626, 24.30046757909092, 0.0, 34.21134976447071, 0.0, 40.75449045032167, 5.985544296717276, 12.855308571792825, 80.0, 0.0, 80.0],
+    "freeze_frame": [
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": true,
+        "location": [3.8022415417203965, 36.668156965952036]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [18.693578777834837, 33.126674777995305]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [19.995820029521994, 43.47151432665696]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [25.731529225040752, 49.440185625031006]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [18.20890594298206, 46.41871042843489]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [24.43157211883852, 25.05953825969307]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [22.187736736142693, 22.934764739505518]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [18.31839901942626, 27.64796167675479]
+      },
+      {
+        "teammate": true,
+        "actor": true,
+        "keeper": false,
+        "location": [26.455953603981513, 23.31698392623717]
+      }
+    ]
+  },
+  {
+    "event_uuid": "3f98e277-4cbd-47ad-9c90-a9587403e430",
+    "visible_area": [0.0, 80.0, 0.0, 27.84064036078626, 24.30046757909092, 0.0, 34.21134976447071, 0.0, 40.75449045032167, 5.985544296717276, 12.855308571792825, 80.0, 0.0, 80.0],
+    "freeze_frame": [
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": true,
+        "location": [3.8022415417203965, 36.668156965952036]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [18.693578777834837, 33.126674777995305]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [19.995820029521994, 43.47151432665696]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [25.731529225040752, 49.440185625031006]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [18.20890594298206, 46.41871042843489]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [24.43157211883852, 25.05953825969307]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [22.187736736142693, 22.934764739505518]
+      },
+      {
+        "teammate": true,
+        "actor": true,
+        "keeper": false,
+        "location": [18.31839901942626, 27.64796167675479]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [26.455953603981513, 23.31698392623717]
+      }
+    ]
+  },
+  {
+    "event_uuid": "92276658-1e27-41c0-8a6a-63ec24ede6a4",
+    "visible_area": [34.90846807994595, 80.0, 10.554855332554116, 80.0, 0.0, 63.55039886151194, 0.0, 0.0, 3.923149232263304, 0.0, 34.90846807994595, 80.0],
+    "freeze_frame": [
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": true,
+        "location": [7.293936154453261, 44.7831605655831]
+      },
+      {
+        "teammate": true,
+        "actor": true,
+        "keeper": false,
+        "location": [17.819078202301878, 71.42036861245249]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [12.067819761786108, 51.237761020499775]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [20.95298143350243, 74.04497726114342]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [16.938369922285077, 45.1390209626007]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [23.76030533400557, 48.37413385340086]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [24.588278567007933, 72.93666692847202]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [19.805858426708046, 77.11945497828509]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [25.53726792280495, 79.5]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [21.55964680025984, 60.17254477134075]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [24.544970765728852, 76.53338643893926]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [29.606300978732847, 75.83452164956033]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [30.53139066392072, 69.58975361198446]
+      }
+    ]
+  },
+  {
+    "event_uuid": "36f675cc-81e7-4ef5-a8e2-5d940ed90475",
+    "visible_area": [34.90846807994595, 80.0, 10.554855332554116, 80.0, 0.0, 63.55039886151194, 0.0, 0.0, 3.923149232263304, 0.0, 34.90846807994595, 80.0],
+    "freeze_frame": [
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": true,
+        "location": [7.293936154453261, 44.7831605655831]
+      },
+      {
+        "teammate": true,
+        "actor": true,
+        "keeper": false,
+        "location": [17.819078202301878, 71.42036861245249]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [12.067819761786108, 51.237761020499775]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [20.95298143350243, 74.04497726114342]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [16.938369922285077, 45.1390209626007]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [23.76030533400557, 48.37413385340086]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [24.588278567007933, 72.93666692847202]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [19.805858426708046, 77.11945497828509]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [25.53726792280495, 79.5]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [21.55964680025984, 60.17254477134075]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [24.544970765728852, 76.53338643893926]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [29.606300978732847, 75.83452164956033]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [30.53139066392072, 69.58975361198446]
+      }
+    ]
+  },
+  {
+    "event_uuid": "8d116ece-1738-47d9-bd9c-172411e20b8f",
+    "visible_area": [34.90846807994595, 80.0, 10.554855332554116, 80.0, 0.0, 63.55039886151194, 0.0, 0.0, 3.923149232263304, 0.0, 34.90846807994595, 80.0],
+    "freeze_frame": [
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": true,
+        "location": [7.293936154453261, 44.7831605655831]
+      },
+      {
+        "teammate": true,
+        "actor": true,
+        "keeper": false,
+        "location": [17.819078202301878, 71.42036861245249]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [12.067819761786108, 51.237761020499775]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [20.95298143350243, 74.04497726114342]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [16.938369922285077, 45.1390209626007]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [23.76030533400557, 48.37413385340086]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [24.588278567007933, 72.93666692847202]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [19.805858426708046, 77.11945497828509]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [25.53726792280495, 79.5]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [21.55964680025984, 60.17254477134075]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [24.544970765728852, 76.53338643893926]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [29.606300978732847, 75.83452164956033]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [30.53139066392072, 69.58975361198446]
+      }
+    ]
+  },
+  {
+    "event_uuid": "ae97ba94-d0ed-482f-8f6d-05584ef8aa38",
+    "visible_area": [66.16626213730805, 80.0, 60.954370517827186, 15.562921859456116, 84.93970304470581, 3.331508159069216, 119, 80.0, 66.16626213730805, 80.0],
+    "freeze_frame": [
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [65.77022361442135, 26.80865944111674]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [68.6029478899272, 48.12480571462669]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [70.53768138479876, 55.38786868941311]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [76.83245343187205, 37.83065934148871]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [72.82354901234933, 54.365307123341296]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [81.66254244227517, 70.25931344030869]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [85.21047557738027, 55.594340273095256]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [82.01938596026277, 40.637628067675166]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [87.41485583202046, 9.553319127677362]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [82.46487284746696, 32.407085370299875]
+      },
+      {
+        "teammate": true,
+        "actor": true,
+        "keeper": false,
+        "location": [92.85053821491532, 47.09895127988547]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [85.95419640143506, 45.7799945412374]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [86.62537591886941, 54.31197205692761]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [88.34768089110175, 55.912621025207926]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [92.11318491408966, 26.763182398474118]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [98.62152128010982, 46.306051255947445]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [91.18157676987036, 78.15296267240335]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [95.20339739819902, 65.50974935897426]
+      }
+    ]
+  },
+  {
+    "event_uuid": "18f135d2-5f55-4203-b018-50c5a38fd547",
+    "visible_area": [66.16626213730805, 80.0, 60.954370517827186, 15.562921859456116, 84.93970304470581, 3.331508159069216, 119, 80.0, 66.16626213730805, 80.0],
+    "freeze_frame": [
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [65.77022361442135, 26.80865944111674]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [68.6029478899272, 48.12480571462669]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [70.53768138479876, 55.38786868941311]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [76.83245343187205, 37.83065934148871]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [72.82354901234933, 54.365307123341296]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [81.66254244227517, 70.25931344030869]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [85.21047557738027, 55.594340273095256]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [82.01938596026277, 40.637628067675166]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [87.41485583202046, 9.553319127677362]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [82.46487284746696, 32.407085370299875]
+      },
+      {
+        "teammate": true,
+        "actor": true,
+        "keeper": false,
+        "location": [92.85053821491532, 47.09895127988547]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [85.95419640143506, 45.7799945412374]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [86.62537591886941, 54.31197205692761]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [88.34768089110175, 55.912621025207926]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [92.11318491408966, 26.763182398474118]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [98.62152128010982, 46.306051255947445]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [91.18157676987036, 78.15296267240335]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [95.20339739819902, 65.50974935897426]
+      }
+    ]
+  },
+  {
+    "event_uuid": "9531985d-5d9d-49f8-9818-e811892f902b",
+    "visible_area": [66.16626213730805, 80.0, 60.954370517827186, 15.562921859456116, 84.93970304470581, 3.331508159069216, 119, 80.0, 66.16626213730805, 80.0],
+    "freeze_frame": [
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [65.77022361442135, 26.80865944111674]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [68.6029478899272, 48.12480571462669]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [70.53768138479876, 55.38786868941311]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [76.83245343187205, 37.83065934148871]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [72.82354901234933, 54.365307123341296]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [81.66254244227517, 70.25931344030869]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [85.21047557738027, 55.594340273095256]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [82.01938596026277, 40.637628067675166]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [87.41485583202046, 9.553319127677362]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [82.46487284746696, 32.407085370299875]
+      },
+      {
+        "teammate": true,
+        "actor": true,
+        "keeper": false,
+        "location": [92.85053821491532, 47.09895127988547]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [85.95419640143506, 45.7799945412374]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [86.62537591886941, 54.31197205692761]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [88.34768089110175, 55.912621025207926]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [92.11318491408966, 26.763182398474118]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [98.62152128010982, 46.306051255947445]
+      },
+      {
+        "teammate": true,
+        "actor": false,
+        "keeper": false,
+        "location": [91.18157676987036, 78.15296267240335]
+      },
+      {
+        "teammate": false,
+        "actor": false,
+        "keeper": false,
+        "location": [95.20339739819902, 65.50974935897426]
+      }
+    ]
+  }
 ]

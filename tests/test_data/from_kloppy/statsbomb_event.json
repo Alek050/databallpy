@@ -1,0 +1,1837 @@
+[
+ {
+  "id": "21636369-8b52-4b4a-97b7-50923ceb3ffd",
+  "index": 1,
+  "period": 1,
+  "timestamp": "00:00:00.000",
+  "minute": 0,
+  "second": 0,
+  "type": {
+   "id": 35,
+   "name": "Starting XI"
+  },
+  "possession": 1,
+  "possession_team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "duration": 0.0,
+  "tactics": {
+   "formation": 442,
+   "lineup": [
+    {
+     "player": {
+      "id": 101,
+      "name": "Home Player 1"
+     },
+     "position": {
+      "id": 1,
+      "name": "Goalkeeper"
+     },
+     "jersey_number": 1
+    },
+    {
+     "player": {
+      "id": 102,
+      "name": "Home Player 2"
+     },
+     "position": {
+      "id": 2,
+      "name": "Right Back"
+     },
+     "jersey_number": 2
+    },
+    {
+     "player": {
+      "id": 103,
+      "name": "Home Player 3"
+     },
+     "position": {
+      "id": 3,
+      "name": "Right Center Back"
+     },
+     "jersey_number": 3
+    },
+    {
+     "player": {
+      "id": 104,
+      "name": "Home Player 4"
+     },
+     "position": {
+      "id": 5,
+      "name": "Left Center Back"
+     },
+     "jersey_number": 4
+    },
+    {
+     "player": {
+      "id": 105,
+      "name": "Home Player 5"
+     },
+     "position": {
+      "id": 6,
+      "name": "Left Back"
+     },
+     "jersey_number": 5
+    },
+    {
+     "player": {
+      "id": 106,
+      "name": "Home Player 6"
+     },
+     "position": {
+      "id": 12,
+      "name": "Right Midfield"
+     },
+     "jersey_number": 6
+    },
+    {
+     "player": {
+      "id": 107,
+      "name": "Home Player 7"
+     },
+     "position": {
+      "id": 13,
+      "name": "Right Center Midfield"
+     },
+     "jersey_number": 7
+    },
+    {
+     "player": {
+      "id": 108,
+      "name": "Home Player 8"
+     },
+     "position": {
+      "id": 15,
+      "name": "Left Center Midfield"
+     },
+     "jersey_number": 8
+    },
+    {
+     "player": {
+      "id": 109,
+      "name": "Home Player 9"
+     },
+     "position": {
+      "id": 16,
+      "name": "Left Midfield"
+     },
+     "jersey_number": 9
+    },
+    {
+     "player": {
+      "id": 110,
+      "name": "Home Player 10"
+     },
+     "position": {
+      "id": 22,
+      "name": "Right Center Forward"
+     },
+     "jersey_number": 10
+    },
+    {
+     "player": {
+      "id": 111,
+      "name": "Home Player 11"
+     },
+     "position": {
+      "id": 24,
+      "name": "Left Center Forward"
+     },
+     "jersey_number": 11
+    }
+   ]
+  }
+ },
+ {
+  "id": "795b929e-9a9a-40fd-aa7b-5bf55eb561a4",
+  "index": 2,
+  "period": 1,
+  "timestamp": "00:00:00.000",
+  "minute": 0,
+  "second": 0,
+  "type": {
+   "id": 35,
+   "name": "Starting XI"
+  },
+  "possession": 1,
+  "possession_team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "duration": 0.0,
+  "tactics": {
+   "formation": 442,
+   "lineup": [
+    {
+     "player": {
+      "id": 201,
+      "name": "Away Player 1"
+     },
+     "position": {
+      "id": 1,
+      "name": "Goalkeeper"
+     },
+     "jersey_number": 1
+    },
+    {
+     "player": {
+      "id": 202,
+      "name": "Away Player 2"
+     },
+     "position": {
+      "id": 2,
+      "name": "Right Back"
+     },
+     "jersey_number": 2
+    },
+    {
+     "player": {
+      "id": 203,
+      "name": "Away Player 3"
+     },
+     "position": {
+      "id": 3,
+      "name": "Right Center Back"
+     },
+     "jersey_number": 3
+    },
+    {
+     "player": {
+      "id": 204,
+      "name": "Away Player 4"
+     },
+     "position": {
+      "id": 5,
+      "name": "Left Center Back"
+     },
+     "jersey_number": 4
+    },
+    {
+     "player": {
+      "id": 205,
+      "name": "Away Player 5"
+     },
+     "position": {
+      "id": 6,
+      "name": "Left Back"
+     },
+     "jersey_number": 5
+    },
+    {
+     "player": {
+      "id": 206,
+      "name": "Away Player 6"
+     },
+     "position": {
+      "id": 12,
+      "name": "Right Midfield"
+     },
+     "jersey_number": 6
+    },
+    {
+     "player": {
+      "id": 207,
+      "name": "Away Player 7"
+     },
+     "position": {
+      "id": 13,
+      "name": "Right Center Midfield"
+     },
+     "jersey_number": 7
+    },
+    {
+     "player": {
+      "id": 208,
+      "name": "Away Player 8"
+     },
+     "position": {
+      "id": 15,
+      "name": "Left Center Midfield"
+     },
+     "jersey_number": 8
+    },
+    {
+     "player": {
+      "id": 209,
+      "name": "Away Player 9"
+     },
+     "position": {
+      "id": 16,
+      "name": "Left Midfield"
+     },
+     "jersey_number": 9
+    },
+    {
+     "player": {
+      "id": 210,
+      "name": "Away Player 10"
+     },
+     "position": {
+      "id": 22,
+      "name": "Right Center Forward"
+     },
+     "jersey_number": 10
+    },
+    {
+     "player": {
+      "id": 211,
+      "name": "Away Player 11"
+     },
+     "position": {
+      "id": 24,
+      "name": "Left Center Forward"
+     },
+     "jersey_number": 11
+    }
+   ]
+  }
+ },
+ {
+  "id": "9b08923d-10c6-4fd9-94b2-b8fda02f34a6",
+  "index": 3,
+  "period": 1,
+  "timestamp": "00:00:00.000",
+  "minute": 0,
+  "second": 0,
+  "type": {
+   "id": 18,
+   "name": "Half Start"
+  },
+  "possession": 1,
+  "possession_team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "duration": 0.0
+ },
+ {
+  "id": "781f9c58-d664-4fa9-a8a8-529f035efa25",
+  "index": 4,
+  "period": 1,
+  "timestamp": "00:00:00.000",
+  "minute": 0,
+  "second": 0,
+  "type": {
+   "id": 18,
+   "name": "Half Start"
+  },
+  "possession": 1,
+  "possession_team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "duration": 0.0
+ },
+ {
+  "id": "31162427-3bfd-4d33-8d00-38ec42650644",
+  "index": 5,
+  "period": 1,
+  "timestamp": "00:00:02.000",
+  "minute": 0,
+  "second": 2,
+  "type": {
+   "id": 30,
+   "name": "Pass"
+  },
+  "possession": 1,
+  "possession_team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "player": {
+   "id": 110,
+   "name": "Home Player 10"
+  },
+  "position": {
+   "id": 22,
+   "name": "Right Center Forward"
+  },
+  "location": [
+   60.0,
+   40.0
+  ],
+  "duration": 1.0,
+  "pass": {
+   "length": 15.13,
+   "angle": 0.0,
+   "height": {
+    "id": 1,
+    "name": "Ground Pass"
+   },
+   "end_location": [
+    45.0,
+    42.0
+   ],
+   "body_part": {
+    "id": 40,
+    "name": "Right Foot"
+   },
+   "recipient": {
+    "id": 107,
+    "name": "Home Player 7"
+   },
+   "type": {
+    "id": 65,
+    "name": "Kick Off"
+   }
+  },
+  "related_events": [
+   "8a7d43b5-7863-4074-b797-0386fee29476"
+  ]
+ },
+ {
+  "id": "8a7d43b5-7863-4074-b797-0386fee29476",
+  "index": 6,
+  "period": 1,
+  "timestamp": "00:00:03.000",
+  "minute": 0,
+  "second": 3,
+  "type": {
+   "id": 42,
+   "name": "Ball Receipt*"
+  },
+  "possession": 1,
+  "possession_team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "player": {
+   "id": 107,
+   "name": "Home Player 7"
+  },
+  "position": {
+   "id": 13,
+   "name": "Right Center Midfield"
+  },
+  "location": [
+   45.0,
+   42.0
+  ],
+  "duration": 0.0,
+  "related_events": [
+   "31162427-3bfd-4d33-8d00-38ec42650644"
+  ]
+ },
+ {
+  "id": "65aa9c82-79f2-48b0-8cb4-a0d7d6225675",
+  "index": 7,
+  "period": 1,
+  "timestamp": "00:00:05.000",
+  "minute": 0,
+  "second": 5,
+  "type": {
+   "id": 43,
+   "name": "Carry"
+  },
+  "possession": 1,
+  "possession_team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "player": {
+   "id": 107,
+   "name": "Home Player 7"
+  },
+  "position": {
+   "id": 13,
+   "name": "Right Center Midfield"
+  },
+  "location": [
+   45.0,
+   42.0
+  ],
+  "duration": 1.0,
+  "carry": {
+   "end_location": [
+    55.0,
+    38.0
+   ]
+  }
+ },
+ {
+  "id": "3b5f3d86-268e-4c45-9c6b-f1e1a399f82a",
+  "index": 8,
+  "period": 1,
+  "timestamp": "00:00:07.000",
+  "minute": 0,
+  "second": 7,
+  "type": {
+   "id": 30,
+   "name": "Pass"
+  },
+  "possession": 1,
+  "possession_team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "player": {
+   "id": 107,
+   "name": "Home Player 7"
+  },
+  "position": {
+   "id": 13,
+   "name": "Right Center Midfield"
+  },
+  "location": [
+   55.0,
+   38.0
+  ],
+  "duration": 1.0,
+  "pass": {
+   "length": 30.81,
+   "angle": 0.0,
+   "height": {
+    "id": 1,
+    "name": "Ground Pass"
+   },
+   "end_location": [
+    80.0,
+    20.0
+   ],
+   "body_part": {
+    "id": 40,
+    "name": "Right Foot"
+   },
+   "recipient": {
+    "id": 109,
+    "name": "Home Player 9"
+   },
+   "outcome": {
+    "id": 9,
+    "name": "Incomplete"
+   }
+  }
+ },
+ {
+  "id": "ed038db4-de38-4784-a6d0-b944a2863a7f",
+  "index": 9,
+  "period": 1,
+  "timestamp": "00:00:09.000",
+  "minute": 0,
+  "second": 9,
+  "type": {
+   "id": 2,
+   "name": "Ball Recovery"
+  },
+  "possession": 2,
+  "possession_team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "player": {
+   "id": 202,
+   "name": "Away Player 2"
+  },
+  "position": {
+   "id": 2,
+   "name": "Right Back"
+  },
+  "location": [
+   41.0,
+   61.0
+  ],
+  "duration": 1.0
+ },
+ {
+  "id": "03e0a813-bdc2-4e99-a3d2-e49085ef3430",
+  "index": 10,
+  "period": 1,
+  "timestamp": "00:00:09.000",
+  "minute": 0,
+  "second": 9,
+  "type": {
+   "id": 43,
+   "name": "Carry"
+  },
+  "possession": 2,
+  "possession_team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "player": {
+   "id": 202,
+   "name": "Away Player 2"
+  },
+  "position": {
+   "id": 2,
+   "name": "Right Back"
+  },
+  "location": [
+   41.0,
+   61.0
+  ],
+  "duration": 1.0,
+  "carry": {
+   "end_location": [
+    52.0,
+    65.0
+   ]
+  }
+ },
+ {
+  "id": "28ce6f24-1064-4d51-86f8-da3eabe19f58",
+  "index": 11,
+  "period": 1,
+  "timestamp": "00:00:11.000",
+  "minute": 0,
+  "second": 11,
+  "type": {
+   "id": 30,
+   "name": "Pass"
+  },
+  "possession": 2,
+  "possession_team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "player": {
+   "id": 202,
+   "name": "Away Player 2"
+  },
+  "position": {
+   "id": 2,
+   "name": "Right Back"
+  },
+  "location": [
+   52.0,
+   65.0
+  ],
+  "duration": 1.0,
+  "pass": {
+   "length": 23.54,
+   "angle": 0.0,
+   "height": {
+    "id": 1,
+    "name": "Ground Pass"
+   },
+   "end_location": [
+    75.0,
+    60.0
+   ],
+   "body_part": {
+    "id": 40,
+    "name": "Right Foot"
+   },
+   "recipient": {
+    "id": 206,
+    "name": "Away Player 6"
+   }
+  },
+  "related_events": [
+   "0af438d2-9752-4d6a-b51e-8722c21b6092"
+  ]
+ },
+ {
+  "id": "0af438d2-9752-4d6a-b51e-8722c21b6092",
+  "index": 12,
+  "period": 1,
+  "timestamp": "00:00:12.000",
+  "minute": 0,
+  "second": 12,
+  "type": {
+   "id": 42,
+   "name": "Ball Receipt*"
+  },
+  "possession": 2,
+  "possession_team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "player": {
+   "id": 206,
+   "name": "Away Player 6"
+  },
+  "position": {
+   "id": 12,
+   "name": "Right Midfield"
+  },
+  "location": [
+   75.0,
+   60.0
+  ],
+  "duration": 0.0,
+  "related_events": [
+   "28ce6f24-1064-4d51-86f8-da3eabe19f58"
+  ]
+ },
+ {
+  "id": "d2d58443-07f0-42ce-87b3-17d94d1fe09f",
+  "index": 13,
+  "period": 1,
+  "timestamp": "00:00:14.000",
+  "minute": 0,
+  "second": 14,
+  "type": {
+   "id": 22,
+   "name": "Foul Committed"
+  },
+  "possession": 2,
+  "possession_team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "player": {
+   "id": 105,
+   "name": "Home Player 5"
+  },
+  "position": {
+   "id": 6,
+   "name": "Left Back"
+  },
+  "location": [
+   44.0,
+   21.0
+  ],
+  "duration": 1.0,
+  "foul_committed": {
+   "card": {
+    "id": 7,
+    "name": "Yellow Card"
+   }
+  }
+ },
+ {
+  "id": "98418117-7906-4596-84f9-794cdd933160",
+  "index": 14,
+  "period": 1,
+  "timestamp": "00:00:14.000",
+  "minute": 0,
+  "second": 14,
+  "type": {
+   "id": 21,
+   "name": "Foul Won"
+  },
+  "possession": 2,
+  "possession_team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "player": {
+   "id": 206,
+   "name": "Away Player 6"
+  },
+  "position": {
+   "id": 12,
+   "name": "Right Midfield"
+  },
+  "location": [
+   76.0,
+   59.0
+  ],
+  "duration": 1.0
+ },
+ {
+  "id": "633a50ee-e0f9-4038-ab8f-624fb804d820",
+  "index": 15,
+  "period": 1,
+  "timestamp": "00:00:34.000",
+  "minute": 0,
+  "second": 34,
+  "type": {
+   "id": 30,
+   "name": "Pass"
+  },
+  "possession": 2,
+  "possession_team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "player": {
+   "id": 206,
+   "name": "Away Player 6"
+  },
+  "position": {
+   "id": 12,
+   "name": "Right Midfield"
+  },
+  "location": [
+   76.0,
+   59.0
+  ],
+  "duration": 1.0,
+  "pass": {
+   "length": 27.78,
+   "angle": 0.0,
+   "height": {
+    "id": 1,
+    "name": "Ground Pass"
+   },
+   "end_location": [
+    100.0,
+    45.0
+   ],
+   "body_part": {
+    "id": 40,
+    "name": "Right Foot"
+   },
+   "recipient": {
+    "id": 210,
+    "name": "Away Player 10"
+   },
+   "type": {
+    "id": 62,
+    "name": "Free Kick"
+   }
+  },
+  "related_events": [
+   "6d4b9adb-ebcd-4f5e-89c1-8070b6d13089"
+  ]
+ },
+ {
+  "id": "6d4b9adb-ebcd-4f5e-89c1-8070b6d13089",
+  "index": 16,
+  "period": 1,
+  "timestamp": "00:00:35.000",
+  "minute": 0,
+  "second": 35,
+  "type": {
+   "id": 42,
+   "name": "Ball Receipt*"
+  },
+  "possession": 2,
+  "possession_team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "player": {
+   "id": 210,
+   "name": "Away Player 10"
+  },
+  "position": {
+   "id": 22,
+   "name": "Right Center Forward"
+  },
+  "location": [
+   100.0,
+   45.0
+  ],
+  "duration": 0.0,
+  "related_events": [
+   "633a50ee-e0f9-4038-ab8f-624fb804d820"
+  ]
+ },
+ {
+  "id": "93b05a04-cd08-4b71-ba66-76b3651c5253",
+  "index": 17,
+  "period": 1,
+  "timestamp": "00:00:37.000",
+  "minute": 0,
+  "second": 37,
+  "type": {
+   "id": 16,
+   "name": "Shot"
+  },
+  "possession": 2,
+  "possession_team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "player": {
+   "id": 210,
+   "name": "Away Player 10"
+  },
+  "position": {
+   "id": 22,
+   "name": "Right Center Forward"
+  },
+  "location": [
+   104.0,
+   44.0
+  ],
+  "duration": 1.0,
+  "shot": {
+   "statsbomb_xg": 0.1,
+   "end_location": [
+    120.0,
+    46.0
+   ],
+   "type": {
+    "id": 87,
+    "name": "Open Play"
+   },
+   "outcome": {
+    "id": 98,
+    "name": "Off T"
+   },
+   "body_part": {
+    "id": 40,
+    "name": "Right Foot"
+   },
+   "technique": {
+    "id": 93,
+    "name": "Normal"
+   }
+  }
+ },
+ {
+  "id": "2257989f-ef82-4c88-b6ce-d90a71d2af72",
+  "index": 18,
+  "period": 1,
+  "timestamp": "00:00:52.000",
+  "minute": 0,
+  "second": 52,
+  "type": {
+   "id": 30,
+   "name": "Pass"
+  },
+  "possession": 3,
+  "possession_team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "player": {
+   "id": 101,
+   "name": "Home Player 1"
+  },
+  "position": {
+   "id": 1,
+   "name": "Goalkeeper"
+  },
+  "location": [
+   6.0,
+   40.0
+  ],
+  "duration": 1.0,
+  "pass": {
+   "length": 31.24,
+   "angle": 0.0,
+   "height": {
+    "id": 1,
+    "name": "Ground Pass"
+   },
+   "end_location": [
+    30.0,
+    20.0
+   ],
+   "body_part": {
+    "id": 40,
+    "name": "Right Foot"
+   },
+   "recipient": {
+    "id": 105,
+    "name": "Home Player 5"
+   },
+   "type": {
+    "id": 63,
+    "name": "Goal Kick"
+   }
+  },
+  "related_events": [
+   "092fdddf-18f2-441c-9d92-b243e0fd67dd"
+  ]
+ },
+ {
+  "id": "092fdddf-18f2-441c-9d92-b243e0fd67dd",
+  "index": 19,
+  "period": 1,
+  "timestamp": "00:00:53.000",
+  "minute": 0,
+  "second": 53,
+  "type": {
+   "id": 42,
+   "name": "Ball Receipt*"
+  },
+  "possession": 3,
+  "possession_team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "player": {
+   "id": 105,
+   "name": "Home Player 5"
+  },
+  "position": {
+   "id": 6,
+   "name": "Left Back"
+  },
+  "location": [
+   30.0,
+   20.0
+  ],
+  "duration": 0.0,
+  "related_events": [
+   "2257989f-ef82-4c88-b6ce-d90a71d2af72"
+  ]
+ },
+ {
+  "id": "420b0ebe-378c-44dc-beb0-adf422cedafb",
+  "index": 20,
+  "period": 1,
+  "timestamp": "00:00:55.000",
+  "minute": 0,
+  "second": 55,
+  "type": {
+   "id": 38,
+   "name": "Miscontrol"
+  },
+  "possession": 3,
+  "possession_team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "player": {
+   "id": 105,
+   "name": "Home Player 5"
+  },
+  "position": {
+   "id": 6,
+   "name": "Left Back"
+  },
+  "location": [
+   31.0,
+   20.0
+  ],
+  "duration": 1.0
+ },
+ {
+  "id": "c76abf43-6fa8-4dca-ac0a-e4e2f729b4c8",
+  "index": 21,
+  "period": 1,
+  "timestamp": "00:00:57.000",
+  "minute": 0,
+  "second": 57,
+  "type": {
+   "id": 22,
+   "name": "Foul Committed"
+  },
+  "possession": 4,
+  "possession_team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "player": {
+   "id": 211,
+   "name": "Away Player 11"
+  },
+  "position": {
+   "id": 24,
+   "name": "Left Center Forward"
+  },
+  "location": [
+   88.0,
+   58.0
+  ],
+  "duration": 1.0,
+  "foul_committed": {
+   "card": {
+    "id": 5,
+    "name": "Red Card"
+   }
+  }
+ },
+ {
+  "id": "6bd0638b-4d10-4d8f-9af0-105ba06c05a1",
+  "index": 22,
+  "period": 1,
+  "timestamp": "00:00:57.000",
+  "minute": 0,
+  "second": 57,
+  "type": {
+   "id": 21,
+   "name": "Foul Won"
+  },
+  "possession": 4,
+  "possession_team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "player": {
+   "id": 105,
+   "name": "Home Player 5"
+  },
+  "position": {
+   "id": 6,
+   "name": "Left Back"
+  },
+  "location": [
+   33.0,
+   23.0
+  ],
+  "duration": 1.0
+ },
+ {
+  "id": "92f3277b-62c8-4185-955e-c1a581daad10",
+  "index": 23,
+  "period": 1,
+  "timestamp": "00:01:27.000",
+  "minute": 1,
+  "second": 27,
+  "type": {
+   "id": 34,
+   "name": "Half End"
+  },
+  "possession": 4,
+  "possession_team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "duration": 0.0
+ },
+ {
+  "id": "6856e45b-95c7-4ab4-88ba-fad959d54505",
+  "index": 24,
+  "period": 1,
+  "timestamp": "00:01:27.000",
+  "minute": 1,
+  "second": 27,
+  "type": {
+   "id": 34,
+   "name": "Half End"
+  },
+  "possession": 4,
+  "possession_team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "duration": 0.0
+ },
+ {
+  "id": "56363b4b-e779-4470-bb7d-ae0495918694",
+  "index": 25,
+  "period": 2,
+  "timestamp": "00:00:00.000",
+  "minute": 45,
+  "second": 0,
+  "type": {
+   "id": 18,
+   "name": "Half Start"
+  },
+  "possession": 5,
+  "possession_team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "duration": 0.0
+ },
+ {
+  "id": "07564931-edcf-4109-aa6d-5547ae966193",
+  "index": 26,
+  "period": 2,
+  "timestamp": "00:00:00.000",
+  "minute": 45,
+  "second": 0,
+  "type": {
+   "id": 18,
+   "name": "Half Start"
+  },
+  "possession": 5,
+  "possession_team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "duration": 0.0
+ },
+ {
+  "id": "9b16f809-fdb1-4f54-8799-7b6bdb3d1150",
+  "index": 27,
+  "period": 2,
+  "timestamp": "00:00:02.000",
+  "minute": 45,
+  "second": 2,
+  "type": {
+   "id": 30,
+   "name": "Pass"
+  },
+  "possession": 5,
+  "possession_team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "player": {
+   "id": 210,
+   "name": "Away Player 10"
+  },
+  "position": {
+   "id": 22,
+   "name": "Right Center Forward"
+  },
+  "location": [
+   60.0,
+   40.0
+  ],
+  "duration": 1.0,
+  "pass": {
+   "length": 11.18,
+   "angle": 0.0,
+   "height": {
+    "id": 1,
+    "name": "Ground Pass"
+   },
+   "end_location": [
+    50.0,
+    35.0
+   ],
+   "body_part": {
+    "id": 40,
+    "name": "Right Foot"
+   },
+   "recipient": {
+    "id": 208,
+    "name": "Away Player 8"
+   },
+   "type": {
+    "id": 65,
+    "name": "Kick Off"
+   }
+  },
+  "related_events": [
+   "b2d87d5e-29c0-4596-b210-9307abd8952c"
+  ]
+ },
+ {
+  "id": "b2d87d5e-29c0-4596-b210-9307abd8952c",
+  "index": 28,
+  "period": 2,
+  "timestamp": "00:00:03.000",
+  "minute": 45,
+  "second": 3,
+  "type": {
+   "id": 42,
+   "name": "Ball Receipt*"
+  },
+  "possession": 5,
+  "possession_team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "player": {
+   "id": 208,
+   "name": "Away Player 8"
+  },
+  "position": {
+   "id": 15,
+   "name": "Left Center Midfield"
+  },
+  "location": [
+   50.0,
+   35.0
+  ],
+  "duration": 0.0,
+  "related_events": [
+   "9b16f809-fdb1-4f54-8799-7b6bdb3d1150"
+  ]
+ },
+ {
+  "id": "8ab12c32-f6f2-4f41-938e-504edc52bdca",
+  "index": 29,
+  "period": 2,
+  "timestamp": "00:00:05.000",
+  "minute": 45,
+  "second": 5,
+  "type": {
+   "id": 14,
+   "name": "Dribble"
+  },
+  "possession": 5,
+  "possession_team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "player": {
+   "id": 208,
+   "name": "Away Player 8"
+  },
+  "position": {
+   "id": 15,
+   "name": "Left Center Midfield"
+  },
+  "location": [
+   50.0,
+   35.0
+  ],
+  "duration": 1.0,
+  "dribble": {
+   "outcome": {
+    "id": 9,
+    "name": "Incomplete"
+   }
+  }
+ },
+ {
+  "id": "1aa4b640-91b1-478e-926b-aeafe79a27e6",
+  "index": 30,
+  "period": 2,
+  "timestamp": "00:00:07.000",
+  "minute": 45,
+  "second": 7,
+  "type": {
+   "id": 2,
+   "name": "Ball Recovery"
+  },
+  "possession": 6,
+  "possession_team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "player": {
+   "id": 108,
+   "name": "Home Player 8"
+  },
+  "position": {
+   "id": 15,
+   "name": "Left Center Midfield"
+  },
+  "location": [
+   71.0,
+   44.0
+  ],
+  "duration": 1.0
+ },
+ {
+  "id": "a20ab57c-360c-4979-a7cf-94d7b6bcb64f",
+  "index": 31,
+  "period": 2,
+  "timestamp": "00:00:09.000",
+  "minute": 45,
+  "second": 9,
+  "type": {
+   "id": 30,
+   "name": "Pass"
+  },
+  "possession": 6,
+  "possession_team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "player": {
+   "id": 108,
+   "name": "Home Player 8"
+  },
+  "position": {
+   "id": 15,
+   "name": "Left Center Midfield"
+  },
+  "location": [
+   90.0,
+   42.0
+  ],
+  "duration": 1.0,
+  "pass": {
+   "length": 11.31,
+   "angle": 0.0,
+   "height": {
+    "id": 1,
+    "name": "Ground Pass"
+   },
+   "end_location": [
+    98.0,
+    50.0
+   ],
+   "body_part": {
+    "id": 40,
+    "name": "Right Foot"
+   },
+   "recipient": {
+    "id": 111,
+    "name": "Home Player 11"
+   },
+   "outcome": {
+    "id": 9,
+    "name": "Incomplete"
+   }
+  }
+ },
+ {
+  "id": "445fad2a-92d3-443a-bcf2-49f3d4e441c3",
+  "index": 32,
+  "period": 2,
+  "timestamp": "00:00:11.000",
+  "minute": 45,
+  "second": 11,
+  "type": {
+   "id": 2,
+   "name": "Ball Recovery"
+  },
+  "possession": 6,
+  "possession_team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "player": {
+   "id": 111,
+   "name": "Home Player 11"
+  },
+  "position": {
+   "id": 24,
+   "name": "Left Center Forward"
+  },
+  "location": [
+   98.0,
+   50.0
+  ],
+  "duration": 1.0
+ },
+ {
+  "id": "7b6471e2-103e-43c2-9fda-f62548f2f8ed",
+  "index": 33,
+  "period": 2,
+  "timestamp": "00:00:13.000",
+  "minute": 45,
+  "second": 13,
+  "type": {
+   "id": 30,
+   "name": "Pass"
+  },
+  "possession": 6,
+  "possession_team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "player": {
+   "id": 111,
+   "name": "Home Player 11"
+  },
+  "position": {
+   "id": 24,
+   "name": "Left Center Forward"
+  },
+  "location": [
+   106.0,
+   45.0
+  ],
+  "duration": 1.0,
+  "pass": {
+   "length": 7.07,
+   "angle": 0.0,
+   "height": {
+    "id": 1,
+    "name": "Ground Pass"
+   },
+   "end_location": [
+    107.0,
+    38.0
+   ],
+   "body_part": {
+    "id": 40,
+    "name": "Right Foot"
+   },
+   "recipient": {
+    "id": 110,
+    "name": "Home Player 10"
+   }
+  },
+  "related_events": [
+   "7bc73a83-fd63-4d5b-a385-ac4bda9bf98c"
+  ]
+ },
+ {
+  "id": "7bc73a83-fd63-4d5b-a385-ac4bda9bf98c",
+  "index": 34,
+  "period": 2,
+  "timestamp": "00:00:14.000",
+  "minute": 45,
+  "second": 14,
+  "type": {
+   "id": 42,
+   "name": "Ball Receipt*"
+  },
+  "possession": 6,
+  "possession_team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "player": {
+   "id": 110,
+   "name": "Home Player 10"
+  },
+  "position": {
+   "id": 22,
+   "name": "Right Center Forward"
+  },
+  "location": [
+   107.0,
+   38.0
+  ],
+  "duration": 0.0,
+  "related_events": [
+   "7b6471e2-103e-43c2-9fda-f62548f2f8ed"
+  ]
+ },
+ {
+  "id": "110d7c25-ccf3-40b3-9815-a3d516a91f39",
+  "index": 35,
+  "period": 2,
+  "timestamp": "00:00:16.000",
+  "minute": 45,
+  "second": 16,
+  "type": {
+   "id": 16,
+   "name": "Shot"
+  },
+  "possession": 6,
+  "possession_team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "player": {
+   "id": 110,
+   "name": "Home Player 10"
+  },
+  "position": {
+   "id": 22,
+   "name": "Right Center Forward"
+  },
+  "location": [
+   107.0,
+   38.0
+  ],
+  "duration": 1.0,
+  "shot": {
+   "statsbomb_xg": 0.1,
+   "end_location": [
+    120.0,
+    41.0,
+    0.5
+   ],
+   "type": {
+    "id": 87,
+    "name": "Open Play"
+   },
+   "outcome": {
+    "id": 97,
+    "name": "Goal"
+   },
+   "body_part": {
+    "id": 40,
+    "name": "Right Foot"
+   },
+   "technique": {
+    "id": 93,
+    "name": "Normal"
+   }
+  }
+ },
+ {
+  "id": "0526ef70-2698-4f4f-a5a8-181b691406be",
+  "index": 36,
+  "period": 2,
+  "timestamp": "00:00:46.000",
+  "minute": 45,
+  "second": 46,
+  "type": {
+   "id": 34,
+   "name": "Half End"
+  },
+  "possession": 6,
+  "possession_team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 1,
+   "name": "Home Team"
+  },
+  "duration": 0.0
+ },
+ {
+  "id": "6a4a5ed7-c4cf-4b96-ad59-298c4b3c74f7",
+  "index": 37,
+  "period": 2,
+  "timestamp": "00:00:46.000",
+  "minute": 45,
+  "second": 46,
+  "type": {
+   "id": 34,
+   "name": "Half End"
+  },
+  "possession": 6,
+  "possession_team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "play_pattern": {
+   "id": 1,
+   "name": "Regular Play"
+  },
+  "team": {
+   "id": 2,
+   "name": "Away Team"
+  },
+  "duration": 0.0
+ }
+]
