@@ -1,0 +1,100 @@
+{
+ "wyId": 1001,
+ "label": "Home Team - Away Team, 2 - 1",
+ "dateutc": "2020-01-01 15:00:00",
+ "duration": "ExtraTime",
+ "competitionId": 1,
+ "seasonId": 1,
+ "gameweek": 1,
+ "venue": "Test Stadium",
+ "winner": 1,
+ "teamsData": {
+  "1": {
+   "teamId": 1,
+   "side": "home",
+   "score": 1,
+   "scoreHT": 0,
+   "scoreET": 2,
+   "scoreP": 0,
+   "hasFormation": 1,
+   "formation": {
+    "lineup": [
+     {
+      "playerId": 101,
+      "goals": "0",
+      "ownGoals": "0",
+      "yellowCards": "0",
+      "redCards": "0"
+     },
+     {
+      "playerId": 102,
+      "goals": "0",
+      "ownGoals": "0",
+      "yellowCards": "0",
+      "redCards": "0"
+     },
+     {
+      "playerId": 103,
+      "goals": "0",
+      "ownGoals": "0",
+      "yellowCards": "0",
+      "redCards": "0"
+     }
+    ],
+    "bench": [
+     {
+      "playerId": 104,
+      "goals": "0",
+      "ownGoals": "0",
+      "yellowCards": "0",
+      "redCards": "0"
+     }
+    ],
+    "substitutions": []
+   }
+  },
+  "2": {
+   "teamId": 2,
+   "side": "away",
+   "score": 1,
+   "scoreHT": 1,
+   "scoreET": 1,
+   "scoreP": 0,
+   "hasFormation": 1,
+   "formation": {
+    "lineup": [
+     {
+      "playerId": 201,
+      "goals": "0",
+      "ownGoals": "0",
+      "yellowCards": "0",
+      "redCards": "0"
+     },
+     {
+      "playerId": 202,
+      "goals": "0",
+      "ownGoals": "0",
+      "yellowCards": "0",
+      "redCards": "0"
+     },
+     {
+      "playerId": 203,
+      "goals": "0",
+      "ownGoals": "0",
+      "yellowCards": "0",
+      "redCards": "0"
+     },
+     {
+      "playerId": 204,
+      "goals": "0",
+      "ownGoals": "0",
+      "yellowCards": "0",
+      "redCards": "0"
+     }
+    ],
+    "bench": [],
+    "substitutions": []
+   }
+  }
+ }
+}

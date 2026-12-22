@@ -43,6 +43,9 @@
 [soccer-sync-url]: https://kwiatkowski.io/sync.soccer
 [open-data-url]: https://www.nature.com/articles/s41597-025-04505-y
 [statsbomb-open-data-url]: https://github.com/hudl/open-data
+[wyscout-open-data-url]: https://doi.org/10.6084/m9.figshare.c.4415000
+[wyscout-paper-url]: https://doi.org/10.1038/s41597-019-0247-7
+[wyscout-processed-url]: https://github.com/koenvo/wyscout-soccer-match-event-dataset
 
 [![Latest Version][version-image]][version-url]
 [![Python Version][python-image]][python-url]
@@ -160,6 +163,7 @@ See the [synchronisation page][synchronisation-url] for how it works and how to 
 | Inmotio | | ✓ |
 | SciSports | ✓ | |
 | StatsBomb | ✓ | |
+| Wyscout (API v2 and v3) | ✓ | |
 | FIFA | ✓ | |
 | InStat (deprecated, no SPADL) | ✓ | |
 | Any other [kloppy][kloppy-url] provider | ✓ | ✓ |
@@ -180,6 +184,17 @@ game = get_open_game(provider="statsbomb", game_id=3795506)
 ```
 
 When you publish or share work that is based on this data, StatsBomb asks to name them as the data source and to use their logo.
+
+The 1,941 matches of the [Wyscout open data][wyscout-open-data-url] (the 2017/2018 season of the Premier League, Ligue 1, Bundesliga, Serie A and La Liga, the 2018 World Cup and the 2016 European Championship) are available too, with event data:
+
+```python
+from databallpy import get_open_game, get_wyscout_open_match_ids
+
+matches = get_wyscout_open_match_ids()
+game = get_open_game(provider="wyscout", game_id=2058017)
+```
+
+The Wyscout open data is released by Pappalardo et al. (2019, [Scientific Data][wyscout-paper-url]) under the CC BY 4.0 licence, so cite their paper when you publish or share work that is based on it.
 
 ## Citing
 
@@ -216,7 +231,7 @@ DataBallPy builds on the work of others:
   - Expected threat: Singh, K. (2018).
   - Gaussian space occupation: Fernández, J., & Born, L. (2018).
   - Dangerous Accessible Space: Bischofberger, J., & Baca, A. (2025).
-- **Data**: the DFL and Sportec Solutions for the open dataset (Bassek et al., 2025), StatsBomb for their [open data][statsbomb-open-data-url], and the providers whose formats are supported.
+- **Data**: the DFL and Sportec Solutions for the open dataset (Bassek et al., 2025), StatsBomb for their [open data][statsbomb-open-data-url], Wyscout and Pappalardo et al. (2019) for the [Wyscout open data][wyscout-open-data-url], Koen Vossen for the [files per match][wyscout-processed-url] of this data, and the providers whose formats are supported.
 
 ## Contributing and support
 
