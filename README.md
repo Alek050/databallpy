@@ -147,7 +147,7 @@ See the [synchronisation page][synchronisation-url] for how it works and how to 
 - [Pressure][pressure-url] (Herold & Kempe, 2022)
 - [Team possession][team-possession-url] and [individual player possession][individual-possession-url] (Vidal-Codina et al., 2022)
 - [Simple expected goals (xG)][expected-goals-url]
-- [Expected threat (xT)][expected-threat-url] (Singh, 2018)
+- [Expected threat (xT)][expected-threat-url] (Singh, 2018), made from the Wyscout open data
 - Space occupation: [Voronoi][voronoi-url] and [Gaussian][gaussian-space-occupation-url] (Fernández & Born, 2018)
 - [Dangerous Accessible Space][dangerous-accessible-space-url] (Bischofberger & Baca, 2025)
 - [Defensive structure optimisation][optimization-url]
@@ -231,7 +231,7 @@ DataBallPy builds on the work of others:
   - Expected threat: Singh, K. (2018).
   - Gaussian space occupation: Fernández, J., & Born, L. (2018).
   - Dangerous Accessible Space: Bischofberger, J., & Baca, A. (2025).
-- **Data**: the DFL and Sportec Solutions for the open dataset (Bassek et al., 2025), StatsBomb for their [open data][statsbomb-open-data-url], Wyscout and Pappalardo et al. (2019) for the [Wyscout open data][wyscout-open-data-url], Koen Vossen for the [files per match][wyscout-processed-url] of this data, and the providers whose formats are supported.
+- **Data**: the DFL and Sportec Solutions for the open dataset (Bassek et al., 2025), StatsBomb for their [open data][statsbomb-open-data-url], Wyscout and Pappalardo et al. (2019) for the [Wyscout open data][wyscout-open-data-url], which the xT models are made from, Koen Vossen for the [files per match][wyscout-processed-url] of this data, and the providers whose formats are supported.
 
 ## Contributing and support
 

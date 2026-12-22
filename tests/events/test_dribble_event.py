@@ -4,6 +4,8 @@ import unittest
 import pandas as pd
 
 from databallpy.events.dribble_event import DribbleEvent
+from databallpy.features.expected_values import OPEN_PLAY_XT
+from databallpy.models.utils import get_xt_prediction
 
 
 class TestDribbleEvent(unittest.TestCase):
@@ -183,7 +185,7 @@ class TestDribbleEvent(unittest.TestCase):
             duel_type="offensive",
             with_opponent=False,
         )
-        self.assertAlmostEqual(event.xt, 0.0369635, places=6)
+        self.assertAlmostEqual(event.xt, get_xt_prediction(50.0, 20.0, OPEN_PLAY_XT))
 
     def test_dribble_event__eq_and_copy__(self):
         dribble_event = self.dribble_event.copy()

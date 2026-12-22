@@ -1,10 +1,15 @@
-import os
 import warnings
 from dataclasses import dataclass, fields
 
 import numpy as np
 import pandas as pd
 
+from databallpy.features.expected_values import (
+    FREE_KICK_XT,
+    OPEN_PLAY_XT,
+    SET_PIECE_XT,
+    THROW_IN_XT,
+)
 from databallpy.models.utils import get_xt_prediction
 from databallpy.utils.constants import (
     DATABALLPY_POSSESSION_TYPES,
@@ -19,11 +24,6 @@ EVENT_CLASSES_DEPRECATION = (
     "the dataframes game.shot_events, game.pass_events and game.dribble_events "
     "instead."
 )
-
-path = os.path.join(os.path.dirname(__file__), "..", "models")
-FREE_KICK_XT = np.load(f"{path}/free_kick_xT.npy")
-OPEN_PLAY_XT = np.load(f"{path}/open_play_xT.npy")
-THROW_IN_XT = np.load(f"{path}/throw_in_xT.npy")
 
 
 @dataclass
@@ -256,13 +256,13 @@ class IndividualOnBallEvent(IndividualCloseToBallEvent):
             y = self.start_y if self.team_side == "home" else -self.start_y
 
             if self.set_piece == "penalty":
-                self._xt = 0.797
+                self._xt = SET_PIECE_XT["penalty"]
             elif self.set_piece == "corner_kick":
-                self._xt = 0.049
+                self._xt = SET_PIECE_XT["corner"]
             elif self.set_piece == "goal_kick":
-                self._xt = 0.0
+                self._xt = SET_PIECE_XT["goal_kick"]
             elif self.set_piece == "kick_off":
-                self._xt = 0.001
+                self._xt = SET_PIECE_XT["kick_off"]
             elif self.set_piece == "throw_in":
                 self._xt = get_xt_prediction(x, y, THROW_IN_XT)
             elif self.set_piece == "free_kick":

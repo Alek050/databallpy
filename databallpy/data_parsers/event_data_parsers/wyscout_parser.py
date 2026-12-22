@@ -339,7 +339,12 @@ def _get_players(players_json: list, formation: dict) -> tuple[pd.DataFrame, boo
         tuple[pd.DataFrame, bool]: the players, and whether they got made-up shirt
             numbers.
     """
-    info = {player["player"]["wyId"]: player["player"] for player in players_json}
+    # some files of the open data have null entries in the players list
+    info = {
+        player["player"]["wyId"]: player["player"]
+        for player in players_json
+        if isinstance(player, dict) and isinstance(player.get("player"), dict)
+    }
     lineup = [player["playerId"] for player in formation.get("lineup") or []]
     bench = [player["playerId"] for player in formation.get("bench") or []]
     shirt_numbers = {
@@ -421,7 +426,8 @@ def _get_periods_frames(match_json: dict) -> pd.DataFrame:
     Returns:
         pd.DataFrame: the start and end datetime of every period
     """
-    kick_off = pd.to_datetime(match_json["dateutc"], utc=True)
+    # in nanoseconds, like the event datetimes (pandas 3 parses it in seconds)
+    kick_off = pd.to_datetime(match_json["dateutc"], utc=True).as_unit("ns")
     starts = [kick_off, kick_off + pd.to_timedelta(60, unit="minutes")]
     return pd.DataFrame(
         {

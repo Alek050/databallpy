@@ -11,6 +11,8 @@ path = os.path.join(os.path.dirname(__file__), "..", "models")
 OPEN_PLAY_XT = np.load(f"{path}/open_play_xT.npy")
 FREE_KICK_XT = np.load(f"{path}/free_kick_xT.npy")
 THROW_IN_XT = np.load(f"{path}/throw_in_xT.npy")
+with open(f"{path}/set_piece_xT.json", "r") as f:
+    SET_PIECE_XT = json.load(f)
 with open(f"{path}/xg_params.json", "r") as f:
     XG_PARAMS = json.load(f)
 
@@ -77,10 +79,10 @@ def get_xt(event_data: pd.DataFrame, home_team_id: int | str) -> pd.Series:
         action_type.isin(XT_ACTION_TYPES),
     ]
     choices = [
-        0.797,
-        0.001,
-        0.049,
-        0.0,
+        SET_PIECE_XT["penalty"],
+        SET_PIECE_XT["kick_off"],
+        SET_PIECE_XT["corner"],
+        SET_PIECE_XT["goal_kick"],
         _grid(THROW_IN_XT),
         _grid(FREE_KICK_XT),
         _grid(OPEN_PLAY_XT),
