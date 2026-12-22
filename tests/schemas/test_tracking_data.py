@@ -1,3 +1,4 @@
+import importlib.util
 import math
 import os
 import unittest
@@ -16,7 +17,7 @@ from databallpy.schemas.tracking_data import (
     TrackingDataSchema,
     check_all_locations,
 )
-from databallpy.utils.get_game import get_game
+from databallpy.utils.get_game import get_game, get_saved_game
 from databallpy.utils.utils import MISSING_INT
 from databallpy.utils.warnings import DataBallPyWarning
 from tests.pandas_testing import assert_frame_equal, assert_series_equal
@@ -1133,3 +1134,126 @@ class TestTrackingData(unittest.TestCase):
         td.add_dangerous_accessible_space()
         self.assertListEqual(td.index.to_list(), [2, 3, 4])
         np.testing.assert_allclose(td["dangerous_accessible_space"], expected)
+
+
+class TestTrackingDataNonDefaultIndex(unittest.TestCase):
+    """Every method should give the same result on a slice of a game, whose index
+    does not start at 0 (e.g. `td[td["period_id"] == 2]`), as on the same slice with
+    a reset index. Pandas aligns on index labels without an error, so mixing up row
+    positions and index labels only shows up with a non-default index."""
+
+    @classmethod
+    def setUpClass(cls):
+        game = get_saved_game("synced_game", path=os.path.join("docs", "saved_games"))
+        cls.offset = 4000
+        cls.sliced = game.tracking_data.iloc[cls.offset : cls.offset + 600].copy()
+        # needed for the dangerous accessible space
+        reset = cls.sliced.reset_index(drop=True)
+        reset.add_individual_player_possession()
+        cls.sliced["player_possession"] = reset["player_possession"].to_numpy()
+        cls.event_data = game.event_data
+        cls.home_team_id = game.home_team_id
+        cls.pitch_dimensions = game.pitch_dimensions
+        cls.column_ids = game.get_column_ids()[:3] + ["ball"]
+
+    def _assert_same_added_columns(self, method, **kwargs):
+        sliced = self.sliced.copy()
+        reset = self.sliced.reset_index(drop=True)
+        getattr(sliced, method)(**kwargs)
+        getattr(reset, method)(**kwargs)
+        self.assertListEqual(sliced.index.to_list(), self.sliced.index.to_list())
+        assert_frame_equal(sliced.reset_index(drop=True), reset)
+
+    def _assert_same_output(self, method, label_kwargs=(), **kwargs):
+        """label_kwargs: names of the kwargs that are index labels"""
+        reset = self.sliced.reset_index(drop=True)
+        sliced_kwargs = {
+            key: value + self.offset if key in label_kwargs else value
+            for key, value in kwargs.items()
+        }
+        sliced_output = getattr(self.sliced, method)(**sliced_kwargs)
+        reset_output = getattr(reset, method)(**kwargs)
+        if isinstance(sliced_output, tuple):
+            for sliced_part, reset_part in zip(sliced_output, reset_output):
+                np.testing.assert_array_equal(sliced_part, reset_part)
+        elif isinstance(sliced_output, pd.DataFrame):
+            assert_frame_equal(sliced_output, reset_output)
+        else:
+            np.testing.assert_allclose(sliced_output, reset_output)
+
+    def test_methods_that_add_columns(self):
+        cases = {
+            "add_velocity": {"column_ids": self.column_ids, "allow_overwrite": True},
+            "add_acceleration": {
+                "column_ids": self.column_ids,
+                "allow_overwrite": True,
+            },
+            "filter_tracking_data": {"column_ids": self.column_ids},
+            "add_individual_player_possession": {},
+            "add_team_possession": {
+                "event_data": self.event_data,
+                "home_team_id": self.home_team_id,
+                "allow_overwrite": True,
+            },
+            "add_dangerous_accessible_space": {"mask": self.sliced["frame"] % 100 == 0},
+        }
+        for method, kwargs in cases.items():
+            with self.subTest(method=method):
+                if method == "add_dangerous_accessible_space":
+                    if importlib.util.find_spec("accessible_space") is None:
+                        self.skipTest("accessible_space is not installed")
+                    # the mask is a Series on the index of the slice
+                    sliced = self.sliced.copy()
+                    reset = self.sliced.reset_index(drop=True)
+                    sliced.add_dangerous_accessible_space(mask=kwargs["mask"])
+                    reset.add_dangerous_accessible_space(
+                        mask=kwargs["mask"].reset_index(drop=True)
+                    )
+                    assert_frame_equal(sliced.reset_index(drop=True), reset)
+                    continue
+                self._assert_same_added_columns(method, **kwargs)
+
+    def test_methods_that_return_values(self):
+        cases = {
+            "get_covered_distance": (
+                {
+                    "column_ids": self.column_ids[:2],
+                    "velocity_intervals": (3, 8),
+                    "acceleration_intervals": (-1, 1),
+                    "start_idx": 100,
+                    "end_idx": 400,
+                },
+                ("start_idx", "end_idx"),
+            ),
+            "get_pressure_on_player": (
+                {
+                    "index": 100,
+                    "column_id": self.column_ids[0],
+                    "pitch_size": self.pitch_dimensions,
+                },
+                ("index",),
+            ),
+            "get_pitch_control": (
+                {
+                    "pitch_dimensions": self.pitch_dimensions,
+                    "n_x_bins": 21,
+                    "n_y_bins": 14,
+                    "start_idx": 100,
+                    "end_idx": 102,
+                },
+                ("start_idx", "end_idx"),
+            ),
+            "get_approximate_voronoi": (
+                {
+                    "pitch_dimensions": self.pitch_dimensions,
+                    "n_x_bins": 21,
+                    "n_y_bins": 14,
+                    "start_idx": 100,
+                    "end_idx": 102,
+                },
+                ("start_idx", "end_idx"),
+            ),
+        }
+        for method, (kwargs, label_kwargs) in cases.items():
+            with self.subTest(method=method):
+                self._assert_same_output(method, label_kwargs, **kwargs)

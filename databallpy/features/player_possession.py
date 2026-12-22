@@ -160,7 +160,7 @@ def get_ball_speed_condition(
     ]
 
     # Prevent index out of bounds
-    if intervals[-1][1] == tracking_data.index[-1]:
+    if intervals[-1][1] == len(tracking_data) - 1:
         intervals[-1] = (intervals[-1][0], intervals[-1][1] - 1)
 
     return np.array(
@@ -189,18 +189,13 @@ def get_ball_angle_condition(
         np.ndarray: Array with bools indicating if the ball angle condition is met
             for each proposed possession.
     """
-    start_idxs_minus_1 = np.clip(possession_start_idxs - 1, 0, tracking_data.index[-1])
-    end_idxs_plus_1 = np.clip(possession_end_idxs + 1, 0, tracking_data.index[-1])
+    # the idxs are row positions, not index labels
+    ball_xy = tracking_data[["ball_x", "ball_y"]].to_numpy()
+    start_idxs_minus_1 = np.clip(possession_start_idxs - 1, 0, len(tracking_data) - 1)
+    end_idxs_plus_1 = np.clip(possession_end_idxs + 1, 0, len(tracking_data) - 1)
 
-    incomming_vectors = (
-        tracking_data.loc[possession_start_idxs, ["ball_x", "ball_y"]].values
-        - tracking_data.loc[start_idxs_minus_1, ["ball_x", "ball_y"]].values
-    )
-
-    outgoing_vectors = (
-        tracking_data.loc[end_idxs_plus_1, ["ball_x", "ball_y"]].values
-        - tracking_data.loc[possession_end_idxs, ["ball_x", "ball_y"]].values
-    )
+    incomming_vectors = ball_xy[possession_start_idxs] - ball_xy[start_idxs_minus_1]
+    outgoing_vectors = ball_xy[end_idxs_plus_1] - ball_xy[possession_end_idxs]
     ball_angles = get_smallest_angle(
         incomming_vectors, outgoing_vectors, angle_format="degree"
     )
