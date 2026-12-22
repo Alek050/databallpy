@@ -4,6 +4,13 @@ import numpy as np
 import pandas as pd
 
 from databallpy.events import IndividualCloseToBallEvent, IndividualOnBallEvent
+from databallpy.features.expected_values import (
+    FREE_KICK_XT,
+    OPEN_PLAY_XT,
+    SET_PIECE_XT,
+    THROW_IN_XT,
+)
+from databallpy.models.utils import get_xt_prediction
 from databallpy.utils.constants import MISSING_INT
 
 
@@ -622,7 +629,7 @@ class TestBaseOnBallEvent(unittest.TestCase):
             set_piece="unspecified",
             _xt=np.nan,
         )
-        self.assertAlmostEqual(event.xt, 0.008168, places=5)
+        self.assertAlmostEqual(event.xt, get_xt_prediction(10.0, 11.0, OPEN_PLAY_XT))
 
     def test_individual_on_ball_base_df_attributes(self):
         assert self.on_ball_event.base_df_attributes == [
@@ -651,36 +658,44 @@ class TestBaseOnBallEvent(unittest.TestCase):
         event.body_part = "foot"
         event.set_piece = "penalty"
 
-        assert event.xt == 0.797
+        assert event.xt == SET_PIECE_XT["penalty"]
 
         event._xt = -1
         event.set_piece = "corner_kick"
-        assert event.xt == 0.049
+        assert event.xt == SET_PIECE_XT["corner"]
 
         event.set_piece = "goal_kick"
         event._xt = -1
-        assert event.xt == 0.0
+        assert event.xt == SET_PIECE_XT["goal_kick"]
 
         event.set_piece = "kick_off"
         event._xt = -1
-        assert event.xt == 0.001
+        assert event.xt == SET_PIECE_XT["kick_off"]
 
         event.set_piece = "throw_in"
         event._xt = -1
-        np.testing.assert_almost_equal(event.xt, 0.0)
+        np.testing.assert_almost_equal(
+            event.xt, get_xt_prediction(10.0, 11.0, THROW_IN_XT)
+        )
 
         event.set_piece = "free_kick"
         event._xt = -1
-        np.testing.assert_almost_equal(event.xt, 0.0139, decimal=4)
+        np.testing.assert_almost_equal(
+            event.xt, get_xt_prediction(10.0, 11.0, FREE_KICK_XT)
+        )
 
         event.set_piece = "no_set_piece"
         event._xt = -1
-        np.testing.assert_almost_equal(event.xt, 0.0082, decimal=4)
+        np.testing.assert_almost_equal(
+            event.xt, get_xt_prediction(10.0, 11.0, OPEN_PLAY_XT)
+        )
 
         event.set_piece = "unspecified"
         event._xt = -1
         event.team_side = "away"
-        np.testing.assert_almost_equal(event.xt, 0.0041, decimal=4)
+        np.testing.assert_almost_equal(
+            event.xt, get_xt_prediction(-10.0, -11.0, OPEN_PLAY_XT)
+        )
 
         with self.assertRaises(ValueError):
             event.set_piece = "test"

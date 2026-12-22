@@ -1,0 +1,1230 @@
+{
+ "meta": {},
+ "events": [
+  {
+   "id": 20001,
+   "matchId": 1002,
+   "matchPeriod": "1H",
+   "minute": 0,
+   "second": 1,
+   "matchTimestamp": "00:00:01.000",
+   "videoTimestamp": "0",
+   "relatedEventId": null,
+   "type": {
+    "primary": "pass",
+    "secondary": [
+     "short_or_medium_pass"
+    ]
+   },
+   "location": {
+    "x": 50,
+    "y": 50
+   },
+   "team": {
+    "id": 1,
+    "name": "Home Team",
+    "formation": "4-3-3"
+   },
+   "opponentTeam": {
+    "id": 2,
+    "name": "Away Team",
+    "formation": "4-4-2"
+   },
+   "player": {
+    "id": 101,
+    "name": "Home Player 1",
+    "position": "CF"
+   },
+   "pass": {
+    "accurate": true,
+    "angle": 0,
+    "height": null,
+    "length": 10,
+    "recipient": {
+     "id": 102,
+     "name": "Home Player 2",
+     "position": "CF"
+    },
+    "endLocation": {
+     "x": 60,
+     "y": 40
+    }
+   },
+   "shot": null,
+   "groundDuel": null,
+   "aerialDuel": null,
+   "infraction": null,
+   "carry": null,
+   "possession": null
+  },
+  {
+   "id": 20002,
+   "matchId": 1002,
+   "matchPeriod": "1H",
+   "minute": 0,
+   "second": 3,
+   "matchTimestamp": "00:00:03.000",
+   "videoTimestamp": "0",
+   "relatedEventId": null,
+   "type": {
+    "primary": "interception",
+    "secondary": [
+     "pass",
+     "recovery"
+    ]
+   },
+   "location": {
+    "x": 40,
+    "y": 60
+   },
+   "team": {
+    "id": 2,
+    "name": "Away Team",
+    "formation": "4-3-3"
+   },
+   "opponentTeam": {
+    "id": 1,
+    "name": "Home Team",
+    "formation": "4-4-2"
+   },
+   "player": {
+    "id": 201,
+    "name": "Away Player 1",
+    "position": "CF"
+   },
+   "pass": {
+    "accurate": true,
+    "angle": 0,
+    "height": null,
+    "length": 10,
+    "recipient": {
+     "id": 202,
+     "name": "Away Player 2",
+     "position": "CF"
+    },
+    "endLocation": {
+     "x": 55,
+     "y": 50
+    }
+   },
+   "shot": null,
+   "groundDuel": null,
+   "aerialDuel": null,
+   "infraction": null,
+   "carry": null,
+   "possession": null
+  },
+  {
+   "id": 20003,
+   "matchId": 1002,
+   "matchPeriod": "1H",
+   "minute": 0,
+   "second": 5,
+   "matchTimestamp": "00:00:05.000",
+   "videoTimestamp": "0",
+   "relatedEventId": null,
+   "type": {
+    "primary": "duel",
+    "secondary": [
+     "dribble",
+     "offensive_duel"
+    ]
+   },
+   "location": {
+    "x": 55,
+    "y": 50
+   },
+   "team": {
+    "id": 2,
+    "name": "Away Team",
+    "formation": "4-3-3"
+   },
+   "opponentTeam": {
+    "id": 1,
+    "name": "Home Team",
+    "formation": "4-4-2"
+   },
+   "player": {
+    "id": 202,
+    "name": "Away Player 2",
+    "position": "CF"
+   },
+   "pass": null,
+   "shot": null,
+   "groundDuel": {
+    "duelType": "dribble",
+    "keptPossession": true,
+    "recoveredPossession": null,
+    "takeOn": true
+   },
+   "aerialDuel": null,
+   "infraction": null,
+   "carry": null,
+   "possession": null
+  },
+  {
+   "id": 20004,
+   "matchId": 1002,
+   "matchPeriod": "1H",
+   "minute": 0,
+   "second": 7,
+   "matchTimestamp": "00:00:07.000",
+   "videoTimestamp": "0",
+   "relatedEventId": null,
+   "type": {
+    "primary": "shot",
+    "secondary": [
+     "opportunity"
+    ]
+   },
+   "location": {
+    "x": 85,
+    "y": 40
+   },
+   "team": {
+    "id": 2,
+    "name": "Away Team",
+    "formation": "4-3-3"
+   },
+   "opponentTeam": {
+    "id": 1,
+    "name": "Home Team",
+    "formation": "4-4-2"
+   },
+   "player": {
+    "id": 202,
+    "name": "Away Player 2",
+    "position": "CF"
+   },
+   "pass": null,
+   "shot": {
+    "bodyPart": "left_foot",
+    "isGoal": true,
+    "onTarget": true,
+    "goalZone": "gtl",
+    "xg": 0.1,
+    "postShotXg": 0.1,
+    "goalkeeperActionId": 0,
+    "goalkeeper": null
+   },
+   "groundDuel": null,
+   "aerialDuel": null,
+   "infraction": null,
+   "carry": null,
+   "possession": null
+  },
+  {
+   "id": 20005,
+   "matchId": 1002,
+   "matchPeriod": "1H",
+   "minute": 0,
+   "second": 7,
+   "matchTimestamp": "00:00:07.500",
+   "videoTimestamp": "0",
+   "relatedEventId": null,
+   "type": {
+    "primary": "shot_against",
+    "secondary": [
+     "conceded_goal"
+    ]
+   },
+   "location": {
+    "x": 2,
+    "y": 50
+   },
+   "team": {
+    "id": 1,
+    "name": "Home Team",
+    "formation": "4-3-3"
+   },
+   "opponentTeam": {
+    "id": 2,
+    "name": "Away Team",
+    "formation": "4-4-2"
+   },
+   "player": {
+    "id": 103,
+    "name": "Home Keeper",
+    "position": "CF"
+   },
+   "pass": null,
+   "shot": null,
+   "groundDuel": null,
+   "aerialDuel": null,
+   "infraction": null,
+   "carry": null,
+   "possession": null
+  },
+  {
+   "id": 20006,
+   "matchId": 1002,
+   "matchPeriod": "1H",
+   "minute": 1,
+   "second": 0,
+   "matchTimestamp": "00:01:00.000",
+   "videoTimestamp": "0",
+   "relatedEventId": null,
+   "type": {
+    "primary": "touch",
+    "secondary": [
+     "carry"
+    ]
+   },
+   "location": {
+    "x": 50,
+    "y": 50
+   },
+   "team": {
+    "id": 1,
+    "name": "Home Team",
+    "formation": "4-3-3"
+   },
+   "opponentTeam": {
+    "id": 2,
+    "name": "Away Team",
+    "formation": "4-4-2"
+   },
+   "player": {
+    "id": 101,
+    "name": "Home Player 1",
+    "position": "CF"
+   },
+   "pass": null,
+   "shot": null,
+   "groundDuel": null,
+   "aerialDuel": null,
+   "infraction": null,
+   "carry": {
+    "progression": 10,
+    "endLocation": {
+     "x": 60,
+     "y": 50
+    }
+   },
+   "possession": null
+  },
+  {
+   "id": 20007,
+   "matchId": 1002,
+   "matchPeriod": "1H",
+   "minute": 2,
+   "second": 0,
+   "matchTimestamp": "00:02:00.000",
+   "videoTimestamp": "0",
+   "relatedEventId": null,
+   "type": {
+    "primary": "infraction",
+    "secondary": [
+     "foul",
+     "yellow_card"
+    ]
+   },
+   "location": {
+    "x": 45,
+    "y": 45
+   },
+   "team": {
+    "id": 1,
+    "name": "Home Team",
+    "formation": "4-3-3"
+   },
+   "opponentTeam": {
+    "id": 2,
+    "name": "Away Team",
+    "formation": "4-4-2"
+   },
+   "player": {
+    "id": 102,
+    "name": "Home Player 2",
+    "position": "CF"
+   },
+   "pass": null,
+   "shot": null,
+   "groundDuel": null,
+   "aerialDuel": null,
+   "infraction": {
+    "yellowCard": true,
+    "redCard": false,
+    "type": "regular_foul",
+    "opponent": null
+   },
+   "carry": null,
+   "possession": null
+  },
+  {
+   "id": 20008,
+   "matchId": 1002,
+   "matchPeriod": "1H",
+   "minute": 2,
+   "second": 30,
+   "matchTimestamp": "00:02:30.000",
+   "videoTimestamp": "0",
+   "relatedEventId": null,
+   "type": {
+    "primary": "free_kick",
+    "secondary": [
+     "free_kick_cross"
+    ]
+   },
+   "location": {
+    "x": 70,
+    "y": 20
+   },
+   "team": {
+    "id": 2,
+    "name": "Away Team",
+    "formation": "4-3-3"
+   },
+   "opponentTeam": {
+    "id": 1,
+    "name": "Home Team",
+    "formation": "4-4-2"
+   },
+   "player": {
+    "id": 201,
+    "name": "Away Player 1",
+    "position": "CF"
+   },
+   "pass": {
+    "accurate": false,
+    "angle": 0,
+    "height": "high",
+    "length": 10,
+    "recipient": null,
+    "endLocation": {
+     "x": 90,
+     "y": 50
+    }
+   },
+   "shot": null,
+   "groundDuel": null,
+   "aerialDuel": null,
+   "infraction": null,
+   "carry": null,
+   "possession": null
+  },
+  {
+   "id": 20009,
+   "matchId": 1002,
+   "matchPeriod": "1H",
+   "minute": 3,
+   "second": 0,
+   "matchTimestamp": "00:03:00.000",
+   "videoTimestamp": "0",
+   "relatedEventId": null,
+   "type": {
+    "primary": "pass",
+    "secondary": [
+     "forward_pass"
+    ]
+   },
+   "location": {
+    "x": 50,
+    "y": 50
+   },
+   "team": {
+    "id": 1,
+    "name": "Home Team",
+    "formation": "4-3-3"
+   },
+   "opponentTeam": {
+    "id": 2,
+    "name": "Away Team",
+    "formation": "4-4-2"
+   },
+   "player": {
+    "id": 101,
+    "name": "Home Player 1",
+    "position": "CF"
+   },
+   "pass": {
+    "accurate": true,
+    "angle": 0,
+    "height": null,
+    "length": 10,
+    "recipient": {
+     "id": 102,
+     "name": "Home Player 2",
+     "position": "CF"
+    },
+    "endLocation": {
+     "x": 85,
+     "y": 50
+    }
+   },
+   "shot": null,
+   "groundDuel": null,
+   "aerialDuel": null,
+   "infraction": null,
+   "carry": null,
+   "possession": null
+  },
+  {
+   "id": 20010,
+   "matchId": 1002,
+   "matchPeriod": "1H",
+   "minute": 3,
+   "second": 2,
+   "matchTimestamp": "00:03:02.000",
+   "videoTimestamp": "0",
+   "relatedEventId": null,
+   "type": {
+    "primary": "offside",
+    "secondary": []
+   },
+   "location": {
+    "x": 85,
+    "y": 50
+   },
+   "team": {
+    "id": 1,
+    "name": "Home Team",
+    "formation": "4-3-3"
+   },
+   "opponentTeam": {
+    "id": 2,
+    "name": "Away Team",
+    "formation": "4-4-2"
+   },
+   "player": {
+    "id": 102,
+    "name": "Home Player 2",
+    "position": "CF"
+   },
+   "pass": null,
+   "shot": null,
+   "groundDuel": null,
+   "aerialDuel": null,
+   "infraction": null,
+   "carry": null,
+   "possession": null
+  },
+  {
+   "id": 20011,
+   "matchId": 1002,
+   "matchPeriod": "1H",
+   "minute": 4,
+   "second": 0,
+   "matchTimestamp": "00:04:00.000",
+   "videoTimestamp": "0",
+   "relatedEventId": null,
+   "type": {
+    "primary": "corner",
+    "secondary": []
+   },
+   "location": {
+    "x": 100,
+    "y": 100
+   },
+   "team": {
+    "id": 2,
+    "name": "Away Team",
+    "formation": "4-3-3"
+   },
+   "opponentTeam": {
+    "id": 1,
+    "name": "Home Team",
+    "formation": "4-4-2"
+   },
+   "player": {
+    "id": 203,
+    "name": "Away Player 3",
+    "position": "CF"
+   },
+   "pass": {
+    "accurate": true,
+    "angle": 0,
+    "height": "high",
+    "length": 10,
+    "recipient": {
+     "id": 202,
+     "name": "Away Player 2",
+     "position": "CF"
+    },
+    "endLocation": {
+     "x": 90,
+     "y": 50
+    }
+   },
+   "shot": null,
+   "groundDuel": null,
+   "aerialDuel": null,
+   "infraction": null,
+   "carry": null,
+   "possession": null
+  },
+  {
+   "id": 20012,
+   "matchId": 1002,
+   "matchPeriod": "1H",
+   "minute": 5,
+   "second": 0,
+   "matchTimestamp": "00:05:00.000",
+   "videoTimestamp": "0",
+   "relatedEventId": null,
+   "type": {
+    "primary": "goal_kick",
+    "secondary": []
+   },
+   "location": {
+    "x": 5,
+    "y": 50
+   },
+   "team": {
+    "id": 1,
+    "name": "Home Team",
+    "formation": "4-3-3"
+   },
+   "opponentTeam": {
+    "id": 2,
+    "name": "Away Team",
+    "formation": "4-4-2"
+   },
+   "player": {
+    "id": 103,
+    "name": "Home Keeper",
+    "position": "CF"
+   },
+   "pass": {
+    "accurate": true,
+    "angle": 0,
+    "height": null,
+    "length": 10,
+    "recipient": {
+     "id": 101,
+     "name": "Home Player 1",
+     "position": "CF"
+    },
+    "endLocation": {
+     "x": 40,
+     "y": 30
+    }
+   },
+   "shot": null,
+   "groundDuel": null,
+   "aerialDuel": null,
+   "infraction": null,
+   "carry": null,
+   "possession": null
+  },
+  {
+   "id": 20013,
+   "matchId": 1002,
+   "matchPeriod": "1H",
+   "minute": 6,
+   "second": 0,
+   "matchTimestamp": "00:06:00.000",
+   "videoTimestamp": "0",
+   "relatedEventId": null,
+   "type": {
+    "primary": "clearance",
+    "secondary": [
+     "head_pass"
+    ]
+   },
+   "location": {
+    "x": 10,
+    "y": 40
+   },
+   "team": {
+    "id": 1,
+    "name": "Home Team",
+    "formation": "4-3-3"
+   },
+   "opponentTeam": {
+    "id": 2,
+    "name": "Away Team",
+    "formation": "4-4-2"
+   },
+   "player": {
+    "id": 102,
+    "name": "Home Player 2",
+    "position": "CF"
+   },
+   "pass": null,
+   "shot": null,
+   "groundDuel": null,
+   "aerialDuel": null,
+   "infraction": null,
+   "carry": null,
+   "possession": null
+  },
+  {
+   "id": 20014,
+   "matchId": 1002,
+   "matchPeriod": "2H",
+   "minute": 46,
+   "second": 0,
+   "matchTimestamp": "00:46:00.000",
+   "videoTimestamp": "0",
+   "relatedEventId": null,
+   "type": {
+    "primary": "own_goal",
+    "secondary": []
+   },
+   "location": {
+    "x": 3,
+    "y": 50
+   },
+   "team": {
+    "id": 2,
+    "name": "Away Team",
+    "formation": "4-3-3"
+   },
+   "opponentTeam": {
+    "id": 1,
+    "name": "Home Team",
+    "formation": "4-4-2"
+   },
+   "player": {
+    "id": 201,
+    "name": "Away Player 1",
+    "position": "CF"
+   },
+   "pass": null,
+   "shot": null,
+   "groundDuel": null,
+   "aerialDuel": null,
+   "infraction": null,
+   "carry": null,
+   "possession": null
+  },
+  {
+   "id": 20015,
+   "matchId": 1002,
+   "matchPeriod": "2H",
+   "minute": 50,
+   "second": 0,
+   "matchTimestamp": "00:50:00.000",
+   "videoTimestamp": "0",
+   "relatedEventId": null,
+   "type": {
+    "primary": "penalty",
+    "secondary": []
+   },
+   "location": {
+    "x": 89,
+    "y": 50
+   },
+   "team": {
+    "id": 1,
+    "name": "Home Team",
+    "formation": "4-3-3"
+   },
+   "opponentTeam": {
+    "id": 2,
+    "name": "Away Team",
+    "formation": "4-4-2"
+   },
+   "player": {
+    "id": 101,
+    "name": "Home Player 1",
+    "position": "CF"
+   },
+   "pass": null,
+   "shot": {
+    "bodyPart": "right_foot",
+    "isGoal": true,
+    "onTarget": true,
+    "goalZone": "gc",
+    "xg": 0.1,
+    "postShotXg": 0.1,
+    "goalkeeperActionId": 0,
+    "goalkeeper": null
+   },
+   "groundDuel": null,
+   "aerialDuel": null,
+   "infraction": null,
+   "carry": null,
+   "possession": null
+  },
+  {
+   "id": 20016,
+   "matchId": 1002,
+   "matchPeriod": "2H",
+   "minute": 51,
+   "second": 0,
+   "matchTimestamp": "00:51:00.000",
+   "videoTimestamp": "0",
+   "relatedEventId": null,
+   "type": {
+    "primary": "duel",
+    "secondary": [
+     "sliding_tackle",
+     "defensive_duel"
+    ]
+   },
+   "location": {
+    "x": 40,
+    "y": 40
+   },
+   "team": {
+    "id": 1,
+    "name": "Home Team",
+    "formation": "4-3-3"
+   },
+   "opponentTeam": {
+    "id": 2,
+    "name": "Away Team",
+    "formation": "4-4-2"
+   },
+   "player": {
+    "id": 102,
+    "name": "Home Player 2",
+    "position": "CF"
+   },
+   "pass": null,
+   "shot": null,
+   "groundDuel": {
+    "duelType": "defensive_duel",
+    "keptPossession": null,
+    "recoveredPossession": true,
+    "takeOn": false
+   },
+   "aerialDuel": null,
+   "infraction": null,
+   "carry": null,
+   "possession": null
+  },
+  {
+   "id": 20017,
+   "matchId": 1002,
+   "matchPeriod": "2H",
+   "minute": 52,
+   "second": 0,
+   "matchTimestamp": "00:52:00.000",
+   "videoTimestamp": "0",
+   "relatedEventId": null,
+   "type": {
+    "primary": "touch",
+    "secondary": [
+     "loss"
+    ]
+   },
+   "location": {
+    "x": 60,
+    "y": 60
+   },
+   "team": {
+    "id": 2,
+    "name": "Away Team",
+    "formation": "4-3-3"
+   },
+   "opponentTeam": {
+    "id": 1,
+    "name": "Home Team",
+    "formation": "4-4-2"
+   },
+   "player": {
+    "id": 202,
+    "name": "Away Player 2",
+    "position": "CF"
+   },
+   "pass": null,
+   "shot": null,
+   "groundDuel": null,
+   "aerialDuel": null,
+   "infraction": null,
+   "carry": null,
+   "possession": null
+  },
+  {
+   "id": 20018,
+   "matchId": 1002,
+   "matchPeriod": "2H",
+   "minute": 53,
+   "second": 0,
+   "matchTimestamp": "00:53:00.000",
+   "videoTimestamp": "0",
+   "relatedEventId": null,
+   "type": {
+    "primary": "shot",
+    "secondary": []
+   },
+   "location": {
+    "x": 88,
+    "y": 45
+   },
+   "team": {
+    "id": 1,
+    "name": "Home Team",
+    "formation": "4-3-3"
+   },
+   "opponentTeam": {
+    "id": 2,
+    "name": "Away Team",
+    "formation": "4-4-2"
+   },
+   "player": {
+    "id": 101,
+    "name": "Home Player 1",
+    "position": "CF"
+   },
+   "pass": null,
+   "shot": {
+    "bodyPart": "head_or_other",
+    "isGoal": false,
+    "onTarget": false,
+    "goalZone": "bc",
+    "xg": 0.1,
+    "postShotXg": 0.1,
+    "goalkeeperActionId": 0,
+    "goalkeeper": null
+   },
+   "groundDuel": null,
+   "aerialDuel": null,
+   "infraction": null,
+   "carry": null,
+   "possession": null
+  },
+  {
+   "id": 20019,
+   "matchId": 1002,
+   "matchPeriod": "2H",
+   "minute": 54,
+   "second": 0,
+   "matchTimestamp": "00:54:00.000",
+   "videoTimestamp": "0",
+   "relatedEventId": null,
+   "type": {
+    "primary": "game_interruption",
+    "secondary": [
+     "ball_out"
+    ]
+   },
+   "location": {
+    "x": 100,
+    "y": 10
+   },
+   "team": {
+    "id": 1,
+    "name": "Home Team",
+    "formation": "4-3-3"
+   },
+   "opponentTeam": {
+    "id": 2,
+    "name": "Away Team",
+    "formation": "4-4-2"
+   },
+   "player": {
+    "id": 0,
+    "name": null,
+    "position": "CF"
+   },
+   "pass": null,
+   "shot": null,
+   "groundDuel": null,
+   "aerialDuel": null,
+   "infraction": null,
+   "carry": null,
+   "possession": null
+  },
+  {
+   "id": 20020,
+   "matchId": 1002,
+   "matchPeriod": "2H",
+   "minute": 55,
+   "second": 0,
+   "matchTimestamp": "00:55:00.000",
+   "videoTimestamp": "0",
+   "relatedEventId": null,
+   "type": {
+    "primary": "shot_against",
+    "secondary": [
+     "save"
+    ]
+   },
+   "location": {
+    "x": 1,
+    "y": 50
+   },
+   "team": {
+    "id": 2,
+    "name": "Away Team",
+    "formation": "4-3-3"
+   },
+   "opponentTeam": {
+    "id": 1,
+    "name": "Home Team",
+    "formation": "4-4-2"
+   },
+   "player": {
+    "id": 204,
+    "name": "Away Keeper",
+    "position": "CF"
+   },
+   "pass": null,
+   "shot": null,
+   "groundDuel": null,
+   "aerialDuel": null,
+   "infraction": null,
+   "carry": null,
+   "possession": null
+  }
+ ],
+ "match": {
+  "wyId": 1002,
+  "label": "Home Team - Away Team, 2 - 1",
+  "dateutc": "2020-01-01 15:00:00",
+  "duration": "Regular",
+  "competitionId": 1,
+  "seasonId": 1,
+  "gameweek": 1,
+  "venue": "Test Stadium",
+  "winner": 1,
+  "teamsData": {
+   "1": {
+    "teamId": 1,
+    "side": "home",
+    "score": 2,
+    "scoreHT": 0,
+    "scoreET": 2,
+    "scoreP": 0,
+    "hasFormation": 1,
+    "formation": {
+     "lineup": [
+      {
+       "playerId": 101,
+       "goals": "0",
+       "ownGoals": "0",
+       "yellowCards": "0",
+       "redCards": "0",
+       "shirtNumber": 10
+      },
+      {
+       "playerId": 102,
+       "goals": "0",
+       "ownGoals": "0",
+       "yellowCards": "0",
+       "redCards": "0",
+       "shirtNumber": 9
+      },
+      {
+       "playerId": 103,
+       "goals": "0",
+       "ownGoals": "0",
+       "yellowCards": "0",
+       "redCards": "0",
+       "shirtNumber": 1
+      }
+     ],
+     "bench": [
+      {
+       "playerId": 104,
+       "goals": "0",
+       "ownGoals": "0",
+       "yellowCards": "0",
+       "redCards": "0",
+       "shirtNumber": 4
+      }
+     ],
+     "substitutions": []
+    }
+   },
+   "2": {
+    "teamId": 2,
+    "side": "away",
+    "score": 1,
+    "scoreHT": 1,
+    "scoreET": 1,
+    "scoreP": 0,
+    "hasFormation": 1,
+    "formation": {
+     "lineup": [
+      {
+       "playerId": 201,
+       "goals": "0",
+       "ownGoals": "0",
+       "yellowCards": "0",
+       "redCards": "0",
+       "shirtNumber": 3
+      },
+      {
+       "playerId": 202,
+       "goals": "0",
+       "ownGoals": "0",
+       "yellowCards": "0",
+       "redCards": "0",
+       "shirtNumber": 8
+      },
+      {
+       "playerId": 203,
+       "goals": "0",
+       "ownGoals": "0",
+       "yellowCards": "0",
+       "redCards": "0",
+       "shirtNumber": 11
+      },
+      {
+       "playerId": 204,
+       "goals": "0",
+       "ownGoals": "0",
+       "yellowCards": "0",
+       "redCards": "0",
+       "shirtNumber": 1
+      }
+     ],
+     "bench": [],
+     "substitutions": []
+    }
+   }
+  }
+ },
+ "formations": {
+  "1": {
+   "1H": {
+    "0": {
+     "4-3-3": {
+      "players": []
+     }
+    }
+   }
+  },
+  "2": {
+   "1H": {
+    "0": {
+     "4-4-2": {
+      "players": []
+     }
+    }
+   }
+  }
+ },
+ "substitutions": {},
+ "teams": {
+  "1": {
+   "team": {
+    "wyId": 1,
+    "name": "Home Team",
+    "officialName": "Home Team",
+    "type": "club",
+    "area": {
+     "name": "Test Country",
+     "alpha3code": "TST"
+    }
+   }
+  },
+  "2": {
+   "team": {
+    "wyId": 2,
+    "name": "Away Team",
+    "officialName": "Away Team",
+    "type": "club",
+    "area": {
+     "name": "Test Country",
+     "alpha3code": "TST"
+    }
+   }
+  }
+ },
+ "players": {
+  "1": [
+   {
+    "player": {
+     "wyId": 101,
+     "shortName": "H. Player 1",
+     "firstName": "Home",
+     "lastName": "Player 1",
+     "role": {
+      "code2": "MD",
+      "code3": "MD",
+      "name": "MD"
+     }
+    }
+   },
+   {
+    "player": {
+     "wyId": 102,
+     "shortName": "H. Player 2",
+     "firstName": "Home",
+     "lastName": "Player 2",
+     "role": {
+      "code2": "FW",
+      "code3": "FW",
+      "name": "FW"
+     }
+    }
+   },
+   {
+    "player": {
+     "wyId": 103,
+     "shortName": "H. Keeper",
+     "firstName": "Home",
+     "lastName": "Keeper",
+     "role": {
+      "code2": "GK",
+      "code3": "GK",
+      "name": "GK"
+     }
+    }
+   },
+   {
+    "player": {
+     "wyId": 104,
+     "shortName": "H. Substitute",
+     "firstName": "Home",
+     "lastName": "Substitute",
+     "role": {
+      "code2": "DF",
+      "code3": "DF",
+      "name": "DF"
+     }
+    }
+   }
+  ],
+  "2": [
+   {
+    "player": {
+     "wyId": 201,
+     "shortName": "A. Player 1",
+     "firstName": "Away",
+     "lastName": "Player 1",
+     "role": {
+      "code2": "DF",
+      "code3": "DF",
+      "name": "DF"
+     }
+    }
+   },
+   {
+    "player": {
+     "wyId": 202,
+     "shortName": "A. Player 2",
+     "firstName": "Away",
+     "lastName": "Player 2",
+     "role": {
+      "code2": "MD",
+      "code3": "MD",
+      "name": "MD"
+     }
+    }
+   },
+   {
+    "player": {
+     "wyId": 203,
+     "shortName": "A. Player 3",
+     "firstName": "Away",
+     "lastName": "Player 3",
+     "role": {
+      "code2": "FW",
+      "code3": "FW",
+      "name": "FW"
+     }
+    }
+   },
+   {
+    "player": {
+     "wyId": 204,
+     "shortName": "A. Keeper",
+     "firstName": "Away",
+     "lastName": "Keeper",
+     "role": {
+      "code2": "GK",
+      "code3": "GK",
+      "name": "GK"
+     }
+    }
+   }
+  ]
+ }
+}

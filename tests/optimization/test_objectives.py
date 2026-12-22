@@ -91,7 +91,7 @@ class TestWeightedPitchControlObjective(unittest.TestCase):
         objective = WeightedPitchControlObjective(self.game, frame)
 
         result = objective.compute(frame)
-        self.assertAlmostEqual(result, 64.57281218558984)
+        self.assertAlmostEqual(result, 61.08752729348289)
 
 
 class TestPressureObjective(unittest.TestCase):

@@ -12,6 +12,7 @@ from databallpy.data_parsers import Metadata
 from databallpy.data_parsers.event_data_parsers import (
     download_statsbomb_api_game,
     download_statsbomb_open_game,
+    download_wyscout_open_game,
     load_fifa_event_data,
     load_instat_event_data,
     load_metrica_event_data,
@@ -22,6 +23,7 @@ from databallpy.data_parsers.event_data_parsers import (
     load_sportec_open_event_data,
     load_statsbomb_360_data,
     load_statsbomb_event_data,
+    load_wyscout_event_data,
 )
 from databallpy.data_parsers.event_data_parsers.utils import _add_spadl_columns
 from databallpy.data_parsers.kloppy_parsers import (
@@ -105,15 +107,17 @@ def get_game(
         event_metadata_loc (str, optional): location of the metadata of the event data.
             Defaults to None.
         event_match_loc (str, optional): location of the game file of the event data.
-            Only used for statsbomb event data. Defaults to None.
+            Only used for statsbomb and wyscout event data. For wyscout, it is only
+            needed when the event data file has no match information, like the open
+            data. Defaults to None.
         event_lineup_loc (str, optional): location of the lineup file of the event data.
             Only used for statsbomb event data. Defaults to None.
         tracking_data_provider (str, optional): provider of the tracking data. Defaults
             to None. Supported providers are [tracab, metrica, inmotio]
         event_data_provider (str, optional): provider of the event data. Defaults to
             None. Supported providers are [opta, statsperform, metrica, instat,
-            scisports, statsbomb, sportec, dfl, fifa]. "statsperform" is an alias for
-            "opta" (StatsPerform acquired Opta) and behaves identically.
+            scisports, statsbomb, sportec, dfl, fifa, wyscout]. "statsperform" is an
+            alias for "opta" (StatsPerform acquired Opta) and behaves identically.
         check_quality (bool, optional): whether you want to check the quality of the
             tracking data. Defaults to True
         verbose (bool, optional): whether or not to print info about progress
@@ -194,7 +198,7 @@ def get_game(
     if (
         event_data_loc
         and event_metadata_loc is None
-        and event_data_provider not in ["scisports", "statsbomb"]
+        and event_data_provider not in ["scisports", "statsbomb", "wyscout"]
     ):
         raise ValueError(
             "Please provide an event metadata location when providing an event"
@@ -256,6 +260,7 @@ def get_game(
         "dfl": True,
         "statsbomb": False,
         "fifa": True,
+        "wyscout": False,
     }
 
     uses_tracking_data = False
@@ -654,7 +659,8 @@ def load_event_data(
         event_data_loc (str): location of the event data file
         event_metadata_loc (str): location of the event metadata file
         event_data_provider (str): provider of the event data
-        event_match_loc (str): location of match file (specific to statsbomb)
+        event_match_loc (str): location of match file (specific to statsbomb and
+            wyscout)
         event_lineup_loc (str): location of lineup file (specific to statsbomb)
 
     Returns:
@@ -671,6 +677,7 @@ def load_event_data(
         "sportec",
         "dfl",
         "fifa",
+        "wyscout",
     ]:
         raise ValueError(
             f"We do not support '{event_data_provider}' as event data provider yet, "
@@ -716,6 +723,11 @@ def load_event_data(
             events_loc=event_data_loc,
             metadata_loc=event_metadata_loc,
         )
+    elif event_data_provider == "wyscout":
+        event_data, event_metadata, databallpy_events = load_wyscout_event_data(
+            events_loc=event_data_loc,
+            match_loc=event_match_loc,
+        )
     return event_data, event_metadata, databallpy_events
 
 
@@ -731,14 +743,17 @@ def get_open_game(
     Args:
         provider (str, optional): What provider to get the open data from. Defaults to
             "sportec". Options are ["metrica", "dfl", "sportec", "tracab",
-            "statsbomb"]. The games of "statsbomb" have event data and no tracking
-            data, and some of them have freeze frames (StatsBomb 360).
+            "statsbomb", "wyscout"]. The games of "statsbomb" and "wyscout" have event
+            data and no tracking data, and some of the games of "statsbomb" have
+            freeze frames (StatsBomb 360).
         game_id (str | int, optional): The Game id of the open game. All options are in
             ``databallpy.utils.constants.OPEN_GAME_IDS_DFL`` for "dfl", "sportec" and
-            "tracab", and in ``databallpy.get_statsbomb_open_match_ids()`` for
-            "statsbomb". Not used for "metrica", which has one open game. Defaults to
-            None, which loads "J03WMX" for "dfl", "sportec" and "tracab", and 3795506
-            (the final of Euro 2020) for "statsbomb".
+            "tracab", in ``databallpy.get_statsbomb_open_match_ids()`` for
+            "statsbomb" and in ``databallpy.get_wyscout_open_match_ids()`` for
+            "wyscout". Not used for "metrica", which has one open game. Defaults to
+            None, which loads "J03WMX" for "dfl", "sportec" and "tracab", 3795506
+            (the final of Euro 2020) for "statsbomb" and 2058017 (the final of the
+            2018 World Cup) for "wyscout".
         verbose (bool, optional): Whether or not to print info about progress
         in the terminal, Defaults to True.
         use_cache (bool, optional): Use cached version of match if available.
@@ -749,21 +764,26 @@ def get_open_game(
     Note:
         When you publish or share work that is based on the StatsBomb open data,
         StatsBomb asks to name them as the data source and to use their logo, see
-        https://github.com/hudl/open-data.
+        https://github.com/hudl/open-data. The Wyscout open data is released under
+        the CC BY 4.0 licence. When you publish or share work that is based on it,
+        cite Pappalardo et al. (2019), "A public data set of spatio-temporal match
+        events in soccer competitions", Scientific Data 6, 236,
+        https://doi.org/10.1038/s41597-019-0247-7.
     """
-    provider_options = ["metrica", "dfl", "sportec", "tracab", "statsbomb"]
+    provider_options = ["metrica", "dfl", "sportec", "tracab", "statsbomb", "wyscout"]
     if provider not in provider_options:
         raise ValueError(
             f"Open game provider should be in {provider_options}, not {provider}."
         )
 
     if game_id is None:
-        game_id = "3795506" if provider == "statsbomb" else "J03WMX"
+        game_id = {"statsbomb": "3795506", "wyscout": "2058017"}.get(provider, "J03WMX")
     game_id = str(game_id)
-    if provider == "statsbomb" and not game_id.isdecimal():
+    if provider in OPEN_EVENT_GAMES and not game_id.isdecimal():
+        name = OPEN_EVENT_GAMES[provider][1]
         raise ValueError(
-            f"The game id of a StatsBomb open game should be a number, not '{game_id}'."
-            " See `databallpy.get_statsbomb_open_match_ids()` for all options."
+            f"The game id of a {name} open game should be a number, not '{game_id}'."
+            f" See `databallpy.get_{provider}_open_match_ids()` for all options."
         )
 
     if use_cache:
@@ -772,8 +792,8 @@ def get_open_game(
             return game
 
     # no cache available or used
-    if provider == "statsbomb":
-        return _load_statsbomb_open_game(game_id, verbose=verbose)
+    if provider in OPEN_EVENT_GAMES:
+        return _load_open_event_game(provider, game_id, verbose=verbose)
 
     if provider == "metrica":
         cache_path = resolve_cache_dir(os.getenv("DATABALLPY_CACHE_DIR")) / "metrica"
@@ -854,23 +874,34 @@ def get_open_game(
     return game
 
 
-def _load_statsbomb_open_game(game_id: str, verbose: bool = True) -> Game:
-    """Function to download a game of the open data of StatsBomb and cache it.
+OPEN_EVENT_GAMES = {
+    "statsbomb": (download_statsbomb_open_game, "StatsBomb"),
+    "wyscout": (download_wyscout_open_game, "Wyscout"),
+}
+"""The function to download an open game and the name of the cache directory of the
+providers with open event data."""
+
+
+def _load_open_event_game(provider: str, game_id: str, verbose: bool = True) -> Game:
+    """Function to download a game of the open event data of StatsBomb or Wyscout and
+    cache it.
 
     Args:
+        provider (str): the provider, "statsbomb" or "wyscout"
         game_id (str): the id of the game
         verbose (bool, optional): whether or not to print info about progress
 
     Returns:
         Game: All information about the game
     """
+    download_open_game, cache_name = OPEN_EVENT_GAMES[provider]
     with tempfile.TemporaryDirectory() as directory:
-        locations = download_statsbomb_open_game(int(game_id), Path(directory))
-        game = get_game(**locations, event_data_provider="statsbomb", verbose=verbose)
+        locations = download_open_game(int(game_id), Path(directory))
+        game = get_game(**locations, event_data_provider=provider, verbose=verbose)
 
     cache_path = resolve_cache_dir(os.getenv("DATABALLPY_CACHE_DIR"))
     game.save_game(
-        str(cache_path / "StatsBomb" / game_id), verbose=False, allow_overwrite=True
+        str(cache_path / cache_name / game_id), verbose=False, allow_overwrite=True
     )
     return game
 
@@ -898,6 +929,7 @@ def try_cache(provider: str, game_id: str) -> Game | None:
     sub_path = {
         "metrica": Path("metrica"),
         "statsbomb": Path("StatsBomb") / game_id,
+        "wyscout": Path("Wyscout") / game_id,
     }.get(provider, Path("IDSSE") / game_id)
     cache_path = cache_path / sub_path
     old_cache_path = old_cache_path / sub_path

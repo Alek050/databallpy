@@ -6,6 +6,7 @@ import pandas as pd
 from databallpy.features.expected_values import (
     FREE_KICK_XT,
     OPEN_PLAY_XT,
+    SET_PIECE_XT,
     THROW_IN_XT,
     XG_PARAMS,
     get_shot_features,
@@ -56,11 +57,11 @@ class TestGetXt(unittest.TestCase):
 
         expected = pd.Series(
             [
-                0.001,  # kick off
+                SET_PIECE_XT["kick_off"],
                 xt(-20.0, -5.0, OPEN_PLAY_XT),  # away team, mirrored
-                0.797,
-                0.049,
-                0.0,
+                SET_PIECE_XT["penalty"],
+                SET_PIECE_XT["corner"],
+                SET_PIECE_XT["goal_kick"],
                 xt(10.0, 34.0, THROW_IN_XT),
                 xt(30.0, -10.0, FREE_KICK_XT),
                 xt(20.0, 12.0, OPEN_PLAY_XT),

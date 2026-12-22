@@ -2,6 +2,9 @@
 
 ## Version 0.8
 ### V0.8.2
+- Added native support for Wyscout event data, of version 2 (like the open data) and version 3 of the Wyscout API: `get_game(event_data_loc=..., event_match_loc=..., event_data_provider="wyscout")` and `load_wyscout_event_data()`. The events are mapped to SPADL like socceraction does. Players without a shirt number (the open data has none) get made-up shirt numbers, counting down from 59
+- Added the Wyscout open data (Pappalardo et al., 2019): `get_open_game(provider="wyscout", game_id=...)` loads one of the 1,941 matches and `get_wyscout_open_match_ids()` lists them
+- The xT models are now made from the Wyscout open data instead of a private dataset, so anyone can reproduce them with the [xT notebook](https://databallpy.readthedocs.io/en/latest/features/xt_models.html). The notebook loads the games with `get_open_game()`, adds a failed carry after every successful ball move after which the opponent has the ball (the receiver lost it, mostly in a duel), fits the chance of a goal from a shot on the same data and solves the model until it converges. The throw in model is the measured chance of a goal within 5 actions, and the fixed xT of penalties, corners, goal kicks and kick offs (now in `databallpy/models/set_piece_xT.json`) are measured on the same data. The xT notebook shows the transition matrix in an interactive figure. The xG model is not changed
 - Added `home_oriented`, `away_oriented`, and `out_of_possession_oriented` playing directions to `Game.get_frames()` and `Game.get_event_frame()`, alongside the existing `possession_oriented`; `team_oriented` is now deprecated in favour of `home_oriented`
 - Deprecated InStat event data (`load_instat_event_data` and `get_game(event_data_provider="instat")`), since InStat Football has been merged into Hudl Wyscout. It will be removed in version 0.10.0 and has no SPADL support
 - Fixed `Game.save_game()` crashing on id columns mixing string and integer/float values (e.g. Opta MA13/MA2 opaque alphanumeric player IDs alongside legacy numeric or missing-value IDs)
@@ -33,6 +36,7 @@
 - Replaced `inplace=True` in pandas methods, which is deprecated in pandas 4
 - Fixed `TrackingData.add_dangerous_accessible_space()` raising a `KeyError` when called a second time, and assigning values to the wrong frames when the index of the tracking data is not 0..n-1
 - Fixed `TrackingData.add_velocity()` and `add_acceleration()` on tracking data whose index does not start at 0 (e.g. `td[td["period_id"] == 2]`): the new columns were aligned by index label instead of by row, so values were shifted to the wrong frames or became NaN
+- Fixed `TrackingData.filter_tracking_data()` silently skipping player columns: ids with an underscore (e.g. `home_1`) were never matched, so only the ball was filtered
 
   
 ### V0.8.1 (11/08/2026)
