@@ -500,6 +500,48 @@ class TestTrackingData(unittest.TestCase):
 
         assert_frame_equal(tracking_data, expected_output)
 
+    def test_filter_tracking_data_player_columns(self):
+        raw = {
+            "home_1_x": [10, 20, -30, 40, np.nan, 60],
+            "home_1_y": [5, 12, -20, 30, np.nan, 60],
+            "ball_x": [10, 20, -30, 40, np.nan, 60],
+            "ball_y": [5, 12, -20, 30, np.nan, 60],
+            "away_13_x": [10, 20, -30, 40, np.nan, 60],
+            "away_13_y": [5, 12, -20, 30, np.nan, 60],
+        }
+        filtered = {
+            "savitzky_golay": {
+                "x": [20, 0, 10, 20.0, np.nan, 60.0],
+                "y": [11.5, -1, 7.33, 18.33, np.nan, 60.0],
+            },
+            "moving_average": {
+                "x": [5, 15, -5, 5, np.nan, np.nan],
+                "y": [2.5, 8.5, -4, 5, np.nan, np.nan],
+            },
+        }
+        for filter_type, kwargs in [
+            ("savitzky_golay", {"window_length": 3, "polyorder": 1}),
+            ("moving_average", {"window_length": 2}),
+        ]:
+            tracking_data = TrackingData(raw, provider="test", frame_rate=1)
+            tracking_data.filter_tracking_data(
+                column_ids=["home_1", "away_13"], filter_type=filter_type, **kwargs
+            )
+
+            expected_output = TrackingData(
+                {
+                    "home_1_x": filtered[filter_type]["x"],
+                    "home_1_y": filtered[filter_type]["y"],
+                    "ball_x": raw["ball_x"],
+                    "ball_y": raw["ball_y"],
+                    "away_13_x": filtered[filter_type]["x"],
+                    "away_13_y": filtered[filter_type]["y"],
+                },
+                provider="test",
+                frame_rate=1,
+            )
+            assert_frame_equal(tracking_data, expected_output)
+
     def test_approximate_voronoi(self):
         tracking_data = self.td_pitch_control.copy()
 

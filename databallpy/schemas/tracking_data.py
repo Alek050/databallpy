@@ -540,9 +540,10 @@ class TrackingData(pd.DataFrame):
             )
 
         xy_columns = [
-            col
-            for col in self.columns
-            if "".join(col.split("_")[:-1]) in column_ids and col[-1] in ["x", "y"]
+            f"{column_id}_{axis}"
+            for column_id in column_ids
+            for axis in ["x", "y"]
+            if f"{column_id}_{axis}" in self.columns
         ]
         for col in xy_columns:
             if filter_type == "savitzky_golay":
