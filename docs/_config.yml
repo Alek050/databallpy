@@ -65,3 +65,4 @@ sphinx:
   - 'sphinx.ext.viewcode'
   config:
     add_module_names: False
+    html_static_path: ["_static"]

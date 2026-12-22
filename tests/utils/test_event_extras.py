@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from databallpy.features.expected_values import get_xt
+from databallpy.features.expected_values import SET_PIECE_XT, get_xt
 from databallpy.utils.constants import MISSING_INT
 from databallpy.utils.event_extras import (
     EXTRA_COLUMNS,
@@ -149,7 +149,7 @@ class TestEventExtras(unittest.TestCase):
         self.assertEqual(res.loc[0, "jersey"], 7)
         self.assertEqual(res.loc[0, "end_x"], 10.0)
         # xt is computed when the event data has no xt column
-        self.assertEqual(res.loc[0, "xt"], 0.001)
+        self.assertEqual(res.loc[0, "xt"], SET_PIECE_XT["kick_off"])
 
     def test_get_event_type_dataframe_shot(self):
         event_data = self.event_data.copy()
