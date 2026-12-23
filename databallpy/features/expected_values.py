@@ -100,9 +100,11 @@ def get_shot_features(
     home_team_id: int | str,
 ) -> pd.DataFrame:
     """Get the distance and angle to goal and the expected goals (xG) of shots. The
-    xG model is chosen with the SPADL columns: own goals get 0, penalties 0.79, free
-    kicks use the free kick model, shots that are not taken with the foot use the
-    header model and all other shots use the foot model.
+    xG model is chosen with the SPADL columns: own goals get 0, penalties get the
+    conversion rate of penalties, free kicks use the free kick model, shots that are
+    not taken with the foot use the header model and all other shots use the foot
+    model. The models are trained on the open data of Wyscout, see the xG notebook
+    in the documentation.
 
     Args:
         shots (pd.DataFrame): The shots, with the columns ``team_id``, ``start_x``,
@@ -158,7 +160,7 @@ def get_shot_features(
 
     xg = np.select(
         [is_own_goal, is_penalty, is_free_kick, ~is_foot],
-        [0.0, 0.79, xg_free_kick, xg_head],
+        [0.0, XG_PARAMS["xg_penalty"], xg_free_kick, xg_head],
         default=xg_foot,
     )
     missing = np.isnan(ball_goal_distance) | np.isnan(shot_angle)

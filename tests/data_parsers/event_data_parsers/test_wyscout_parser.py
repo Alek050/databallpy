@@ -23,6 +23,8 @@ from databallpy.data_parsers.event_data_parsers.wyscout_parser import (
     _get_v3_seconds,
     _get_version,
     _is_touch_pass,
+    _meters_to_wyscout_x,
+    _wyscout_to_meters,
 )
 from databallpy.utils.constants import MISSING_INT
 from databallpy.utils.warnings import DataBallPyWarning
@@ -218,12 +220,14 @@ class TestWyscoutParserV2(unittest.TestCase):
         ed = self.event_data.set_index("event_id")
         np.testing.assert_allclose(
             ed.loc[0, ["start_x", "start_y", "end_x", "end_y"]].astype(float),
-            [0.0, 0.0, 10.5, 6.8],
+            [0.0, 0.0, 10.2991, 6.8029],
+            rtol=1e-4,
         )
         # the away team plays from right to left
         np.testing.assert_allclose(
             ed.loc[4, ["start_x", "start_y", "end_x", "end_y"]].astype(float),
-            [10.5, 0.0, -21.0, -20.4],
+            [10.2991, 0.0, -20.2052, -19.5489],
+            rtol=1e-4,
         )
         # shots end at the goal zone, blocked shots at their start
         np.testing.assert_allclose(
@@ -235,7 +239,7 @@ class TestWyscoutParserV2(unittest.TestCase):
         )
         # the failed pass of a duel ends where the ball goes out
         np.testing.assert_allclose(
-            ed.loc[13, ["end_x", "end_y"]].astype(float), [47.25, 27.2]
+            ed.loc[13, ["end_x", "end_y"]].astype(float), [47.9167, 26.7158], rtol=1e-4
         )
         # corners start in the corner
         np.testing.assert_allclose(
@@ -252,10 +256,11 @@ class TestWyscoutParserV2(unittest.TestCase):
         # keeper saves are at the location of the shot
         np.testing.assert_allclose(
             ed.loc[29, ["start_x", "start_y", "end_x", "end_y"]].astype(float),
-            [-39.9, 3.4, -39.9, 3.4],
+            [-39.6667, 3.05, -39.6667, 3.05],
+            rtol=1e-4,
         )
         np.testing.assert_allclose(
-            ed.loc[28, ["start_x", "start_y"]].astype(float), [-39.9, 3.4]
+            ed.loc[28, ["start_x", "start_y"]].astype(float), [-39.6667, 3.05], rtol=1e-4
         )
 
     def test_extras(self):
@@ -335,7 +340,8 @@ class TestWyscoutParserV2(unittest.TestCase):
         self.assertEqual(md.pitch_dimensions, [100.0, 50.0])
         np.testing.assert_allclose(
             ed.loc[0, ["start_x", "start_y", "end_x", "end_y"]].astype(float),
-            [0.0, 0.0, 10.0, 5.0],
+            [0.0, 0.0, 10.1753, 6.8029],
+            rtol=1e-4,
         )
 
 
@@ -413,15 +419,16 @@ class TestWyscoutParserV3(unittest.TestCase):
         # passes end at their end location
         np.testing.assert_allclose(
             ed.loc[2, ["start_x", "start_y", "end_x", "end_y"]].astype(float),
-            [10.5, 6.8, -5.25, 0.0],
+            [10.2991, 6.8029, -5.1753, 0.0],
+            rtol=1e-4,
         )
         # carries end at the end of the carry
         np.testing.assert_allclose(
-            ed.loc[6, ["end_x", "end_y"]].astype(float), [10.5, 0.0]
+            ed.loc[6, ["end_x", "end_y"]].astype(float), [10.2991, 0.0], rtol=1e-4
         )
         # shots end at the goal zone, blocked shots at their start
         np.testing.assert_allclose(
-            ed.loc[4, ["end_x", "end_y"]].astype(float), [-52.5, -3.4]
+            ed.loc[4, ["end_x", "end_y"]].astype(float), [-52.5, -3.05]
         )
         np.testing.assert_allclose(
             ed.loc[18, ["end_x", "end_y"]].astype(float),
@@ -429,13 +436,13 @@ class TestWyscoutParserV3(unittest.TestCase):
         )
         # actions without an end location end at their start
         np.testing.assert_allclose(
-            ed.loc[13, ["end_x", "end_y"]].astype(float), [-42.0, 6.8]
+            ed.loc[13, ["end_x", "end_y"]].astype(float), [-41.5, 6.8029], rtol=1e-4
         )
         np.testing.assert_allclose(
             ed.loc[14, ["end_x", "end_y"]].astype(float), [52.5, 0.0]
         )
         np.testing.assert_allclose(
-            ed.loc[20, ["start_x", "start_y"]].astype(float), [51.45, 0.0]
+            ed.loc[20, ["start_x", "start_y"]].astype(float), [51.5833, 0.0], rtol=1e-4
         )
         self.assertTrue(np.isnan(ed.loc[19, "end_x"]))
 
@@ -468,6 +475,44 @@ class TestWyscoutParserV3(unittest.TestCase):
 
 
 class TestWyscoutParserHelpers(unittest.TestCase):
+    def test_wyscout_to_meters(self):
+        # the pitch markings of the Wyscout grid end up at their real distances
+        wyscout = np.array(
+            [
+                [50.0, 50.0],  # centre spot
+                [90.0, 50.0],  # penalty spot
+                [100.0, 44.0],  # goal post
+                [100.0, 56.0],  # goal post
+                [94.0, 37.0],  # corner of the six yard box
+                [84.0, 19.0],  # corner of the penalty area
+                [100.0, 100.0],  # corner of the pitch
+                [102.0, -1.0],  # outside the pitch, scaled linearly
+            ]
+        )
+        expected = np.array(
+            [
+                [0.0, 0.0],
+                [41.5, 0.0],
+                [52.5, -3.66],
+                [52.5, 3.66],
+                [47.0, -9.16],
+                [36.0, -20.16],
+                [52.5, 34.0],
+                [54.6, -34.68],
+            ]
+        )
+        np.testing.assert_allclose(
+            _wyscout_to_meters(wyscout, 105.0, 68.0), expected, atol=1e-10
+        )
+        # the markings are in meters, so they do not scale with the pitch size
+        np.testing.assert_allclose(
+            _wyscout_to_meters(np.array([[90.0, 44.0]]), 100.0, 60.0),
+            [[39.0, -3.66]],
+            atol=1e-10,
+        )
+        self.assertAlmostEqual(_meters_to_wyscout_x(11.0, 105.0), 10.0)
+        self.assertAlmostEqual(_meters_to_wyscout_x(5.5, 100.0), 6.0)
+
     def test_get_version(self):
         self.assertEqual(_get_version([{"eventId": 8}]), 2)
         self.assertEqual(_get_version([{"type": {"primary": "pass"}}]), 3)

@@ -137,7 +137,7 @@ class TestGetShotFeatures(unittest.TestCase):
         np.testing.assert_allclose(res.loc[5, "xg"], xg(5, "xg_by_foot"))
         # missing bodypart uses the foot model
         np.testing.assert_allclose(res.loc[6, "xg"], xg(6, "xg_by_foot"))
-        self.assertEqual(res.loc[7, "xg"], 0.79)
+        self.assertEqual(res.loc[7, "xg"], XG_PARAMS["xg_penalty"])
         np.testing.assert_allclose(res.loc[8, "xg"], xg(8, "xg_by_free_kick"))
         np.testing.assert_allclose(res.loc[9, "xg"], xg(9, "xg_by_head"))
         self.assertEqual(res.loc[10, "xg"], 0.0)

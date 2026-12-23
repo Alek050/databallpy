@@ -27,6 +27,15 @@ MADE_UP_SHIRT_NUMBER_START = 59
 # them in the corner of the six yard box or on the goal line
 GOAL_KICK_DISTANCE = 5.0
 
+# The Wyscout grid (0 to 100 in both directions) is not proportional to a real pitch:
+# the pitch markings are at fixed positions on the grid, for instance the goal is 12%
+# of the width. Locations are therefore mapped to meters zone by zone between the
+# markings, as kloppy does. These are the markings of one half (goal line, six yard
+# box, penalty spot, penalty area, penalty arc, centre circle and halfway line in x;
+# side line, penalty area, six yard box, goal post and centre in y) in Wyscout units.
+WYSCOUT_X_MARKINGS = (0.0, 6.0, 10.0, 16.0, 17.74, 41.16, 50.0)
+WYSCOUT_Y_MARKINGS = (0.0, 19.0, 37.0, 44.0, 50.0)
+
 # the largest difference in Wyscout units (percentage of the pitch) between the end
 # of a touch and the start of the next event for which the touch is a pass
 MAX_TOUCH_PASS_DIFFERENCE = 3.0
@@ -97,8 +106,8 @@ SHOT_END_Y_V2 = {
     **dict.fromkeys([1204, 1205, 1208], 45.0),  # goal left
     **dict.fromkeys([1210, 1213, 1216], 60.0),  # out right
     **dict.fromkeys([1211, 1212, 1215], 40.0),  # out left
-    **dict.fromkeys([1218, 1219, 1222], 55.38),  # post left
-    **dict.fromkeys([1217, 1220, 1223], 44.62),  # post right
+    **dict.fromkeys([1218, 1219, 1222], 56.0),  # post left
+    **dict.fromkeys([1217, 1220, 1223], 44.0),  # post right
 }
 
 # the y location (in Wyscout units) of the shot end location per Wyscout v3 goal zone
@@ -106,8 +115,8 @@ SHOT_END_Y_V3 = {
     **dict.fromkeys(["glb", "gl", "gtl"], 45.0),
     **dict.fromkeys(["gb", "gc", "gt", "pt", "ot"], 50.0),
     **dict.fromkeys(["gbr", "gr", "gtr"], 55.0),
-    **dict.fromkeys(["plb", "pl", "ptl"], 44.62),
-    **dict.fromkeys(["pbr", "pr", "ptr"], 55.38),
+    **dict.fromkeys(["plb", "pl", "ptl"], 44.0),
+    **dict.fromkeys(["pbr", "pr", "ptr"], 56.0),
     **dict.fromkeys(["olb", "ol", "otl"], 40.0),
     **dict.fromkeys(["obr", "or", "otr"], 60.0),
 }
@@ -120,9 +129,12 @@ def load_wyscout_event_data(
 ) -> tuple[pd.DataFrame, Metadata, dict]:
     """This function loads the event data and metadata of a Wyscout game, of version 2
     (like the open data of Pappalardo et al., 2019) or version 3 of the Wyscout API.
-    The version is recognised from the events. The x and y coordinates are scaled to
-    the dimensions of the pitch, with (0, 0) being the center, and the home team is
-    represented as playing from left to right for the full game.
+    The version is recognised from the events. The x and y coordinates are converted
+    to meters, with (0, 0) being the center, and the home team is represented as
+    playing from left to right for the full game. The Wyscout grid is not
+    proportional to a real pitch (the goal, for instance, is 12% of the width), so
+    the coordinates are mapped zone by zone between the pitch markings, as kloppy
+    does.
 
     The events are mapped to SPADL like socceraction does for version 2 (Decroos et
     al., 2019). For example, duels are only actions when they are a take on or a
@@ -531,7 +543,7 @@ def _get_v2_rows(events: list[dict], pitch_dimensions: tuple) -> tuple[list, dic
     """
     tags = [{tag["id"] for tag in event["tags"]} for event in events]
     duel_passes = _get_v2_duel_passes(events)
-    goal_kick_x = GOAL_KICK_DISTANCE / pitch_dimensions[0] * 100
+    goal_kick_x = _meters_to_wyscout_x(GOAL_KICK_DISTANCE, pitch_dimensions[0])
 
     rows, cards = [], {}
     for i, event in enumerate(events):
@@ -856,7 +868,7 @@ def _get_v3_rows(events: list[dict], pitch_dimensions: tuple) -> tuple[list, dic
         tuple[list, dict]: the rows, and the card result by row index of the cards
             that are not given with a foul.
     """
-    goal_kick_x = GOAL_KICK_DISTANCE / pitch_dimensions[0] * 100
+    goal_kick_x = _meters_to_wyscout_x(GOAL_KICK_DISTANCE, pitch_dimensions[0])
     rows, cards = [], {}
     for i, event in enumerate(events):
         primary = event["type"]["primary"]
@@ -1154,6 +1166,75 @@ def _add_extras(row: dict, tag: set, event, sub_type, version: int) -> None:
         }
 
 
+def _get_marking_grids(length: float, width: float) -> tuple[np.ndarray, ...]:
+    """Function to get the pitch markings over the full pitch in Wyscout units and in
+    meters, with the origin in the corner of the pitch.
+
+    Args:
+        length (float): the length of the pitch in meters
+        width (float): the width of the pitch in meters
+
+    Returns:
+        tuple[np.ndarray, ...]: the markings in x and y in Wyscout units, and in x and
+            y in meters.
+    """
+    half_x = np.array([0.0, 5.5, 11.0, 16.5, 20.15, length / 2 - 9.15, length / 2])
+    half_y = np.array(
+        [0.0, (width - 40.32) / 2, (width - 18.32) / 2, (width - 7.32) / 2]
+    )
+    half_y = np.append(half_y, width / 2)
+
+    def mirror(half: np.ndarray, total: float) -> np.ndarray:
+        return np.concatenate([half, total - half[::-1][1:]])
+
+    return (
+        mirror(np.array(WYSCOUT_X_MARKINGS), 100.0),
+        mirror(np.array(WYSCOUT_Y_MARKINGS), 100.0),
+        mirror(half_x, length),
+        mirror(half_y, width),
+    )
+
+
+def _wyscout_to_meters(values: np.ndarray, length: float, width: float) -> np.ndarray:
+    """Function to map Wyscout locations to meters, zone by zone between the pitch
+    markings. Locations outside the pitch are scaled linearly.
+
+    Args:
+        values (np.ndarray): the x and y locations in Wyscout units, shape (n, 2)
+        length (float): the length of the pitch in meters
+        width (float): the width of the pitch in meters
+
+    Returns:
+        np.ndarray: the locations in meters, with the origin in the centre of the
+            pitch, shape (n, 2)
+    """
+    wyscout_x, wyscout_y, meters_x, meters_y = _get_marking_grids(length, width)
+    meters = np.empty_like(values, dtype=float)
+    for i, (wyscout, grid, size) in enumerate(
+        [(wyscout_x, meters_x, length), (wyscout_y, meters_y, width)]
+    ):
+        v = values[:, i]
+        outside = (v < 0) | (v > 100)
+        meters[:, i] = np.where(outside, v / 100 * size, np.interp(v, wyscout, grid))
+        meters[:, i] -= size / 2
+    return meters
+
+
+def _meters_to_wyscout_x(distance: float, length: float) -> float:
+    """Function to get the x location in Wyscout units of a distance in meters from
+    the goal line.
+
+    Args:
+        distance (float): the distance from the goal line in meters
+        length (float): the length of the pitch in meters
+
+    Returns:
+        float: the x location in Wyscout units
+    """
+    wyscout_x, _, meters_x, _ = _get_marking_grids(length, 68.0)
+    return float(np.interp(distance, meters_x, wyscout_x))
+
+
 def _get_event_data(
     rows: list[dict], cards: dict, metadata: Metadata, pitch_dimensions: tuple
 ) -> tuple[pd.DataFrame, dict]:
@@ -1183,7 +1264,7 @@ def _get_event_data(
             ],
             dtype=float,
         ).reshape(n, 2)
-        return values / 100 * np.array([length, width]) - np.array([length, width]) / 2
+        return _wyscout_to_meters(values, length, width)
 
     # actions without an end location end at their start
     start = to_meters([row["start"] for row in rows])

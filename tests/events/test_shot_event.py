@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 
 from databallpy.events import ShotEvent
+from databallpy.events.shot_event import XG_PARAMS
 
 
 class TestShotEvent(unittest.TestCase):
@@ -282,7 +283,7 @@ class TestShotEvent(unittest.TestCase):
         shot_event.body_part = "head"
         res_head = shot_event.get_xg()
         assert res_own_goal == 0.0
-        assert res_penalty == 0.79
+        assert res_penalty == XG_PARAMS["xg_penalty"]
         assert 0.3 > res_free_kick > res_reg_foot > res_head > 0.0
 
     def test_get_xg_invalid(self):
@@ -296,4 +297,4 @@ class TestShotEvent(unittest.TestCase):
 
         shot_event.ball_goal_distance = 18.0
         shot_event.set_piece = "unknown_type_of_play"
-        assert round(shot_event.get_xg(), 4) == 0.0805
+        assert round(shot_event.get_xg(), 4) == 0.0823

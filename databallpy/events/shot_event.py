@@ -168,7 +168,7 @@ class ShotEvent(IndividualOnBallEvent):
             return np.nan
 
         if self.set_piece == "penalty":
-            return 0.79
+            return XG_PARAMS["xg_penalty"]
 
         elif self.set_piece == "free_kick":
             return scale_and_predict_logreg(
