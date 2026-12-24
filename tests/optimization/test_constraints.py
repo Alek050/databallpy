@@ -4,6 +4,7 @@ from unittest.mock import MagicMock
 
 import numpy as np
 
+from databallpy.features.motion_models import time_to_intercept
 from databallpy.optimization.constraints import TTIConstraint
 from databallpy.utils.get_game import get_game
 
@@ -42,7 +43,7 @@ class TestTTIConstraint(unittest.TestCase):
         self.assertEqual(self.constraint.max_time_to_intercept_seconds, 1.0)
         self.assertEqual(self.constraint.reaction_time, 0.1)
         self.assertEqual(self.constraint.max_velocity, 5.0)
-        self.assertEqual(self.constraint.turning_penalty, "shaw")
+        self.assertEqual(self.constraint.motion_model, "shaw")
         self.assertIn(
             "home_34_x", self.constraint.player_to_starting_pos_and_vel_map.index
         )
@@ -80,24 +81,24 @@ class TestTTIConstraint(unittest.TestCase):
             ),
         ]
         # The turning term is zero in all these cases, so both options agree.
-        for turning_penalty in ["shaw", "pleuler"]:
-            constraint = self._constraint(turning_penalty)
+        for motion_model in ["shaw", "pleuler"]:
+            constraint = self._constraint(motion_model)
             for name, origin, velocity, destination, expected in cases:
-                with self.subTest(name=name, turning_penalty=turning_penalty):
+                with self.subTest(name=name, motion_model=motion_model):
                     tti = constraint.tti(origin, destination, velocity)
                     self.assertAlmostEqual(tti, expected)
 
-    def _constraint(self, turning_penalty, max_time_to_intercept_seconds=1.0):
+    def _constraint(self, motion_model, max_time_to_intercept_seconds=1.0):
         return TTIConstraint(
             self.game,
             self.frame,
             max_time_to_intercept_seconds=max_time_to_intercept_seconds,
             reaction_time=0.1,
             max_velocity=5.0,
-            turning_penalty=turning_penalty,
+            motion_model=motion_model,
         )
 
-    def test_turning_penalty_accepts_any_capitalization(self):
+    def test_motion_model_accepts_any_capitalization(self):
         for value, expected in [
             ("shaw", "shaw"),
             ("Shaw", "shaw"),
@@ -107,17 +108,67 @@ class TestTTIConstraint(unittest.TestCase):
             ("PLEULER", "pleuler"),
         ]:
             with self.subTest(value=value):
-                self.assertEqual(self._constraint(value).turning_penalty, expected)
+                origin, destination, velocity = np.array(
+                    [[0.0, 0.0], [0.0, 1.2], [5.0, 0.0]]
+                )
+                self.assertEqual(
+                    self._constraint(value).tti(origin, destination, velocity),
+                    self._constraint(expected).tti(origin, destination, velocity),
+                )
 
-    def test_turning_penalty_invalid_value(self):
+    def test_motion_model_invalid_value(self):
         for value in ["spearman", "", None, 1]:
             with self.subTest(value=value):
                 with self.assertRaises(ValueError) as cm:
                     self._constraint(value)
                 self.assertIn('"shaw"', str(cm.exception))
                 self.assertIn('"pleuler"', str(cm.exception))
+                self.assertIn('"fujimura_sugihara"', str(cm.exception))
 
-    def test_tti_turning_penalty_hand_computed(self):
+    def test_default_parameters_depend_on_motion_model(self):
+        origin, destination, velocity = np.zeros(2), np.array([4.0, 3.0]), np.ones(2)
+        for motion_model in ["shaw", "pleuler", "fujimura_sugihara"]:
+            with self.subTest(motion_model=motion_model):
+                constraint = TTIConstraint(
+                    self.game, self.frame, motion_model=motion_model
+                )
+                self.assertEqual(
+                    constraint.tti(origin, destination, velocity),
+                    time_to_intercept(origin, velocity, destination, motion_model),
+                )
+
+    def test_parameter_of_other_motion_model(self):
+        for params in [
+            {"motion_model": "shaw", "alpha": 1.3},
+            {"motion_model": "pleuler", "alpha": 1.3},
+            {"motion_model": "fujimura_sugihara", "reaction_time": 0.7},
+        ]:
+            with self.subTest(**params):
+                with self.assertRaises(TypeError):
+                    TTIConstraint(self.game, self.frame, **params)
+
+    def test_check_fujimura_sugihara(self):
+        # After 1 s with alpha 1.3 and max_velocity 7.8, A = (1 - exp(-1.3)) / 1.3 = 0.56:
+        # a player moving at 5 m/s along x can be in a circle with center (2.80, 0) and
+        # radius 7.8 * (1 - 0.56) = 3.44, which is between x = -0.64 and x = 6.23.
+        frame = deepcopy(self.frame)
+        frame[f"{self.player_id}_vx"] = 5.0
+        constraint = TTIConstraint(
+            self.game,
+            frame,
+            max_velocity=7.8,
+            motion_model="fujimura_sugihara",
+            alpha=1.3,
+        )
+        for x, expected in [(-0.7, False), (-0.6, True), (6.2, True), (6.3, False)]:
+            with self.subTest(x=x):
+                proposed_frame = deepcopy(frame)
+                proposed_frame[f"{self.player_id}_x"] = x
+                self.assertEqual(
+                    constraint.check(proposed_frame, self.player_id), expected
+                )
+
+    def test_tti_motion_model_hand_computed(self):
         # reaction_time 0.1 s and max_velocity 5 m/s; the player starts at the origin.
         # A velocity of (5, 0) moves the player to (0.5, 0) during the reaction time.
         cases = [
@@ -197,22 +248,22 @@ class TestTTIConstraint(unittest.TestCase):
                     constraint.check(proposed_frame, self.player_id), expected
                 )
 
-    def test_check_turning_penalty(self):
+    def test_check_motion_model(self):
         # A player moving at 5 m/s along x, with a proposed position 2 m behind them:
         # 0.6 s with "shaw" (reachable within 1 s), 5.6 s with "pleuler" (not).
         frame = deepcopy(self.frame)
         frame[f"{self.player_id}_vx"] = 5.0
         proposed_frame = deepcopy(frame)
         proposed_frame[f"{self.player_id}_x"] = -2.0
-        for turning_penalty, expected in [("shaw", True), ("pleuler", False)]:
-            with self.subTest(turning_penalty=turning_penalty):
+        for motion_model, expected in [("shaw", True), ("pleuler", False)]:
+            with self.subTest(motion_model=motion_model):
                 constraint = TTIConstraint(
                     self.game,
                     frame,
                     max_time_to_intercept_seconds=1.0,
                     reaction_time=0.1,
                     max_velocity=5.0,
-                    turning_penalty=turning_penalty,
+                    motion_model=motion_model,
                 )
                 self.assertEqual(
                     constraint.check(proposed_frame, self.player_id), expected
