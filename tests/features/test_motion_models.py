@@ -23,7 +23,6 @@ class TestTimeToIntercept(unittest.TestCase):
             [speeds * np.cos(angles), speeds * np.sin(angles)], axis=1
         )
         self.velocities[0] = 0.0
-        # targets all over the pitch, and targets close to the players
         self.targets = np.concatenate(
             [
                 rng.uniform([-52.5, -34], [52.5, 34], (30, 2)),
@@ -52,6 +51,15 @@ class TestTimeToIntercept(unittest.TestCase):
                     self.positions[3], self.velocities[3], grid, motion_model
                 )
                 np.testing.assert_allclose(one_player, on_grid[3])
+
+    def test_motion_model_accepts_any_capitalization(self):
+        for motion_model in MOTION_MODELS:
+            with self.subTest(motion_model=motion_model):
+                args = (self.positions, self.velocities, self.targets)
+                np.testing.assert_array_equal(
+                    time_to_intercept(*args, motion_model.upper()),
+                    time_to_intercept(*args, motion_model),
+                )
 
     def test_shaw_and_pleuler(self):
         # The players start at (1, 1). With a reaction time of 0.1 s, the first player
@@ -84,7 +92,6 @@ class TestTimeToIntercept(unittest.TestCase):
                 self.assertAlmostEqual(time, expected, places=2)
 
     def test_fujimura_sugihara_is_first_time_in_circle(self):
-        # compare with the first time in the circle on a grid of 1 ms
         time_grid = np.arange(0, 20, 0.001)
         for alpha, max_velocity in [(1.04, 11.19), (1.3, 7.8), (0.5, 4.0)]:
             with self.subTest(alpha=alpha, max_velocity=max_velocity):
@@ -106,7 +113,6 @@ class TestTimeToIntercept(unittest.TestCase):
                         self.targets[:, None] - centers[None], axis=-1
                     )
                     is_reached = distances <= radii[:, 0]
-                    # not all targets are reached within 20 s by the slowest players
                     any_reached = is_reached.any(axis=1)
                     expected = time_grid[is_reached.argmax(axis=1)]
                     difference = (expected - times[player])[any_reached]
@@ -132,7 +138,6 @@ class TestTimeToIntercept(unittest.TestCase):
         self.assertAlmostEqual(time, 0.098, places=3)
 
     def test_fujimura_sugihara_target_in_circle_from_time_to_intercept(self):
-        # the circle of a stationary player only grows
         targets = np.array([[0.5, 0.0], [0.0, -10.0], [30.0, 40.0]])
         times = time_to_intercept(np.zeros(2), np.zeros(2), targets, "fujimura_sugihara")
         self.assertTrue((np.diff(times) > 0).all())
@@ -144,7 +149,6 @@ class TestTimeToIntercept(unittest.TestCase):
     def test_fujimura_sugihara_edge_cases(self):
         velocity = np.array([12.0, 0.0])
         cases = [
-            # already at the target
             (velocity, np.zeros(2), 0.0),
             (np.zeros(2), np.zeros(2), 0.0),
             # a player that is faster than max_velocity. At t = ln(2) = 0.6931,
@@ -163,6 +167,26 @@ class TestTimeToIntercept(unittest.TestCase):
                     max_velocity=5.0,
                 )
                 self.assertAlmostEqual(time, expected, places=4)
+
+    def test_fujimura_sugihara_no_numerical_warnings(self):
+        cases = [
+            ([3.0, 0.0], [90.0, 0.0], {"max_velocity": 0.1}),
+            ([5.0, 0.0], [20.0, 1.0], {"alpha": 1000.0}),
+            ([5.0, 0.0], [20.0, 1.0], {"alpha": 0.001}),
+        ]
+        for velocity, target, params in cases:
+            with self.subTest(velocity=velocity, target=target, **params):
+                with np.errstate(all="raise", under="ignore"):
+                    time = time_to_intercept(
+                        np.zeros(2), velocity, target, "fujimura_sugihara", **params
+                    )
+                center, radius = get_circle(
+                    np.zeros(2),
+                    np.array(velocity),
+                    time,
+                    **{"alpha": 1.04, "max_velocity": 11.19, **params},
+                )
+                self.assertAlmostEqual(np.linalg.norm(target - center), radius)
 
     def test_shift_and_rotation_invariance(self):
         angle = 0.7

@@ -135,7 +135,6 @@ def time_to_intercept(
     if targets.ndim == 0 or targets.shape[-1] != 2:
         raise ValueError(f"targets should have shape (..., 2), not {targets.shape}")
 
-    # add axes to the players, so that they broadcast against all targets
     player_shape = positions.shape[:-1] + (1,) * (targets.ndim - 1) + (2,)
     displacements = targets - positions.reshape(player_shape)
     times = MOTION_MODELS[motion_model.lower()](
@@ -186,7 +185,6 @@ def _pleuler(
     speeds = np.linalg.norm(velocities, axis=-1)
     dot_products = np.sum(velocities * displacements, axis=-1)
     norm_products = speeds * np.linalg.norm(displacements, axis=-1)
-    # no turning for a stationary player or a player that is already at the target
     cosines = np.divide(
         dot_products,
         norm_products,
@@ -259,7 +257,7 @@ def _fujimura_sugihara(
         out=np.zeros_like(speeds),
         where=speeds > 0,
     )
-    decays = np.maximum(1 - alpha * closest_factors, np.exp(-alpha * latest_times))
+    decays = np.maximum(1 - alpha * closest_factors, np.finfo("float64").tiny)
     closest_times = np.minimum(-np.log(decays) / alpha, latest_times)
 
     dip_times = _find_dip_times(

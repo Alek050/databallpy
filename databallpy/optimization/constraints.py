@@ -34,7 +34,8 @@ class TTIConstraint(Constraint):
             motion model.
 
     Raises:
-        ValueError: If ``motion_model`` is not one of the options.
+        ValueError: If ``motion_model`` is not one of the options, or if ``alpha`` or
+            ``max_velocity`` of ``"fujimura_sugihara"`` is not positive.
         TypeError: If a parameter is passed that the motion model does not have.
     """
 
